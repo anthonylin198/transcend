@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import { Pressable, StyleSheet, View } from "react-native";
 import Eyebrow from "@/components/ui/Eyebrow";
@@ -11,6 +11,7 @@ import {
   type WodSection,
   type WodVariant,
 } from "@/data/wod";
+import { useWodBoard, type WodBoard } from "@/components/workouts/wodBoard";
 
 const DEFAULT_VARIANT_ID = "standard";
 const lineColor = "#3A3A3C";
@@ -76,20 +77,20 @@ function defaultVariantId(options: readonly WodVariant[]) {
   );
 }
 
-function MetaPill({ label }: { label: string }) {
+function MetaPill({ label, board }: { label: string; board: WodBoard }) {
   return (
     <View
       style={{
-        borderRadius: 8,
+        borderRadius: board.display ? 10 : 8,
         backgroundColor: "#2C2C2E",
-        paddingHorizontal: 10,
-        paddingVertical: 6,
+        paddingHorizontal: board.display ? 14 : 10,
+        paddingVertical: board.display ? 8 : 6,
       }}
     >
       <Text
         type="text-medium"
         color="#A1A1AA"
-        style={{ fontSize: 13, lineHeight: 16 }}
+        style={{ fontSize: board.metaSize, lineHeight: board.metaLine }}
       >
         {label}
       </Text>
@@ -101,18 +102,21 @@ function DetailLine({
   quantity,
   title,
   subtitle,
+  board,
 }: {
   quantity: string | null;
   title: string;
   subtitle: string | null;
+  board: WodBoard;
 }) {
+  const wide = quantity != null && quantity.length > 2;
   return (
     <View
       style={{
         flexDirection: "row",
         alignItems: "center",
-        gap: 14,
-        paddingVertical: 16,
+        gap: board.rowGap,
+        paddingVertical: board.rowPadV,
         borderBottomWidth: StyleSheet.hairlineWidth,
         borderBottomColor: lineColor,
       }}
@@ -120,19 +124,39 @@ function DetailLine({
       <Text
         type="text-semibold"
         style={
-          quantity != null && quantity.length > 2
-            ? { minWidth: 44, fontSize: 22, lineHeight: 28 }
-            : { width: 44, fontSize: 28, lineHeight: 34 }
+          wide
+            ? {
+                minWidth: board.quantityWidth,
+                fontSize: board.quantityWideSize,
+                lineHeight: board.quantityWideLine,
+                fontVariant: ["tabular-nums"],
+              }
+            : {
+                width: board.quantityWidth,
+                fontSize: board.quantitySize,
+                lineHeight: board.quantityLine,
+                fontVariant: ["tabular-nums"],
+              }
         }
       >
         {quantity ?? ""}
       </Text>
-      <View style={{ flex: 1, gap: 2 }}>
-        <Text type="text-semibold" style={{ fontSize: 17, lineHeight: 22 }}>
+      <View style={{ flex: 1, gap: board.display ? 4 : 2 }}>
+        <Text
+          type="text-semibold"
+          style={{
+            fontSize: board.movementSize,
+            lineHeight: board.movementLine,
+          }}
+        >
           {title}
         </Text>
         {subtitle ? (
-          <Text type="text-detail" color={muted} style={{ lineHeight: 18 }}>
+          <Text
+            type="text-detail"
+            color={muted}
+            style={{ fontSize: board.detailSize, lineHeight: board.detailLine }}
+          >
             {subtitle}
           </Text>
         ) : null}
@@ -141,7 +165,13 @@ function DetailLine({
   );
 }
 
-function MovementRows({ movements }: { movements: readonly WodMovement[] }) {
+function MovementRows({
+  movements,
+  board,
+}: {
+  movements: readonly WodMovement[];
+  board: WodBoard;
+}) {
   return (
     <View>
       {movements.map((movement, index) => {
@@ -152,6 +182,7 @@ function MovementRows({ movements }: { movements: readonly WodMovement[] }) {
             quantity={parts.quantity}
             title={movement.name}
             subtitle={parts.subtitle}
+            board={board}
           />
         );
       })}
@@ -163,18 +194,21 @@ function VariantPicker({
   options,
   selectedId,
   onSelect,
+  board,
 }: {
   options: readonly WodVariant[];
   selectedId: string;
   onSelect: (id: string) => void;
+  board: WodBoard;
 }) {
   return (
     <View
       style={{
         flexDirection: "row",
         alignItems: "center",
-        justifyContent: "space-between",
-        gap: 8,
+        flexWrap: board.display ? "wrap" : "nowrap",
+        justifyContent: board.display ? "flex-start" : "space-between",
+        gap: board.display ? 10 : 8,
       }}
     >
       {options.map((option) => {
@@ -189,15 +223,18 @@ function VariantPicker({
             style={({ pressed }) => ({
               borderRadius: 999,
               backgroundColor: selected ? "#3A3A3C" : "transparent",
-              paddingHorizontal: selected ? 18 : 8,
-              paddingVertical: 10,
+              paddingHorizontal: selected ? (board.display ? 20 : 18) : 8,
+              paddingVertical: board.display ? 12 : 10,
               opacity: pressed ? 0.7 : 1,
             })}
           >
             <Text
               type="text-semibold"
               color={selected ? "#FFFFFF" : "#D4D4D4"}
-              style={{ fontSize: 15, lineHeight: 20 }}
+              style={{
+                fontSize: board.variantSize,
+                lineHeight: board.variantSize + 5,
+              }}
             >
               {option.label}
             </Text>
@@ -227,46 +264,83 @@ function protocolPills(block: Extract<WodBlock, { type: "protocol" }>) {
   return pills;
 }
 
+function setRowTitle(
+  column: { key: string; label: string } | undefined,
+  row: Record<string, string | number>,
+  display: boolean,
+) {
+  if (!column) return "";
+  const cell = formatCell(column.key, row[column.key]);
+  const label = column.label.trim().toLowerCase();
+  if (!display || !label || !/^\d+$/.test(cell)) return cell;
+  return `${cell} ${label}`;
+}
+
 function WodBlockView({
   block,
   selectedVariantId,
   onSelectVariant,
+  board,
 }: {
   block: WodBlock;
   selectedVariantId?: string;
   onSelectVariant?: (id: string) => void;
+  board: WodBoard;
 }) {
   switch (block.type) {
     case "heading":
       return (
-        <Text type="text-semibold" style={{ fontSize: 20, lineHeight: 26 }}>
+        <Text
+          type="text-semibold"
+          style={{
+            fontSize: board.blockTitleSize,
+            lineHeight: board.blockTitleLine,
+          }}
+        >
           {block.text}
         </Text>
       );
     case "movementList":
-      return <MovementRows movements={block.items} />;
+      return <MovementRows movements={block.items} board={board} />;
     case "movementComplex":
       return (
-        <View style={{ gap: 8 }}>
+        <View style={{ gap: board.display ? 10 : 8 }}>
           {block.label ? (
-            <Text type="text-detail" color={muted}>
+            <Text
+              type="text-detail"
+              color={muted}
+              style={
+                board.display
+                  ? {
+                      fontSize: board.detailSize,
+                      lineHeight: board.detailLine,
+                    }
+                  : undefined
+              }
+            >
               {block.label}
             </Text>
           ) : null}
-          <MovementRows movements={block.movements} />
+          <MovementRows movements={block.movements} board={board} />
         </View>
       );
     case "protocol": {
       const pills = protocolPills(block);
       return (
-        <View style={{ gap: 12 }}>
-          <Text type="text-semibold" style={{ fontSize: 20, lineHeight: 26 }}>
+        <View style={{ gap: board.display ? 14 : 12 }}>
+          <Text
+            type="text-semibold"
+            style={{
+              fontSize: board.blockTitleSize,
+              lineHeight: board.blockTitleLine,
+            }}
+          >
             {block.label}
           </Text>
           {pills.length > 0 ? (
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
               {pills.map((pill) => (
-                <MetaPill key={pill} label={pill} />
+                <MetaPill key={pill} label={pill} board={board} />
               ))}
             </View>
           ) : null}
@@ -279,7 +353,6 @@ function WodBlockView({
       return (
         <View>
           {block.rows.map((row, index) => {
-            const titleColumn = rest[0];
             const subtitle = rest
               .slice(1)
               .map((column) => formatCell(column.key, row[column.key]))
@@ -292,12 +365,9 @@ function WodBlockView({
                     ? formatCell(setColumn.key, row[setColumn.key])
                     : null
                 }
-                title={
-                  titleColumn
-                    ? formatCell(titleColumn.key, row[titleColumn.key])
-                    : ""
-                }
+                title={setRowTitle(rest[0], row, board.display)}
                 subtitle={subtitle || null}
+                board={board}
               />
             );
           })}
@@ -306,24 +376,48 @@ function WodBlockView({
     }
     case "note":
       return (
-        <Text type="text-regular" color={muted} style={{ lineHeight: 22 }}>
+        <Text
+          type="text-regular"
+          color={muted}
+          style={
+            board.display
+              ? {
+                  fontSize: board.detailSize + 1,
+                  lineHeight: board.detailLine + 6,
+                }
+              : { lineHeight: 22 }
+          }
+        >
           {block.text}
         </Text>
       );
     case "alternative":
       return (
-        <View style={{ gap: 12 }}>
+        <View style={{ gap: board.display ? 14 : 12 }}>
           <View style={{ gap: 4 }}>
-            <Text type="text-semibold" style={{ fontSize: 20, lineHeight: 26 }}>
+            <Text
+              type="text-semibold"
+              style={{
+                fontSize: board.blockTitleSize,
+                lineHeight: board.blockTitleLine,
+              }}
+            >
               {block.label}
             </Text>
             {block.description ? (
-              <Text type="text-detail" color={muted} style={{ lineHeight: 18 }}>
+              <Text
+                type="text-detail"
+                color={muted}
+                style={{
+                  fontSize: board.detailSize,
+                  lineHeight: board.detailLine,
+                }}
+              >
                 {block.description}
               </Text>
             ) : null}
           </View>
-          <MovementRows movements={block.movements} />
+          <MovementRows movements={block.movements} board={board} />
         </View>
       );
     case "variants": {
@@ -334,15 +428,16 @@ function WodBlockView({
         );
       if (!selected) return null;
       return (
-        <View style={{ gap: 8 }}>
+        <View style={{ gap: board.display ? 12 : 8 }}>
           {block.options.length > 1 && onSelectVariant ? (
             <VariantPicker
               options={block.options}
               selectedId={selected.id}
               onSelect={onSelectVariant}
+              board={board}
             />
           ) : null}
-          <MovementRows movements={selected.movements} />
+          <MovementRows movements={selected.movements} board={board} />
         </View>
       );
     }
@@ -361,18 +456,45 @@ function WodBlockView({
             : `Complete within ${formatClock(block.timeCapSeconds)}`;
       return (
         <View
-          style={{ flexDirection: "row", alignItems: "flex-start", gap: 10 }}
+          style={{
+            flexDirection: "row",
+            alignItems: "flex-start",
+            gap: board.display ? 12 : 10,
+          }}
         >
           <Ionicons
             name={block.metric === "time" ? "time-outline" : "repeat-outline"}
-            size={16}
+            size={board.scoreIcon}
             color="#FFFFFF"
-            style={{ marginTop: 4 }}
+            style={{ marginTop: board.display ? 2 : 4 }}
           />
-          <View style={{ flex: 1, gap: 2 }}>
-            <Text type="text-semibold">{title}</Text>
+          <View style={{ flex: 1, gap: board.display ? 4 : 2 }}>
+            <Text
+              type="text-semibold"
+              style={
+                board.display
+                  ? {
+                      fontSize: board.movementSize,
+                      lineHeight: board.movementLine,
+                    }
+                  : undefined
+              }
+            >
+              {title}
+            </Text>
             {cap ? (
-              <Text type="text-detail" color={muted} style={{ lineHeight: 18 }}>
+              <Text
+                type="text-detail"
+                color={muted}
+                style={
+                  board.display
+                    ? {
+                        fontSize: board.detailSize,
+                        lineHeight: board.detailLine,
+                      }
+                    : { lineHeight: 18 }
+                }
+              >
                 {cap}
               </Text>
             ) : null}
@@ -392,14 +514,20 @@ function WodSectionView({
   index,
   selectedByKey,
   onSelectVariant,
+  board,
 }: {
   section: WodSection;
   index: number;
   selectedByKey: Record<string, string>;
   onSelectVariant: (key: string, id: string) => void;
+  board: WodBoard;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(board.display);
   const indexLabel = `${String(index + 1).padStart(2, "0")} / ${sectionKindLabel(section.type)}`;
+
+  useEffect(() => {
+    if (board.display) setOpen(true);
+  }, [board.display]);
 
   return (
     <View>
@@ -412,25 +540,35 @@ function WodSectionView({
           flexDirection: "row",
           alignItems: "center",
           gap: 12,
-          paddingVertical: 8,
+          paddingVertical: board.display ? 14 : 8,
           opacity: pressed ? 0.7 : 1,
         })}
       >
-        <View style={{ flex: 1, gap: 4 }}>
+        <View style={{ flex: 1, gap: board.display ? 6 : 4 }}>
           <Text
             type="text-medium"
             color="#8A8A8A"
-            style={{ fontSize: 12, lineHeight: 16, letterSpacing: 1.2 }}
+            style={{
+              fontSize: board.sectionLabelSize,
+              lineHeight: board.sectionLabelSize + 4,
+              letterSpacing: board.display ? 1.6 : 1.2,
+            }}
           >
             {indexLabel}
           </Text>
-          <Text type="text-semibold" style={{ fontSize: 22, lineHeight: 28 }}>
+          <Text
+            type="text-semibold"
+            style={{
+              fontSize: board.sectionTitleSize,
+              lineHeight: board.sectionTitleLine,
+            }}
+          >
             {section.title}
           </Text>
         </View>
         <Ionicons
           name={open ? "chevron-up" : "chevron-down"}
-          size={18}
+          size={board.chevron}
           color="#A3A3A3"
         />
       </Pressable>
@@ -441,7 +579,7 @@ function WodSectionView({
         }}
       />
       {open ? (
-        <View style={{ paddingTop: 22, gap: 22 }}>
+        <View style={{ paddingTop: board.blockGap, gap: board.blockGap }}>
           {section.blocks.map((block, blockIndex) => {
             const variantKey = `${section.id}:${blockIndex}`;
             const selectedVariantId =
@@ -452,6 +590,7 @@ function WodSectionView({
               <WodBlockView
                 key={variantKey}
                 block={block}
+                board={board}
                 selectedVariantId={selectedVariantId}
                 onSelectVariant={
                   block.type === "variants"
@@ -468,35 +607,77 @@ function WodSectionView({
 }
 
 export default function WodView({ wod }: { wod: Wod }) {
+  const board = useWodBoard();
   const [selectedByKey, setSelectedByKey] = useState<Record<string, string>>(
     {},
   );
+  const onSelectVariant = (key: string, id: string) =>
+    setSelectedByKey((current) => ({ ...current, [key]: id }));
+  const split = board.columns === 2 && wod.sections.length > 1;
+
+  function renderSection(section: WodSection, index: number) {
+    return (
+      <WodSectionView
+        key={section.id}
+        section={section}
+        index={index}
+        board={board}
+        selectedByKey={selectedByKey}
+        onSelectVariant={onSelectVariant}
+      />
+    );
+  }
 
   return (
     <View>
-      <View style={{ gap: 10 }}>
-        <Eyebrow>{wodCategoryLabels[wod.category].toUpperCase()}</Eyebrow>
+      <View style={{ gap: board.headerGap }}>
+        <Eyebrow
+          style={
+            board.display
+              ? { fontSize: board.sectionLabelSize, letterSpacing: 2.8 }
+              : undefined
+          }
+        >
+          {wodCategoryLabels[wod.category].toUpperCase()}
+        </Eyebrow>
         <Text
           accessibilityRole="header"
           type="heading-3"
-          style={{ letterSpacing: -0.4 }}
+          style={{
+            fontSize: board.titleSize,
+            lineHeight: board.titleLine,
+            letterSpacing: board.display ? -0.8 : -0.4,
+          }}
         >
           {wod.title}
         </Text>
       </View>
-      <View style={{ marginTop: 28, gap: 28 }}>
-        {wod.sections.map((section, index) => (
-          <WodSectionView
-            key={section.id}
-            section={section}
-            index={index}
-            selectedByKey={selectedByKey}
-            onSelectVariant={(key, id) =>
-              setSelectedByKey((current) => ({ ...current, [key]: id }))
-            }
-          />
-        ))}
-      </View>
+      {split ? (
+        <View
+          style={{
+            marginTop: 36,
+            flexDirection: "row",
+            alignItems: "flex-start",
+            gap: board.columnGap,
+          }}
+        >
+          <View style={{ flex: 1 }}>{renderSection(wod.sections[0], 0)}</View>
+          <View style={{ flex: 1, gap: board.sectionGap }}>
+            {wod.sections
+              .slice(1)
+              .map((section, index) => renderSection(section, index + 1))}
+          </View>
+        </View>
+      ) : (
+        <View
+          style={{
+            marginTop: board.display ? 32 : 28,
+            gap: board.sectionGap,
+          }}
+        >
+          {wod.sections.map((section, index) => renderSection(section, index))}
+        </View>
+      )}
     </View>
   );
 }
