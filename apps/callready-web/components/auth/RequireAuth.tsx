@@ -17,7 +17,7 @@ export function RequireAuth({ children }: { children: React.ReactNode }) {
   }, [router, status]);
 
   if (status !== "ready") {
-    return <LoadingScreen label="Checking session..." />;
+    return <LoadingScreen />;
   }
 
   return <>{children}</>;

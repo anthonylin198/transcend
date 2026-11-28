@@ -7,10 +7,10 @@ export const PRACTICE_MODES = [
     icon: "calls",
   },
   {
-    href: "/oral-boards",
-    title: "Oral Boards",
+    href: "/interviews",
+    title: "Interviews",
     description:
-      "Practice interview questions and develop confident, thoughtful responses.",
+      "Fire and ambulance interviews, oral boards, and a supervisor conversation.",
     icon: "boards",
   },
 ] as const;

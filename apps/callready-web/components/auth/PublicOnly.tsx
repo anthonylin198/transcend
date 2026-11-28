@@ -15,12 +15,8 @@ export function PublicOnly({ children }: { children: React.ReactNode }) {
     }
   }, [router, status]);
 
-  if (status === "loading") {
-    return <LoadingScreen label="Checking session..." />;
-  }
-
-  if (status === "ready") {
-    return <LoadingScreen label="Redirecting..." />;
+  if (status === "loading" || status === "ready") {
+    return <LoadingScreen />;
   }
 
   return <>{children}</>;
