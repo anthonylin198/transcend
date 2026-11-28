@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useAuthActions } from "@convex-dev/auth/react";
 
 const NAV_ITEMS = [
+  { href: "/home", label: "Home" },
   { href: "/workouts", label: "Workouts" },
   { href: "/schedule", label: "Schedule" },
   { href: "/challenges", label: "Challenges" },
@@ -31,7 +32,7 @@ export function AppTopNav() {
       <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-4">
         <div className="flex items-center gap-5">
           <Link
-            href="/workouts"
+            href="/home"
             className="text-sm font-semibold tracking-wide text-zinc-100"
           >
             FitOS

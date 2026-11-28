@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Text from "@/components/ui/Text";
+import { useWodBoard } from "@/components/workouts/wodBoard";
 import WodView from "@/components/workouts/WodView";
 import { toWod } from "@/data/wod";
 import { scheduledSlug } from "@/data/wodSchedule";
@@ -21,6 +22,7 @@ function firstSearchParam(value: string | string[] | undefined) {
 
 export default function WodScreen() {
   const insets = useSafeAreaInsets();
+  const board = useWodBoard();
   const router = useRouter();
   const scrollRef = useRef<ScrollView>(null);
   const params = useLocalSearchParams<{ id?: string; date?: string }>();
@@ -67,16 +69,20 @@ export default function WodScreen() {
         ref={scrollRef}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{
-          paddingTop: insets.top + 8,
-          paddingHorizontal: 24,
-          paddingBottom: insets.bottom + 36,
+          paddingTop: insets.top + (board.display ? 12 : 8),
+          paddingHorizontal: Math.max(
+            board.screenPadH,
+            insets.left,
+            insets.right,
+          ),
+          paddingBottom: insets.bottom + (board.display ? 48 : 36),
           alignItems: "center",
         }}
       >
-        <View style={{ width: "100%", maxWidth: 640 }}>
+        <View style={{ width: "100%", maxWidth: board.contentMaxWidth }}>
           <View
             style={{
-              minHeight: 56,
+              minHeight: board.display ? 64 : 56,
               flexDirection: "row",
               alignItems: "center",
               gap: 4,
@@ -91,7 +97,14 @@ export default function WodScreen() {
             >
               <Ionicons name="chevron-back" size={24} color="#FFFFFF" />
             </Pressable>
-            <Text type="heading-4" style={{ flex: 1 }}>
+            <Text
+              type="heading-4"
+              style={{
+                flex: 1,
+                fontSize: board.chromeTitle,
+                lineHeight: board.chromeTitle + 6,
+              }}
+            >
               WOD
             </Text>
             {selectedDate ? (
@@ -103,7 +116,11 @@ export default function WodScreen() {
                   hitSlop={8}
                   style={{ padding: 6 }}
                 >
-                  <Ionicons name="chevron-back" size={18} color="#FFFFFF" />
+                  <Ionicons
+                    name="chevron-back"
+                    size={board.chromeIcon}
+                    color="#FFFFFF"
+                  />
                 </Pressable>
                 <Pressable
                   accessibilityRole="button"
@@ -112,9 +129,15 @@ export default function WodScreen() {
                   hitSlop={8}
                   style={{ paddingVertical: 6, paddingHorizontal: 2 }}
                 >
-                  <Text type="text-semibold">
+                  <Text
+                    type="text-semibold"
+                    style={{
+                      fontSize: board.chromeDate,
+                      lineHeight: board.chromeDate + 8,
+                    }}
+                  >
                     {new Intl.DateTimeFormat(undefined, {
-                      weekday: "short",
+                      weekday: board.display ? "long" : "short",
                       month: "short",
                       day: "numeric",
                     }).format(selectedDate)}
@@ -127,7 +150,11 @@ export default function WodScreen() {
                   hitSlop={8}
                   style={{ padding: 6 }}
                 >
-                  <Ionicons name="chevron-forward" size={18} color="#FFFFFF" />
+                  <Ionicons
+                    name="chevron-forward"
+                    size={board.chromeIcon}
+                    color="#FFFFFF"
+                  />
                 </Pressable>
               </View>
             ) : null}

@@ -35,7 +35,7 @@ function safeInternalPath(search: string) {
     next.startsWith("/sign-in") ||
     next.includes("\\")
   ) {
-    return "/workouts";
+    return "/home";
   }
   return next;
 }
