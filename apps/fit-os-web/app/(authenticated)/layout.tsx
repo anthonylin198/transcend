@@ -1,5 +1,4 @@
 import { RequireAuth } from "@/components/auth/RequireAuth";
-import { AppTopNav } from "@/components/layout/AppTopNav";
 import { Providers } from "../providers";
 
 export default function AuthenticatedLayout({
@@ -10,10 +9,7 @@ export default function AuthenticatedLayout({
   return (
     <Providers>
       <RequireAuth>
-        <div className="min-h-screen bg-black text-white">
-          <AppTopNav />
-          <div className="mx-auto w-full max-w-5xl px-5 py-6">{children}</div>
-        </div>
+        <div className="min-h-screen bg-black text-white">{children}</div>
       </RequireAuth>
     </Providers>
   );

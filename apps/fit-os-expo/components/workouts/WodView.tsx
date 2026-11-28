@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import { Pressable, StyleSheet, View } from "react-native";
 import Eyebrow from "@/components/ui/Eyebrow";
@@ -523,11 +523,12 @@ function WodSectionView({
   board: WodBoard;
 }) {
   const [open, setOpen] = useState(board.display);
-  const indexLabel = `${String(index + 1).padStart(2, "0")} / ${sectionKindLabel(section.type)}`;
-
-  useEffect(() => {
+  const [displayMode, setDisplayMode] = useState(board.display);
+  if (board.display !== displayMode) {
+    setDisplayMode(board.display);
     if (board.display) setOpen(true);
-  }, [board.display]);
+  }
+  const indexLabel = `${String(index + 1).padStart(2, "0")} / ${sectionKindLabel(section.type)}`;
 
   return (
     <View>
