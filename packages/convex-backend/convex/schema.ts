@@ -115,6 +115,14 @@ export default defineSchema({
     createdAt: v.number(),
     updatedAt: v.number(),
   }).index("by_profile_id", ["profileId"]),
+  // One 1-rep max per lift. Workout percentages use these to show a bar weight.
+  liftMaxes: defineTable({
+    profileId: v.id("profiles"),
+    name: v.string(),
+    pounds: v.number(),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  }).index("by_profile_id", ["profileId"]),
   workoutLogs: defineTable({
     profileId: v.id("profiles"),
     // Local calendar day (YYYY-MM-DD) supplied by the client. Not derived from createdAt.

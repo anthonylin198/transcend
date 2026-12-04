@@ -322,6 +322,11 @@ export default function YouScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const data = useQuery(api.friends.listFriends.listFriends);
+  const liftMaxes = useQuery(api.liftMaxes.listLiftMaxes.listLiftMaxes);
+  const liftSummary =
+    liftMaxes && liftMaxes.length > 0
+      ? liftMaxes.map((max) => max.name).join(", ")
+      : "So 75% on a workout becomes a weight";
   const respond = useMutation(
     api.friends.respondToFriendRequest.respondToFriendRequest,
   );
@@ -494,6 +499,32 @@ export default function YouScreen() {
                 <Text type="text-semibold">Manage saved meals</Text>
                 <Text type="text-detail" color="#9CA3AF">
                   Reuse calories, protein, and a description
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color="#9CA3AF" />
+            </Pressable>
+
+            <SectionTitle>1-rep maxes</SectionTitle>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Manage 1-rep maxes"
+              onPress={() => router.push("/(authenticated)/lift-maxes")}
+              style={({ pressed }) => ({
+                minHeight: 52,
+                borderRadius: 12,
+                borderWidth: 1,
+                borderColor: "#262626",
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "space-between",
+                paddingHorizontal: 14,
+                opacity: pressed ? 0.7 : 1,
+              })}
+            >
+              <View style={{ flex: 1, paddingVertical: 12, gap: 2 }}>
+                <Text type="text-semibold">Manage 1-rep maxes</Text>
+                <Text type="text-detail" color="#9CA3AF" numberOfLines={2}>
+                  {liftSummary}
                 </Text>
               </View>
               <Ionicons name="chevron-forward" size={18} color="#9CA3AF" />

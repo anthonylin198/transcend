@@ -12,13 +12,14 @@ import ShareDayModal, { type ShareDay } from "@/components/feed/ShareDayModal";
 import ShareItemModal, {
   type ShareItem,
 } from "@/components/feed/ShareItemModal";
+import FriendTotals, {
+  type FriendTotalPerson,
+} from "@/components/feed/FriendTotals";
 import StepChallengeCard from "@/components/feed/StepChallengeCard";
 import Text from "@/components/ui/Text";
-import { appFonts } from "@/constants/fonts";
 import { useDaySteps } from "@/hooks/useDaySteps";
 import { useSyncDailyActivity } from "@/hooks/useSyncDailyActivity";
 import { useLocalToday } from "@/hooks/useLocalToday";
-import { formatCompactCount, groupWeekStats } from "@/utils/groupWeek";
 import {
   addDays,
   eachDateKeyOfWeek,
@@ -60,6 +61,16 @@ function entryForDay(
     steps: person.activity.find((day) => day.date === dateKey)?.steps ?? null,
     calorieLogs: person.calorieLogs.filter((log) => log.date === dateKey),
     workouts: person.workouts.filter((workout) => workout.date === dateKey),
+  };
+}
+
+function weekTotals(person: FeedPerson, name: string): FriendTotalPerson {
+  return {
+    profileId: person.profileId,
+    name,
+    workouts: person.workouts.length,
+    steps: person.activity.reduce((sum, day) => sum + day.steps, 0),
+    calories: person.calorieLogs.reduce((sum, log) => sum + log.calories, 0),
   };
 }
 
@@ -350,10 +361,15 @@ export default function FeedScreen() {
   const [openDay, setOpenDay] = useState<OpenDay | null>(null);
   const [shareItem, setShareItem] = useState<ShareItem | null>(null);
   const healthEnabled = feed?.healthSyncEnabled ?? false;
-  const stats = useMemo(
-    () => (feed ? groupWeekStats([feed.me, ...feed.friends]) : null),
-    [feed],
-  );
+  const friendTotals = useMemo(() => {
+    if (!feed) return null;
+    return [
+      weekTotals(feed.me, "You"),
+      ...feed.friends.map((person) =>
+        weekTotals(person, person.displayName?.trim() || "Unnamed"),
+      ),
+    ];
+  }, [feed]);
   useSyncDailyActivity(
     healthEnabled,
     week.startKey,
@@ -450,62 +466,23 @@ export default function FeedScreen() {
           </Pressable>
         </View>
 
-        {challenge ? (
-          <View style={{ marginTop: 18 }}>
-            <StepChallengeCard
-              key={week.startKey}
-              challenge={challenge}
+        {challenge === undefined || !friendTotals ? null : (
+          <View style={{ marginTop: 18, gap: 12 }}>
+            {challenge ? (
+              <StepChallengeCard
+                key={week.startKey}
+                challenge={challenge}
+                weekLabel={formatWeekRange(week.start, week.end)}
+                showToday={isCurrentWeek}
+              />
+            ) : null}
+            <FriendTotals
+              people={friendTotals}
               weekLabel={formatWeekRange(week.start, week.end)}
-              showToday={isCurrentWeek}
+              emphasizeSteps={!challenge}
             />
           </View>
-        ) : challenge === undefined ? null : stats ? (
-          <View style={{ marginTop: 18, gap: 10 }}>
-            <Eyebrow color="#A3A3A3">FRIEND TOTALS</Eyebrow>
-            <View
-              accessibilityLabel={`Friend totals, ${stats.workouts} workouts, ${formatCalories(stats.steps)} steps, ${formatCalories(stats.caloriesEaten)} calories eaten`}
-              style={{ flexDirection: "row", gap: 8 }}
-            >
-              {(
-                [
-                  [formatCalories(stats.workouts), "WORKOUTS"],
-                  [formatCompactCount(stats.steps), "STEPS"],
-                  [formatCalories(stats.caloriesEaten), "CALORIES"],
-                ] as const
-              ).map(([value, label]) => (
-                <View
-                  key={label}
-                  style={{
-                    flex: 1,
-                    minHeight: 72,
-                    borderRadius: 14,
-                    borderWidth: 1,
-                    borderColor: "#262626",
-                    backgroundColor: "#0A0A0A",
-                    paddingHorizontal: 12,
-                    paddingVertical: 12,
-                    gap: 6,
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <Text
-                    numberOfLines={1}
-                    adjustsFontSizeToFit
-                    style={{
-                      fontFamily: appFonts.semiBold,
-                      fontSize: 20,
-                      lineHeight: 24,
-                      letterSpacing: -0.5,
-                    }}
-                  >
-                    {value}
-                  </Text>
-                  <Eyebrow>{label}</Eyebrow>
-                </View>
-              ))}
-            </View>
-          </View>
-        ) : null}
+        )}
 
         {feed === undefined ? (
           <Text type="text-detail" color="#9CA3AF" style={{ marginTop: 24 }}>
