@@ -383,8 +383,8 @@ export default function ChallengesPage() {
         ) : onFeed === null ? (
           <p className="mt-3 text-sm text-zinc-400">
             {isCurrentWeek
-              ? "No step challenge this week. Friend totals stay at the top of the Feed until one is set."
-              : `No step challenge for ${week.label}. Friend totals stay on the Feed for that week until one is set.`}
+              ? "No step challenge this week. Friend totals stay at the top of the Feed, and a challenge sits above them once one is set."
+              : `No step challenge for ${week.label}. Friend totals stay on the Feed for that week, and a challenge sits above them once one is set.`}
           </p>
         ) : (
           <div className="mt-4 space-y-4">

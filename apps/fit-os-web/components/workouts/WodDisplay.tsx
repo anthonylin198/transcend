@@ -1,6 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  annotateLoadText,
+  api,
+  appendLoad,
+  basisSentence,
+  isPercentColumn,
+  percentContexts,
+  resolvePercentLoad,
+  soleBasis,
+  useQuery,
+  type LoadScope,
+  type ResolvedLoad,
+} from "@transcend/convex";
 import {
   wodCategoryLabels,
   type StoredWod,
@@ -28,7 +41,7 @@ function sectionKindLabel(type: string) {
   return type.replace(/[-_]/g, " ").toUpperCase();
 }
 
-function movementParts(movement: WodMovement) {
+function movementParts(movement: WodMovement, scope: LoadScope) {
   const subtitle: string[] = [];
   let quantity: string | null = null;
 
@@ -48,7 +61,15 @@ function movementParts(movement: WodMovement) {
       `${movement.weight.male}/${movement.weight.female} ${movement.weight.unit}`,
     );
   }
-  if (movement.prescription) subtitle.push(movement.prescription);
+  if (movement.prescription) {
+    subtitle.push(
+      annotateLoadText(
+        movement.prescription,
+        [movement.name, scope.sectionTitle, scope.notes],
+        scope.maxes,
+      ),
+    );
+  }
 
   return {
     quantity,
@@ -101,11 +122,17 @@ function DetailLine({
   );
 }
 
-function MovementRows({ movements }: { movements: readonly WodMovement[] }) {
+function MovementRows({
+  movements,
+  scope,
+}: {
+  movements: readonly WodMovement[];
+  scope: LoadScope;
+}) {
   return (
     <div>
       {movements.map((movement, index) => {
-        const parts = movementParts(movement);
+        const parts = movementParts(movement, scope);
         return (
           <DetailLine
             key={`${movement.name}-${index}`}
@@ -186,23 +213,25 @@ function WodBlockView({
   block,
   selectedVariantId,
   onSelectVariant,
+  scope,
 }: {
   block: WodBlock;
   selectedVariantId?: string;
   onSelectVariant?: (id: string) => void;
+  scope: LoadScope;
 }) {
   switch (block.type) {
     case "heading":
       return <h3 className="text-2xl font-semibold">{block.text}</h3>;
     case "movementList":
-      return <MovementRows movements={block.items} />;
+      return <MovementRows movements={block.items} scope={scope} />;
     case "movementComplex":
       return (
         <div className="space-y-2">
           {block.label ? (
             <p className="text-base text-zinc-500">{block.label}</p>
           ) : null}
-          <MovementRows movements={block.movements} />
+          <MovementRows movements={block.movements} scope={scope} />
         </div>
       );
     case "protocol": {
@@ -228,31 +257,71 @@ function WodBlockView({
     case "setTable": {
       const setColumn = block.columns.find((column) => column.key === "set");
       const rest = block.columns.filter((column) => column.key !== "set");
+      const liftColumn = block.columns.find((column) => column.key === "lift");
+      const prepared = block.rows.map((row) => {
+        const rowLift = liftColumn ? String(row[liftColumn.key] ?? "") : "";
+        const loadFor = (key: string) =>
+          isPercentColumn(key)
+            ? resolvePercentLoad(
+                row[key],
+                percentContexts(row[key], rowLift, scope),
+                scope.maxes,
+              )
+            : null;
+        const titleColumn = rest[0];
+        return {
+          row,
+          titleLoad: titleColumn ? loadFor(titleColumn.key) : null,
+          subtitleParts: rest.slice(1).map((column) => ({
+            plain: formatCell(column.key, row[column.key]),
+            load: loadFor(column.key),
+          })),
+        };
+      });
+      const loads = prepared.flatMap((item) =>
+        [item.titleLoad, ...item.subtitleParts.map((part) => part.load)].filter(
+          (load): load is ResolvedLoad => load != null,
+        ),
+      );
+      const shared = soleBasis(loads);
+      const withBasis = shared == null;
       return (
         <div>
-          {block.rows.map((row, index) => {
-            const subtitle = rest
-              .slice(1)
-              .map((column) => formatCell(column.key, row[column.key]))
+          {prepared.map((item, index) => {
+            const subtitle = item.subtitleParts
+              .map((part) => appendLoad(part.plain, part.load, withBasis))
               .join(" · ");
             return (
               <DetailLine
                 key={index}
                 quantity={
                   setColumn
-                    ? formatCell(setColumn.key, row[setColumn.key])
+                    ? formatCell(setColumn.key, item.row[setColumn.key])
                     : null
                 }
-                title={setRowTitle(rest[0], row)}
+                title={appendLoad(
+                  setRowTitle(rest[0], item.row),
+                  item.titleLoad,
+                  withBasis,
+                )}
                 subtitle={subtitle || null}
               />
             );
           })}
+          {shared ? (
+            <p className="mt-3 text-sm text-zinc-500">
+              {basisSentence(shared)}
+            </p>
+          ) : null}
         </div>
       );
     }
     case "note":
-      return <p className="text-base leading-7 text-zinc-400">{block.text}</p>;
+      return (
+        <p className="text-base leading-7 text-zinc-400">
+          {annotateLoadText(block.text, [scope.sectionTitle], scope.maxes)}
+        </p>
+      );
     case "alternative":
       return (
         <div className="space-y-3">
@@ -264,7 +333,7 @@ function WodBlockView({
               </p>
             ) : null}
           </div>
-          <MovementRows movements={block.movements} />
+          <MovementRows movements={block.movements} scope={scope} />
         </div>
       );
     case "variants": {
@@ -283,7 +352,7 @@ function WodBlockView({
               onSelect={onSelectVariant}
             />
           ) : null}
-          <MovementRows movements={selected.movements} />
+          <MovementRows movements={selected.movements} scope={scope} />
         </div>
       );
     }
@@ -314,17 +383,34 @@ function WodBlockView({
   }
 }
 
+function sectionScope(
+  section: WodSection,
+  maxes: LoadScope["maxes"],
+): LoadScope {
+  return {
+    maxes,
+    sectionTitle: section.title,
+    notes: section.blocks
+      .filter((block) => block.type === "note")
+      .map((block) => block.text)
+      .join(" "),
+  };
+}
+
 function WodSectionView({
   section,
   index,
   selectedByKey,
   onSelectVariant,
+  maxes,
 }: {
   section: WodSection;
   index: number;
   selectedByKey: Record<string, string>;
   onSelectVariant: (key: string, id: string) => void;
+  maxes: LoadScope["maxes"];
 }) {
+  const scope = sectionScope(section, maxes);
   return (
     <section>
       <p className="text-xs tracking-[0.16em] text-zinc-500">
@@ -345,6 +431,7 @@ function WodSectionView({
             <WodBlockView
               key={variantKey}
               block={block}
+              scope={scope}
               selectedVariantId={selectedVariantId}
               onSelectVariant={
                 block.type === "variants"
@@ -366,6 +453,7 @@ function FocusedPart({
   onSelectVariant,
   onClose,
   onSelect,
+  maxes,
 }: {
   wod: StoredWod;
   index: number;
@@ -373,6 +461,7 @@ function FocusedPart({
   onSelectVariant: (key: string, id: string) => void;
   onClose: () => void;
   onSelect: (index: number) => void;
+  maxes: LoadScope["maxes"];
 }) {
   const section = wod.sections[index];
   const previous = wod.sections[index - 1];
@@ -455,6 +544,7 @@ function FocusedPart({
             <WodSectionView
               section={section}
               index={index}
+              maxes={maxes}
               selectedByKey={selectedByKey}
               onSelectVariant={onSelectVariant}
             />
@@ -496,6 +586,15 @@ function FocusedPart({
 }
 
 export function WodDisplay({ wod }: { wod: StoredWod }) {
+  const liftMaxes = useQuery(api.liftMaxes.listLiftMaxes.listLiftMaxes);
+  const maxes = useMemo(
+    () =>
+      (liftMaxes ?? []).map((max) => ({
+        name: max.name,
+        pounds: max.pounds,
+      })),
+    [liftMaxes],
+  );
   const [focusIndex, setFocusIndex] = useState<number | null>(null);
   const [selectedByKey, setSelectedByKey] = useState<Record<string, string>>(
     {},
@@ -543,6 +642,7 @@ export function WodDisplay({ wod }: { wod: StoredWod }) {
         <FocusedPart
           wod={wod}
           index={focusIndex}
+          maxes={maxes}
           selectedByKey={selectedByKey}
           onSelectVariant={onSelectVariant}
           onClose={() => setFocusIndex(null)}
