@@ -61,7 +61,9 @@ export default function HomePage() {
 
       <div className="mt-8 border-t border-[#2a2a2e] pt-8">
         <div className="flex items-center justify-between gap-4">
-          <h2 className="text-base font-semibold text-white">Recent sessions</h2>
+          <h2 className="text-base font-semibold text-white">
+            Recent sessions
+          </h2>
           <Link
             href="/history"
             className="text-sm text-zinc-500 transition hover:text-zinc-300"

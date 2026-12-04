@@ -71,8 +71,7 @@ const PLURAL: Record<string, string> = {
   benches: "bench",
 };
 
-const PERCENT_RE =
-  /(\d+(?:\.\d+)?)(?:\s*[–—-]\s*\d+(?:\.\d+)?)?\s*%\+?/g;
+const PERCENT_RE = /(\d+(?:\.\d+)?)(?:\s*[–—-]\s*\d+(?:\.\d+)?)?\s*%\+?/g;
 
 function normalize(value: string) {
   return value
@@ -102,9 +101,7 @@ function canonicalIds(value: string) {
     }
   }
 
-  hits.sort(
-    (a, b) => b.end - b.start - (a.end - a.start) || a.start - b.start,
-  );
+  hits.sort((a, b) => b.end - b.start - (a.end - a.start) || a.start - b.start);
   const used: { start: number; end: number }[] = [];
   const found: { start: number; id: string }[] = [];
   for (const hit of hits) {

@@ -309,7 +309,9 @@ function WodBlockView({
             );
           })}
           {shared ? (
-            <p className="mt-3 text-sm text-zinc-500">{basisSentence(shared)}</p>
+            <p className="mt-3 text-sm text-zinc-500">
+              {basisSentence(shared)}
+            </p>
           ) : null}
         </div>
       );

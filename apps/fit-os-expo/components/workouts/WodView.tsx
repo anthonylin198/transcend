@@ -326,7 +326,9 @@ function WodBlockView({
         </Text>
       );
     case "movementList":
-      return <MovementRows movements={block.items} board={board} scope={scope} />;
+      return (
+        <MovementRows movements={block.items} board={board} scope={scope} />
+      );
     case "movementComplex":
       return (
         <View style={{ gap: board.display ? 10 : 8 }}>
@@ -346,7 +348,11 @@ function WodBlockView({
               {block.label}
             </Text>
           ) : null}
-          <MovementRows movements={block.movements} board={board} scope={scope} />
+          <MovementRows
+            movements={block.movements}
+            board={board}
+            scope={scope}
+          />
         </View>
       );
     case "protocol": {
@@ -482,7 +488,11 @@ function WodBlockView({
               </Text>
             ) : null}
           </View>
-          <MovementRows movements={block.movements} board={board} scope={scope} />
+          <MovementRows
+            movements={block.movements}
+            board={board}
+            scope={scope}
+          />
         </View>
       );
     case "variants": {
@@ -502,7 +512,11 @@ function WodBlockView({
               board={board}
             />
           ) : null}
-          <MovementRows movements={selected.movements} board={board} scope={scope} />
+          <MovementRows
+            movements={selected.movements}
+            board={board}
+            scope={scope}
+          />
         </View>
       );
     }
@@ -574,7 +588,10 @@ function WodBlockView({
   }
 }
 
-function sectionScope(section: WodSection, maxes: LoadScope["maxes"]): LoadScope {
+function sectionScope(
+  section: WodSection,
+  maxes: LoadScope["maxes"],
+): LoadScope {
   return {
     maxes,
     sectionTitle: section.title,
