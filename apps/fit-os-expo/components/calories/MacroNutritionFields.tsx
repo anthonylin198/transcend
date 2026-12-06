@@ -1,9 +1,14 @@
+import { useEffect, useRef } from "react";
 import { TextInput, View } from "react-native";
 import {
   MAX_NUTRITION_DESCRIPTION_LENGTH,
   sanitizeCalories,
   sanitizeProtein,
 } from "@/components/calories/NutritionFields";
+import {
+  suggestMissingMacro,
+  type MacroSlot,
+} from "@/components/calories/macroFill";
 import Text from "@/components/ui/Text";
 import { appFonts } from "@/constants/fonts";
 
@@ -122,6 +127,59 @@ export default function MacroNutritionFields({
   descriptionFirst = false,
   autoFocus = "calories",
 }: MacroNutritionFieldsProps) {
+  const managed = useRef<{ slot: MacroSlot; value: string } | null>(null);
+  const skipSlot = useRef<MacroSlot | null>(null);
+  const seenCalories = useRef(calories);
+
+  const values: Record<MacroSlot, string> = { protein, carbs, fat };
+  const writeMacro = (slot: MacroSlot, value: string) => {
+    if (slot === "protein") onProtein(value);
+    if (slot === "carbs") onCarbs(value);
+    if (slot === "fat") onFat(value);
+  };
+
+  const editMacro = (slot: MacroSlot, value: string) => {
+    if (managed.current?.slot === slot && value !== managed.current.value) {
+      managed.current = null;
+      skipSlot.current = slot;
+    } else if (skipSlot.current && skipSlot.current !== slot) {
+      skipSlot.current = null;
+    }
+    writeMacro(slot, value);
+  };
+
+  useEffect(() => {
+    if (!editable) return;
+
+    if (seenCalories.current !== calories) {
+      seenCalories.current = calories;
+      skipSlot.current = null;
+    }
+
+    const suggestion = suggestMissingMacro({
+      calories,
+      protein: managed.current?.slot === "protein" ? "" : protein,
+      carbs: managed.current?.slot === "carbs" ? "" : carbs,
+      fat: managed.current?.slot === "fat" ? "" : fat,
+    });
+
+    if (!suggestion || suggestion.slot === skipSlot.current) {
+      if (!managed.current) return;
+      const slot = managed.current.slot;
+      managed.current = null;
+      if (values[slot] !== "") writeMacro(slot, "");
+      return;
+    }
+
+    if (values[suggestion.slot] === suggestion.value) {
+      managed.current = suggestion;
+      return;
+    }
+
+    managed.current = suggestion;
+    writeMacro(suggestion.slot, suggestion.value);
+  }, [calories, protein, carbs, fat, editable]);
+
   const descriptionField = (
     <View style={{ gap: 6 }}>
       <FieldLabel>{descriptionLabel}</FieldLabel>
@@ -161,21 +219,21 @@ export default function MacroNutritionFields({
           label="Protein"
           accessibilityLabel="Protein in grams"
           value={protein}
-          onChange={onProtein}
+          onChange={(value) => editMacro("protein", value)}
           editable={editable}
         />
         <MacroCell
           label="Carbs"
           accessibilityLabel="Carbohydrates in grams"
           value={carbs}
-          onChange={onCarbs}
+          onChange={(value) => editMacro("carbs", value)}
           editable={editable}
         />
         <MacroCell
           label="Fat"
           accessibilityLabel="Fat in grams"
           value={fat}
-          onChange={onFat}
+          onChange={(value) => editMacro("fat", value)}
           editable={editable}
         />
         <MacroCell
