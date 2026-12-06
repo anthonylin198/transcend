@@ -8,6 +8,7 @@ import {
   applyUpdateCalorieLogOptimisticUpdate,
 } from "@/components/calories/calorieLogOptimistic";
 import { LogOverlaySlot } from "@/components/calories/LogOverlayHost";
+import MacroNutritionFields from "@/components/calories/MacroNutritionFields";
 import NutritionFields, {
   MAX_NUTRITION_DESCRIPTION_LENGTH,
   sanitizeCalories,
@@ -304,43 +305,66 @@ function LogCaloriesForm({
               </Pressable>
             </View>
 
-            <NutritionFields
-              calories={calories}
-              protein={protein}
-              description={description}
-              showMacros={trackMacros}
-              fat={fat}
-              carbs={carbs}
-              fiber={fiber}
-              onCalories={(value) => {
-                setCalories(value);
-                setError(null);
-              }}
-              onProtein={(value) => {
-                setProtein(value);
-                setError(null);
-              }}
-              onFat={(value) => {
-                setFat(value);
-                setError(null);
-              }}
-              onCarbs={(value) => {
-                setCarbs(value);
-                setError(null);
-              }}
-              onFiber={(value) => {
-                setFiber(value);
-                setError(null);
-              }}
-              onDescription={(value) => {
-                setDescription(value);
-                setError(null);
-              }}
-              editable={!saving}
-              descriptionLabel="Description (optional)"
-              descriptionPlaceholder="What was it?"
-              autoFocus="calories"
-            />
+            {trackMacros ? (
+              <MacroNutritionFields
+                calories={calories}
+                protein={protein}
+                fat={fat}
+                carbs={carbs}
+                fiber={fiber}
+                description={description}
+                onCalories={(value) => {
+                  setCalories(value);
+                  setError(null);
+                }}
+                onProtein={(value) => {
+                  setProtein(value);
+                  setError(null);
+                }}
+                onFat={(value) => {
+                  setFat(value);
+                  setError(null);
+                }}
+                onCarbs={(value) => {
+                  setCarbs(value);
+                  setError(null);
+                }}
+                onFiber={(value) => {
+                  setFiber(value);
+                  setError(null);
+                }}
+                onDescription={(value) => {
+                  setDescription(value);
+                  setError(null);
+                }}
+                editable={!saving}
+                descriptionLabel="Description (optional)"
+                descriptionPlaceholder="What was it?"
+                autoFocus="calories"
+              />
+            ) : (
+              <NutritionFields
+                calories={calories}
+                protein={protein}
+                description={description}
+                onCalories={(value) => {
+                  setCalories(value);
+                  setError(null);
+                }}
+                onProtein={(value) => {
+                  setProtein(value);
+                  setError(null);
+                }}
+                onDescription={(value) => {
+                  setDescription(value);
+                  setError(null);
+                }}
+                editable={!saving}
+                descriptionLabel="Description (optional)"
+                descriptionPlaceholder="What was it?"
+                autoFocus="calories"
+              />
+            )}
 
             {error ? (
               <Text type="text-detail" color="#F87171">

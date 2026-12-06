@@ -5,6 +5,7 @@ import { View } from "react-native";
 import CaloriePage, {
   CaloriePrimaryButton,
 } from "@/components/calories/CaloriePage";
+import MacroNutritionFields from "@/components/calories/MacroNutritionFields";
 import NutritionFields, {
   MAX_NUTRITION_DESCRIPTION_LENGTH,
   sanitizeCalories,
@@ -168,44 +169,68 @@ export default function SavedMealForm({
         </View>
       }
     >
-      <NutritionFields
-        calories={calories}
-        protein={protein}
-        description={description}
-        showMacros={trackMacros}
-        fat={fat}
-        carbs={carbs}
-        fiber={fiber}
-        onCalories={(value) => {
-          setCalories(value);
-          setError(null);
-        }}
-        onProtein={(value) => {
-          setProtein(value);
-          setError(null);
-        }}
-        onFat={(value) => {
-          setFat(value);
-          setError(null);
-        }}
-        onCarbs={(value) => {
-          setCarbs(value);
-          setError(null);
-        }}
-        onFiber={(value) => {
-          setFiber(value);
-          setError(null);
-        }}
-        onDescription={(value) => {
-          setDescription(value);
-          setError(null);
-        }}
-        editable={!saving}
-        descriptionLabel="Description"
-        descriptionPlaceholder="Chicken and rice"
-        descriptionFirst
-        autoFocus="description"
-      />
+      {trackMacros ? (
+        <MacroNutritionFields
+          calories={calories}
+          protein={protein}
+          fat={fat}
+          carbs={carbs}
+          fiber={fiber}
+          description={description}
+          onCalories={(value) => {
+            setCalories(value);
+            setError(null);
+          }}
+          onProtein={(value) => {
+            setProtein(value);
+            setError(null);
+          }}
+          onFat={(value) => {
+            setFat(value);
+            setError(null);
+          }}
+          onCarbs={(value) => {
+            setCarbs(value);
+            setError(null);
+          }}
+          onFiber={(value) => {
+            setFiber(value);
+            setError(null);
+          }}
+          onDescription={(value) => {
+            setDescription(value);
+            setError(null);
+          }}
+          editable={!saving}
+          descriptionLabel="Description"
+          descriptionPlaceholder="Chicken and rice"
+          descriptionFirst
+          autoFocus="description"
+        />
+      ) : (
+        <NutritionFields
+          calories={calories}
+          protein={protein}
+          description={description}
+          onCalories={(value) => {
+            setCalories(value);
+            setError(null);
+          }}
+          onProtein={(value) => {
+            setProtein(value);
+            setError(null);
+          }}
+          onDescription={(value) => {
+            setDescription(value);
+            setError(null);
+          }}
+          editable={!saving}
+          descriptionLabel="Description"
+          descriptionPlaceholder="Chicken and rice"
+          descriptionFirst
+          autoFocus="description"
+        />
+      )}
     </CaloriePage>
   );
 }

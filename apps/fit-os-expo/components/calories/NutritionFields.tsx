@@ -57,13 +57,6 @@ type NutritionFieldsProps = {
   onCalories: (value: string) => void;
   onProtein: (value: string) => void;
   onDescription: (value: string) => void;
-  showMacros?: boolean;
-  fat?: string;
-  carbs?: string;
-  fiber?: string;
-  onFat?: (value: string) => void;
-  onCarbs?: (value: string) => void;
-  onFiber?: (value: string) => void;
   editable?: boolean;
   descriptionLabel: string;
   descriptionPlaceholder: string;
@@ -109,13 +102,6 @@ export default function NutritionFields({
   onCalories,
   onProtein,
   onDescription,
-  showMacros = false,
-  fat = "",
-  carbs = "",
-  fiber = "",
-  onFat,
-  onCarbs,
-  onFiber,
   editable = true,
   descriptionLabel,
   descriptionPlaceholder,
@@ -163,31 +149,6 @@ export default function NutritionFields({
         onChange={onProtein}
         editable={editable}
       />
-      {showMacros ? (
-        <>
-          <GramField
-            label="Fat (g)"
-            accessibilityLabel="Fat in grams"
-            value={fat}
-            onChange={onFat ?? (() => undefined)}
-            editable={editable}
-          />
-          <GramField
-            label="Carbohydrates (g)"
-            accessibilityLabel="Carbohydrates in grams"
-            value={carbs}
-            onChange={onCarbs ?? (() => undefined)}
-            editable={editable}
-          />
-          <GramField
-            label="Fiber (g)"
-            accessibilityLabel="Fiber in grams"
-            value={fiber}
-            onChange={onFiber ?? (() => undefined)}
-            editable={editable}
-          />
-        </>
-      ) : null}
     </>
   );
 
