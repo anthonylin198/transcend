@@ -38,11 +38,15 @@ export function registerCalorieWidget() {
   getWidgetApi()?.reload();
 }
 
-export function syncCalorieWidget(logs: DatedCalorieLog[], today: Date) {
+export function syncCalorieWidget(
+  logs: DatedCalorieLog[],
+  today: Date,
+  trackMacros = false,
+) {
   const widget = getWidgetApi();
   if (!widget) return;
 
-  const entries = buildCalorieWidgetTimeline(logs, today);
+  const entries = buildCalorieWidgetTimeline(logs, today, trackMacros);
   const payload = JSON.stringify({
     current: entries[0]?.props,
     upcoming: entries[1]?.props,

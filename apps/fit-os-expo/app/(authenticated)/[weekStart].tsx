@@ -18,6 +18,7 @@ import ShareWeekModal, {
 import Text from "@/components/ui/Text";
 import WorkoutLogList from "@/components/workouts/WorkoutLogList";
 import { useSyncDailyActivity } from "@/hooks/useSyncDailyActivity";
+import { useMacroTrackingEnabled } from "@/hooks/useMacroTrackingEnabled";
 import { useLocalToday } from "@/hooks/useLocalToday";
 import { groupWeekStats } from "@/utils/groupWeek";
 import {
@@ -27,6 +28,8 @@ import {
   formatCalories,
   formatProtein,
   formatShortDate,
+  formatTrackedMacros,
+  macroTotal,
   formatWeekRange,
   getSundayWeek,
   parseLocalDateKey,
@@ -56,6 +59,7 @@ export default function CalorieWeekScreen() {
   const [shareOpen, setShareOpen] = useState(false);
   const [friendsOpen, setFriendsOpen] = useState(false);
   const [weightOpen, setWeightOpen] = useState(false);
+  const trackMacros = useMacroTrackingEnabled();
   const today = useLocalToday();
   const todayKey = toLocalDateKey(today);
   const queryRange = useMemo(() => {
@@ -235,7 +239,11 @@ export default function CalorieWeekScreen() {
                   <WeekAverageValue
                     calories={average.calories}
                     proteinG={average.proteinG}
+                    fatG={average.fatG}
+                    carbsG={average.carbsG}
+                    fiberG={average.fiberG}
                     pending={average.pending}
+                    showMacros={trackMacros}
                   />
                 </View>
 
@@ -307,6 +315,13 @@ export default function CalorieWeekScreen() {
                       (sum, log) => sum + log.proteinG,
                       0,
                     );
+                    const macroLine = trackMacros
+                      ? formatTrackedMacros({
+                          fatG: macroTotal(dayLogs, "fatG"),
+                          carbsG: macroTotal(dayLogs, "carbsG"),
+                          fiberG: macroTotal(dayLogs, "fiberG"),
+                        })
+                      : "";
                     return (
                       <View
                         key={dateKey}
@@ -321,10 +336,21 @@ export default function CalorieWeekScreen() {
                         <Text type="text-regular" color="#E5E7EB">
                           {formatShortDate(parseLocalDateKey(dateKey))}
                         </Text>
-                        <Text type="text-regular" color="#9CA3AF">
-                          {formatCalories(calories)} cal ·{" "}
-                          {formatProtein(protein)}g
-                        </Text>
+                        <View style={{ alignItems: "flex-end", flexShrink: 1 }}>
+                          <Text type="text-regular" color="#9CA3AF">
+                            {formatCalories(calories)} cal ·{" "}
+                            {formatProtein(protein)}g
+                          </Text>
+                          {macroLine ? (
+                            <Text
+                              type="text-detail"
+                              color="#9CA3AF"
+                              style={{ textAlign: "right" }}
+                            >
+                              {macroLine}
+                            </Text>
+                          ) : null}
+                        </View>
                       </View>
                     );
                   })}

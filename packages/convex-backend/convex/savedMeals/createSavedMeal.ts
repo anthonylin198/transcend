@@ -2,6 +2,7 @@ import { mutation } from "../_generated/server";
 import { v } from "convex/values";
 import { getCurrentProfileOrThrow } from "../lib/currentProfile";
 import { normalizeCalorieDescription } from "../calorieLogs/createCalorieLog";
+import { macroArg, macrosForCreate } from "../lib/macros";
 
 export function assertNutrition(calories: number, proteinG: number) {
   if (!Number.isInteger(calories) || calories < 0) {
@@ -29,17 +30,22 @@ export const createSavedMeal = mutation({
   args: {
     calories: v.number(),
     proteinG: v.number(),
+    fatG: macroArg,
+    carbsG: macroArg,
+    fiberG: macroArg,
     description: v.string(),
   },
   handler: async (ctx, args) => {
     assertNutrition(args.calories, args.proteinG);
     const description = requireMealDescription(args.description);
     const profile = await getCurrentProfileOrThrow(ctx);
+    const macros = profile.macroTrackingEnabled ? macrosForCreate(args) : {};
     const now = Date.now();
     return await ctx.db.insert("savedMeals", {
       profileId: profile._id,
       calories: args.calories,
       proteinG: normalizeProtein(args.proteinG),
+      ...macros,
       description,
       createdAt: now,
       updatedAt: now,

@@ -29,6 +29,7 @@ import {
   formatWeekRange,
   getFitnessLogDays,
   getSundayWeek,
+  macroTotal,
   toLocalDateKey,
 } from "@/utils/calorieWeek";
 
@@ -53,6 +54,25 @@ function dayDateLabel(day: Date) {
     .toUpperCase();
 }
 
+function MacroStat({
+  label,
+  value,
+}: {
+  label: string;
+  value: number | undefined;
+}) {
+  return (
+    <View style={{ flex: 1 }}>
+      <Text type="heading-4">
+        {value === undefined ? "—" : `${formatProtein(value)}g`}
+      </Text>
+      <Text type="text-detail" color="#9CA3AF">
+        {label}
+      </Text>
+    </View>
+  );
+}
+
 function FitnessDayPage({
   day,
   today,
@@ -65,18 +85,27 @@ function FitnessDayPage({
   topInset,
   displayName,
   healthSyncEnabled,
+  macroTrackingEnabled,
 }: {
   day: Date;
   today: Date;
   loading: boolean;
   calorieLogs: HomeBootstrap["calorieLogs"];
   workoutLogs: HomeBootstrap["workoutLogs"];
-  weekAverage: { calories: number; proteinG: number; pending: boolean } | null;
+  weekAverage: {
+    calories: number;
+    proteinG: number;
+    fatG?: number;
+    carbsG?: number;
+    fiberG?: number;
+    pending: boolean;
+  } | null;
   weekLabel: string;
   weekStartKey: string;
   topInset: number;
   displayName: string | null;
   healthSyncEnabled: boolean;
+  macroTrackingEnabled: boolean;
 }) {
   const router = useRouter();
   const [logOpen, setLogOpen] = useState(false);
@@ -181,6 +210,13 @@ function FitnessDayPage({
             </Text>
           </View>
         </View>
+        {macroTrackingEnabled ? (
+          <View style={{ flexDirection: "row", marginTop: 20 }}>
+            <MacroStat label="Fat" value={macroTotal(dayLogs, "fatG")} />
+            <MacroStat label="Carbs" value={macroTotal(dayLogs, "carbsG")} />
+            <MacroStat label="Fiber" value={macroTotal(dayLogs, "fiberG")} />
+          </View>
+        ) : null}
 
         <Pressable
           accessibilityRole="button"
@@ -277,7 +313,11 @@ function FitnessDayPage({
             <WeekAverageValue
               calories={weekAverage.calories}
               proteinG={weekAverage.proteinG}
+              fatG={weekAverage.fatG}
+              carbsG={weekAverage.carbsG}
+              fiberG={weekAverage.fiberG}
               pending={weekAverage.pending}
+              showMacros={macroTrackingEnabled}
             />
             <Ionicons name="chevron-forward" size={18} color="#9CA3AF" />
           </Pressable>
@@ -379,6 +419,8 @@ export default function CalorieCounterScreen() {
   const bootstrapRange = useMemo(() => getHomeBootstrapRange(today), [today]);
   const homeBootstrap = useQuery(api.home.bootstrap.bootstrap, bootstrapRange);
   const healthSyncEnabled = homeBootstrap?.profile?.healthSyncEnabled ?? false;
+  const macroTrackingEnabled =
+    homeBootstrap?.profile?.macroTrackingEnabled ?? false;
   const savedActivity = useQuery(
     api.dailyActivity.listMyDailyActivity.listMyDailyActivity,
     healthSyncEnabled
@@ -431,6 +473,7 @@ export default function CalorieCounterScreen() {
                 topInset={insets.top}
                 displayName={homeBootstrap?.profile?.displayName ?? null}
                 healthSyncEnabled={healthSyncEnabled}
+                macroTrackingEnabled={macroTrackingEnabled}
               />
             </View>
           ))}

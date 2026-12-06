@@ -75,6 +75,7 @@ export default function HomePage() {
     .sort((a, b) => a.createdAt - b.createdAt);
   const calories = calorieLogs.reduce((sum, log) => sum + log.calories, 0);
   const protein = calorieLogs.reduce((sum, log) => sum + log.proteinG, 0);
+  const trackMacros = home?.profile?.macroTrackingEnabled ?? false;
   const title = dayTitle(day, today);
 
   return (
@@ -120,6 +121,14 @@ export default function HomePage() {
             <p className="text-sm text-zinc-400">Protein</p>
           </div>
         </div>
+        {trackMacros ? (
+          <div className="mt-5 flex">
+            <MacroStat label="Fat" value={sumMacro(calorieLogs, "fatG")} />
+            <MacroStat label="Carbs" value={sumMacro(calorieLogs, "carbsG")} />
+            <MacroStat label="Fiber" value={sumMacro(calorieLogs, "fiberG")} />
+          </div>
+        ) : null}
+        {home?.profile ? <MacroToggle enabled={trackMacros} /> : null}
 
         <button
           type="button"
@@ -162,6 +171,11 @@ export default function HomePage() {
                     {log.calories.toLocaleString()} cal ·{" "}
                     {formatProtein(log.proteinG)}g
                   </p>
+                  {trackMacros && formatTrackedMacros(log) ? (
+                    <p className="mt-1 text-sm text-zinc-400">
+                      {formatTrackedMacros(log)}
+                    </p>
+                  ) : null}
                   {log.description ? (
                     <p className="mt-1 text-sm text-zinc-400">
                       {log.description}
@@ -213,7 +227,11 @@ export default function HomePage() {
       </main>
 
       {calorieOpen ? (
-        <CalorieForm date={dayKey} onClose={() => setCalorieOpen(false)} />
+        <CalorieForm
+          date={dayKey}
+          trackMacros={trackMacros}
+          onClose={() => setCalorieOpen(false)}
+        />
       ) : null}
       {workoutOpen ? (
         <WorkoutForm date={dayKey} onClose={() => setWorkoutOpen(false)} />
@@ -226,12 +244,125 @@ function formatProtein(value: number) {
   return Number.isInteger(value) ? String(value) : value.toFixed(1);
 }
 
-function CalorieForm({ date, onClose }: { date: string; onClose: () => void }) {
+function sumMacro(
+  logs: ReadonlyArray<{ fatG?: number; carbsG?: number; fiberG?: number }>,
+  key: "fatG" | "carbsG" | "fiberG",
+) {
+  let total = 0;
+  let seen = false;
+  for (const log of logs) {
+    const value = log[key];
+    if (value === undefined) continue;
+    seen = true;
+    total += value;
+  }
+  return seen ? total : undefined;
+}
+
+function formatTrackedMacros(macros: {
+  fatG?: number;
+  carbsG?: number;
+  fiberG?: number;
+}) {
+  const parts: string[] = [];
+  if (macros.fatG !== undefined) parts.push(`${formatProtein(macros.fatG)}g fat`);
+  if (macros.carbsG !== undefined) {
+    parts.push(`${formatProtein(macros.carbsG)}g carbs`);
+  }
+  if (macros.fiberG !== undefined) {
+    parts.push(`${formatProtein(macros.fiberG)}g fiber`);
+  }
+  return parts.join(" · ");
+}
+
+function MacroStat({
+  label,
+  value,
+}: {
+  label: string;
+  value: number | undefined;
+}) {
+  return (
+    <div className="w-1/3">
+      <p className="text-xl font-semibold tabular-nums">
+        {value === undefined ? "—" : `${formatProtein(value)}g`}
+      </p>
+      <p className="text-sm text-zinc-400">{label}</p>
+    </div>
+  );
+}
+
+function MacroToggle({ enabled }: { enabled: boolean }) {
+  const setMacroTrackingEnabled = useMutation(
+    api.profile.setMacroTrackingEnabled,
+  );
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function onChange(next: boolean) {
+    if (saving) return;
+    setSaving(true);
+    setError(null);
+    try {
+      await setMacroTrackingEnabled({ enabled: next });
+    } catch (toggleError) {
+      setError(errorMessage(toggleError));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <div className="mt-6">
+      <label className="flex items-center justify-between gap-4">
+        <span>
+          <span className="block text-sm font-medium">
+            Track fat, carbs, and fiber
+          </span>
+          <span className="block text-sm text-zinc-500">
+            Optional on each entry. Leave any of them blank.
+          </span>
+        </span>
+        <input
+          type="checkbox"
+          role="switch"
+          aria-label="Track fat, carbohydrates, and fiber"
+          checked={enabled}
+          disabled={saving}
+          onChange={(event) => void onChange(event.target.checked)}
+          className="h-5 w-5 accent-white"
+        />
+      </label>
+      {error ? <p className="mt-2 text-sm text-red-300">{error}</p> : null}
+    </div>
+  );
+}
+
+function parseOptionalMacro(value: string) {
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  const parsed = Number(trimmed);
+  if (!Number.isFinite(parsed) || parsed < 0) return undefined;
+  return parsed;
+}
+
+function CalorieForm({
+  date,
+  trackMacros,
+  onClose,
+}: {
+  date: string;
+  trackMacros: boolean;
+  onClose: () => void;
+}) {
   const createCalorieLog = useMutation(
     api.calorieLogs.createCalorieLog.createCalorieLog,
   );
   const [calories, setCalories] = useState("");
   const [protein, setProtein] = useState("");
+  const [fat, setFat] = useState("");
+  const [carbs, setCarbs] = useState("");
+  const [fiber, setFiber] = useState("");
   const [description, setDescription] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -249,6 +380,21 @@ function CalorieForm({ date, onClose }: { date: string; onClose: () => void }) {
       setError("Protein must be 0 or more");
       return;
     }
+    const fatValue = trackMacros ? parseOptionalMacro(fat) : null;
+    const carbsValue = trackMacros ? parseOptionalMacro(carbs) : null;
+    const fiberValue = trackMacros ? parseOptionalMacro(fiber) : null;
+    if (fatValue === undefined) {
+      setError("Fat must be 0 or more");
+      return;
+    }
+    if (carbsValue === undefined) {
+      setError("Carbohydrates must be 0 or more");
+      return;
+    }
+    if (fiberValue === undefined) {
+      setError("Fiber must be 0 or more");
+      return;
+    }
     setSaving(true);
     setError(null);
     try {
@@ -256,6 +402,9 @@ function CalorieForm({ date, onClose }: { date: string; onClose: () => void }) {
         date,
         calories: calorieValue,
         proteinG: proteinValue,
+        ...(trackMacros
+          ? { fatG: fatValue, carbsG: carbsValue, fiberG: fiberValue }
+          : {}),
         description: description.trim() || undefined,
       });
       onClose();
@@ -282,6 +431,34 @@ function CalorieForm({ date, onClose }: { date: string; onClose: () => void }) {
           placeholder="Protein (g)"
           className={fieldClassName()}
         />
+        {trackMacros ? (
+          <>
+            <input
+              value={fat}
+              onChange={(event) => setFat(event.target.value)}
+              inputMode="decimal"
+              placeholder="Fat (g), optional"
+              aria-label="Fat in grams"
+              className={fieldClassName()}
+            />
+            <input
+              value={carbs}
+              onChange={(event) => setCarbs(event.target.value)}
+              inputMode="decimal"
+              placeholder="Carbohydrates (g), optional"
+              aria-label="Carbohydrates in grams"
+              className={fieldClassName()}
+            />
+            <input
+              value={fiber}
+              onChange={(event) => setFiber(event.target.value)}
+              inputMode="decimal"
+              placeholder="Fiber (g), optional"
+              aria-label="Fiber in grams"
+              className={fieldClassName()}
+            />
+          </>
+        ) : null}
         <input
           value={description}
           onChange={(event) => setDescription(event.target.value)}

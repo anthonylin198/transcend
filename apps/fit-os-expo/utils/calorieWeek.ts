@@ -2,8 +2,28 @@ export type DatedCalorieLog = {
   date: string;
   calories: number;
   proteinG: number;
+  fatG?: number;
+  carbsG?: number;
+  fiberG?: number;
   createdAt: number;
 };
+
+type MacroKey = "fatG" | "carbsG" | "fiberG";
+
+export function macroTotal(
+  logs: readonly Partial<Record<MacroKey, number>>[],
+  key: MacroKey,
+) {
+  let total = 0;
+  let seen = false;
+  for (const log of logs) {
+    const value = log[key];
+    if (value === undefined) continue;
+    seen = true;
+    total += value;
+  }
+  return seen ? total : undefined;
+}
 
 const DATE_KEY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 
@@ -76,19 +96,36 @@ export function eachDateKeyOfWeek(startKey: string) {
   );
 }
 
+type DayNutrition = {
+  calories: number;
+  proteinG: number;
+  fatG?: number;
+  carbsG?: number;
+  fiberG?: number;
+};
+
+function addMacro(day: DayNutrition, key: MacroKey, value: number | undefined) {
+  if (value === undefined) return;
+  day[key] = (day[key] ?? 0) + value;
+}
+
 /** Average of days that have logs. Days with no entries are left out. */
 export function averageLoggedDays<
-  T extends Pick<DatedCalorieLog, "date" | "calories" | "proteinG">,
+  T extends {
+    date: string;
+    calories: number;
+    proteinG: number;
+    fatG?: number;
+    carbsG?: number;
+    fiberG?: number;
+  },
 >(
   logs: T[],
   startDate: string,
   endDateInclusive: string,
   excludeDate?: string,
 ) {
-  const totalsByDate = new Map<
-    string,
-    { calories: number; proteinG: number }
-  >();
+  const totalsByDate = new Map<string, DayNutrition>();
 
   for (const log of logs) {
     if (log.date < startDate || log.date > endDateInclusive) continue;
@@ -97,26 +134,50 @@ export function averageLoggedDays<
     const current = totalsByDate.get(log.date) ?? { calories: 0, proteinG: 0 };
     current.calories += log.calories;
     current.proteinG += log.proteinG;
+    addMacro(current, "fatG", log.fatG);
+    addMacro(current, "carbsG", log.carbsG);
+    addMacro(current, "fiberG", log.fiberG);
     totalsByDate.set(log.date, current);
   }
 
   const dayCount = totalsByDate.size;
   if (dayCount === 0) {
-    return { calories: 0, proteinG: 0, dayCount: 0, pending: true };
+    return {
+      calories: 0,
+      proteinG: 0,
+      fatG: undefined,
+      carbsG: undefined,
+      fiberG: undefined,
+      dayCount: 0,
+      pending: true as const,
+    };
   }
 
   let calories = 0;
   let proteinG = 0;
+  const macroSums: Record<MacroKey, number> = { fatG: 0, carbsG: 0, fiberG: 0 };
+  const macroDays: Record<MacroKey, number> = { fatG: 0, carbsG: 0, fiberG: 0 };
   for (const day of totalsByDate.values()) {
     calories += day.calories;
     proteinG += day.proteinG;
+    for (const key of ["fatG", "carbsG", "fiberG"] as const) {
+      const value = day[key];
+      if (value === undefined) continue;
+      macroSums[key] += value;
+      macroDays[key] += 1;
+    }
   }
 
   return {
     calories: calories / dayCount,
     proteinG: proteinG / dayCount,
+    fatG: macroDays.fatG > 0 ? macroSums.fatG / macroDays.fatG : undefined,
+    carbsG:
+      macroDays.carbsG > 0 ? macroSums.carbsG / macroDays.carbsG : undefined,
+    fiberG:
+      macroDays.fiberG > 0 ? macroSums.fiberG / macroDays.fiberG : undefined,
     dayCount,
-    pending: false,
+    pending: false as const,
   };
 }
 
@@ -207,6 +268,36 @@ export function formatCalories(value: number) {
 export function formatProtein(value: number) {
   const rounded = Math.round(value * 10) / 10;
   return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+}
+
+export function formatOptionalMacro(value: number | undefined) {
+  return value === undefined ? "" : formatProtein(value);
+}
+
+/** Blank is allowed. A non-empty value must be a macro amount. */
+export function parseOptionalMacroInput(value: string) {
+  if (!value.trim()) return { ok: true as const, value: null };
+  const parsed = parseProteinInput(value);
+  if (parsed === null) return { ok: false as const };
+  return { ok: true as const, value: parsed };
+}
+
+export function formatTrackedMacros(macros: {
+  fatG?: number;
+  carbsG?: number;
+  fiberG?: number;
+}) {
+  const parts: string[] = [];
+  if (macros.fatG !== undefined) {
+    parts.push(`${formatProtein(macros.fatG)}g fat`);
+  }
+  if (macros.carbsG !== undefined) {
+    parts.push(`${formatProtein(macros.carbsG)}g carbs`);
+  }
+  if (macros.fiberG !== undefined) {
+    parts.push(`${formatProtein(macros.fiberG)}g fiber`);
+  }
+  return parts.join(" · ");
 }
 
 export function parseCaloriesInput(value: string) {

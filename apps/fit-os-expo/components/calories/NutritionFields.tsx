@@ -57,12 +57,50 @@ type NutritionFieldsProps = {
   onCalories: (value: string) => void;
   onProtein: (value: string) => void;
   onDescription: (value: string) => void;
+  showMacros?: boolean;
+  fat?: string;
+  carbs?: string;
+  fiber?: string;
+  onFat?: (value: string) => void;
+  onCarbs?: (value: string) => void;
+  onFiber?: (value: string) => void;
   editable?: boolean;
   descriptionLabel: string;
   descriptionPlaceholder: string;
   descriptionFirst?: boolean;
   autoFocus?: "calories" | "description";
 };
+
+function GramField({
+  label,
+  accessibilityLabel,
+  value,
+  onChange,
+  editable,
+}: {
+  label: string;
+  accessibilityLabel: string;
+  value: string;
+  onChange: (value: string) => void;
+  editable: boolean;
+}) {
+  return (
+    <View style={{ gap: 6 }}>
+      <FieldLabel>{label}</FieldLabel>
+      <TextInput
+        value={value}
+        onChangeText={(next) => onChange(sanitizeProtein(next))}
+        keyboardType="decimal-pad"
+        inputMode="decimal"
+        placeholder="0"
+        placeholderTextColor="#6B7280"
+        accessibilityLabel={accessibilityLabel}
+        editable={editable}
+        style={amountStyle}
+      />
+    </View>
+  );
+}
 
 export default function NutritionFields({
   calories,
@@ -71,6 +109,13 @@ export default function NutritionFields({
   onCalories,
   onProtein,
   onDescription,
+  showMacros = false,
+  fat = "",
+  carbs = "",
+  fiber = "",
+  onFat,
+  onCarbs,
+  onFiber,
   editable = true,
   descriptionLabel,
   descriptionPlaceholder,
@@ -111,20 +156,38 @@ export default function NutritionFields({
           style={amountStyle}
         />
       </View>
-      <View style={{ gap: 6 }}>
-        <FieldLabel>Protein (g)</FieldLabel>
-        <TextInput
-          value={protein}
-          onChangeText={(value) => onProtein(sanitizeProtein(value))}
-          keyboardType="decimal-pad"
-          inputMode="decimal"
-          placeholder="0"
-          placeholderTextColor="#6B7280"
-          accessibilityLabel="Protein in grams"
-          editable={editable}
-          style={amountStyle}
-        />
-      </View>
+      <GramField
+        label="Protein (g)"
+        accessibilityLabel="Protein in grams"
+        value={protein}
+        onChange={onProtein}
+        editable={editable}
+      />
+      {showMacros ? (
+        <>
+          <GramField
+            label="Fat (g)"
+            accessibilityLabel="Fat in grams"
+            value={fat}
+            onChange={onFat ?? (() => undefined)}
+            editable={editable}
+          />
+          <GramField
+            label="Carbohydrates (g)"
+            accessibilityLabel="Carbohydrates in grams"
+            value={carbs}
+            onChange={onCarbs ?? (() => undefined)}
+            editable={editable}
+          />
+          <GramField
+            label="Fiber (g)"
+            accessibilityLabel="Fiber in grams"
+            value={fiber}
+            onChange={onFiber ?? (() => undefined)}
+            editable={editable}
+          />
+        </>
+      ) : null}
     </>
   );
 

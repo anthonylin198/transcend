@@ -11,6 +11,9 @@ export default function SavedMealScreen() {
     savedMealId?: string;
     initialCalories?: string;
     initialProtein?: string;
+    initialFat?: string;
+    initialCarbs?: string;
+    initialFiber?: string;
     initialDescription?: string;
   }>();
 
@@ -19,6 +22,9 @@ export default function SavedMealScreen() {
       savedMealId={firstSearchParam(params.savedMealId)}
       initialCalories={firstSearchParam(params.initialCalories)}
       initialProtein={firstSearchParam(params.initialProtein)}
+      initialFat={firstSearchParam(params.initialFat)}
+      initialCarbs={firstSearchParam(params.initialCarbs)}
+      initialFiber={firstSearchParam(params.initialFiber)}
       initialDescription={firstSearchParam(params.initialDescription)}
       onDone={() => router.back()}
     />

@@ -15,11 +15,14 @@ import NutritionFields, {
 } from "@/components/calories/NutritionFields";
 import { takeStagedSavedMeal } from "@/components/calories/stagedSavedMeal";
 import Text from "@/components/ui/Text";
+import { useMacroTrackingEnabled } from "@/hooks/useMacroTrackingEnabled";
 import {
   formatLongDate,
+  formatOptionalMacro,
   formatProtein,
   parseCaloriesInput,
   parseLocalDateKey,
+  parseOptionalMacroInput,
   parseProteinInput,
   toLocalDateKey,
 } from "@/utils/calorieWeek";
@@ -28,6 +31,9 @@ type EditableCalorieLog = {
   _id: string;
   calories: number;
   proteinG: number;
+  fatG?: number;
+  carbsG?: number;
+  fiberG?: number;
   description?: string;
 };
 
@@ -43,13 +49,30 @@ type LogCaloriesModalProps = {
 function fieldsFromMeal(meal: {
   calories: number;
   proteinG: number;
+  fatG?: number;
+  carbsG?: number;
+  fiberG?: number;
   description: string;
 }) {
   return {
     calories: sanitizeCalories(String(meal.calories)),
     protein: sanitizeProtein(formatProtein(meal.proteinG)),
+    fat: formatOptionalMacro(meal.fatG),
+    carbs: formatOptionalMacro(meal.carbsG),
+    fiber: formatOptionalMacro(meal.fiberG),
     description: meal.description.slice(0, MAX_NUTRITION_DESCRIPTION_LENGTH),
   };
+}
+
+function readOptionalMacro(value: string, label: string) {
+  const parsed = parseOptionalMacroInput(value);
+  if (!parsed.ok) {
+    return {
+      ok: false as const,
+      message: `${label} must be 0 or more, with up to one decimal place.`,
+    };
+  }
+  return { ok: true as const, value: parsed.value };
 }
 
 function LogCaloriesForm({
@@ -75,11 +98,19 @@ function LogCaloriesForm({
   // Same query the saved-meals list uses, so that screen is already cached.
   useQuery(api.savedMeals.listSavedMeals.listSavedMeals);
 
+  const trackMacros = useMacroTrackingEnabled();
   const savingRef = useRef(false);
   const pickingRef = useRef(false);
   const [calories, setCalories] = useState(log ? String(log.calories) : "");
   const [protein, setProtein] = useState(
     log ? formatProtein(log.proteinG) : "",
+  );
+  const [fat, setFat] = useState(log ? formatOptionalMacro(log.fatG) : "");
+  const [carbs, setCarbs] = useState(
+    log ? formatOptionalMacro(log.carbsG) : "",
+  );
+  const [fiber, setFiber] = useState(
+    log ? formatOptionalMacro(log.fiberG) : "",
   );
   const [description, setDescription] = useState(log?.description ?? "");
   const [error, setError] = useState<string | null>(null);
@@ -94,10 +125,13 @@ function LogCaloriesForm({
         const next = fieldsFromMeal(meal);
         setCalories(next.calories);
         setProtein(next.protein);
+        setFat(next.fat);
+        setCarbs(next.carbs);
+        setFiber(next.fiber);
         setDescription(next.description);
         setError(null);
       }
-    }, [setCalories, setDescription, setError, setProtein]),
+    }, []),
   );
 
   const requestClose = () => {
@@ -127,6 +161,31 @@ function LogCaloriesForm({
       setError("Protein must be 0 or more, with up to one decimal place.");
       return;
     }
+    const parsedFat = trackMacros ? readOptionalMacro(fat, "Fat") : null;
+    const parsedCarbs = trackMacros
+      ? readOptionalMacro(carbs, "Carbohydrates")
+      : null;
+    const parsedFiber = trackMacros ? readOptionalMacro(fiber, "Fiber") : null;
+    if (parsedFat && !parsedFat.ok) {
+      setError(parsedFat.message);
+      return;
+    }
+    if (parsedCarbs && !parsedCarbs.ok) {
+      setError(parsedCarbs.message);
+      return;
+    }
+    if (parsedFiber && !parsedFiber.ok) {
+      setError(parsedFiber.message);
+      return;
+    }
+    const macroArgs =
+      trackMacros && parsedFat?.ok && parsedCarbs?.ok && parsedFiber?.ok
+        ? {
+            fatG: parsedFat.value,
+            carbsG: parsedCarbs.value,
+            fiberG: parsedFiber.value,
+          }
+        : {};
 
     savingRef.current = true;
     setSaving(true);
@@ -138,6 +197,7 @@ function LogCaloriesForm({
           calorieLogId: log._id as never,
           calories: parsedCalories,
           proteinG: parsedProtein,
+          ...macroArgs,
           description: trimmedDescription,
         });
       } else {
@@ -145,6 +205,7 @@ function LogCaloriesForm({
           date: date ?? toLocalDateKey(new Date()),
           calories: parsedCalories,
           proteinG: parsedProtein,
+          ...macroArgs,
           ...(trimmedDescription ? { description: trimmedDescription } : {}),
         });
       }
@@ -247,12 +308,28 @@ function LogCaloriesForm({
               calories={calories}
               protein={protein}
               description={description}
+              showMacros={trackMacros}
+              fat={fat}
+              carbs={carbs}
+              fiber={fiber}
               onCalories={(value) => {
                 setCalories(value);
                 setError(null);
               }}
               onProtein={(value) => {
                 setProtein(value);
+                setError(null);
+              }}
+              onFat={(value) => {
+                setFat(value);
+                setError(null);
+              }}
+              onCarbs={(value) => {
+                setCarbs(value);
+                setError(null);
+              }}
+              onFiber={(value) => {
+                setFiber(value);
                 setError(null);
               }}
               onDescription={(value) => {

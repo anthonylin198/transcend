@@ -1,6 +1,9 @@
 type StagedSavedMeal = {
   calories: number;
   proteinG: number;
+  fatG?: number;
+  carbsG?: number;
+  fiberG?: number;
   description: string;
 };
 

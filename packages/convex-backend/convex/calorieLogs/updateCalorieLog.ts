@@ -1,6 +1,7 @@
 import { mutation } from "../_generated/server";
 import { v } from "convex/values";
 import { getCurrentProfileOrThrow } from "../lib/currentProfile";
+import { macroArg, macrosForUpdate } from "../lib/macros";
 import { normalizeCalorieDescription } from "./createCalorieLog";
 
 export const updateCalorieLog = mutation({
@@ -8,6 +9,9 @@ export const updateCalorieLog = mutation({
     calorieLogId: v.id("calorieLogs"),
     calories: v.number(),
     proteinG: v.number(),
+    fatG: macroArg,
+    carbsG: macroArg,
+    fiberG: macroArg,
     description: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
@@ -29,6 +33,7 @@ export const updateCalorieLog = mutation({
       calories: args.calories,
       proteinG: Math.round(args.proteinG * 10) / 10,
       description: normalizeCalorieDescription(args.description),
+      ...(profile.macroTrackingEnabled ? macrosForUpdate(args) : {}),
     });
   },
 });

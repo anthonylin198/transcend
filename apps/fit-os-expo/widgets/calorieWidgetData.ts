@@ -5,6 +5,8 @@ import {
   formatCalories,
   formatProtein,
   formatShortDate,
+  formatTrackedMacros,
+  macroTotal,
   getSundayWeek,
   startOfLocalDay,
   toLocalDateKey,
@@ -18,6 +20,7 @@ export type CalorieWidgetProps = {
   protein: string;
   weekLabel: string;
   weekAverage: string;
+  macros: string;
 };
 
 export function calorieWidgetUrl() {
@@ -33,6 +36,7 @@ function nextLocalMidnight(from: Date) {
 export function buildCalorieWidgetProps(
   logs: DatedCalorieLog[],
   day: Date,
+  trackMacros = false,
 ): CalorieWidgetProps {
   const todayKey = toLocalDateKey(day);
   const week = getSundayWeek(day);
@@ -59,17 +63,31 @@ export function buildCalorieWidgetProps(
     weekAverage: weekAverage.pending
       ? "Pending"
       : `${formatCalories(weekAverage.calories)} cal · ${formatProtein(weekAverage.proteinG)}g`,
+    macros: trackMacros
+      ? formatTrackedMacros({
+          fatG: macroTotal(todayLogs, "fatG"),
+          carbsG: macroTotal(todayLogs, "carbsG"),
+          fiberG: macroTotal(todayLogs, "fiberG"),
+        })
+      : "",
   };
 }
 
 export function buildCalorieWidgetTimeline(
   logs: DatedCalorieLog[],
   today: Date,
+  trackMacros = false,
 ) {
   const midnight = nextLocalMidnight(today);
   return [
-    { date: new Date(), props: buildCalorieWidgetProps(logs, today) },
-    { date: midnight, props: buildCalorieWidgetProps(logs, midnight) },
+    {
+      date: new Date(),
+      props: buildCalorieWidgetProps(logs, today, trackMacros),
+    },
+    {
+      date: midnight,
+      props: buildCalorieWidgetProps(logs, midnight, trackMacros),
+    },
   ];
 }
 
@@ -81,5 +99,6 @@ export function signedOutCalorieWidgetProps(): CalorieWidgetProps {
     protein: "—",
     weekLabel: "",
     weekAverage: "Sign in",
+    macros: "",
   };
 }

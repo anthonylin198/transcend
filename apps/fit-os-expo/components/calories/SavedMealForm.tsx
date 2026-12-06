@@ -15,12 +15,20 @@ import {
   applyUpdateSavedMealOptimisticUpdate,
 } from "@/components/calories/savedMealOptimistic";
 import Text from "@/components/ui/Text";
-import { parseCaloriesInput, parseProteinInput } from "@/utils/calorieWeek";
+import { useMacroTrackingEnabled } from "@/hooks/useMacroTrackingEnabled";
+import {
+  parseCaloriesInput,
+  parseOptionalMacroInput,
+  parseProteinInput,
+} from "@/utils/calorieWeek";
 
 type SavedMealFormProps = {
   savedMealId?: string;
   initialCalories?: string;
   initialProtein?: string;
+  initialFat?: string;
+  initialCarbs?: string;
+  initialFiber?: string;
   initialDescription?: string;
   onDone: () => void;
 };
@@ -29,6 +37,9 @@ export default function SavedMealForm({
   savedMealId,
   initialCalories = "",
   initialProtein = "",
+  initialFat = "",
+  initialCarbs = "",
+  initialFiber = "",
   initialDescription = "",
   onDone,
 }: SavedMealFormProps) {
@@ -44,11 +55,15 @@ export default function SavedMealForm({
     applyUpdateSavedMealOptimisticUpdate(localStore, args);
   });
 
+  const trackMacros = useMacroTrackingEnabled();
   const savingRef = useRef(false);
   const [calories, setCalories] = useState(() =>
     sanitizeCalories(initialCalories),
   );
   const [protein, setProtein] = useState(() => sanitizeProtein(initialProtein));
+  const [fat, setFat] = useState(() => sanitizeProtein(initialFat));
+  const [carbs, setCarbs] = useState(() => sanitizeProtein(initialCarbs));
+  const [fiber, setFiber] = useState(() => sanitizeProtein(initialFiber));
   const [description, setDescription] = useState(() =>
     initialDescription.slice(0, MAX_NUTRITION_DESCRIPTION_LENGTH),
   );
@@ -78,6 +93,31 @@ export default function SavedMealForm({
       setError("Protein must be 0 or more, with up to one decimal place.");
       return;
     }
+    const parsedFat = trackMacros ? parseOptionalMacroInput(fat) : null;
+    const parsedCarbs = trackMacros ? parseOptionalMacroInput(carbs) : null;
+    const parsedFiber = trackMacros ? parseOptionalMacroInput(fiber) : null;
+    if (parsedFat && !parsedFat.ok) {
+      setError("Fat must be 0 or more, with up to one decimal place.");
+      return;
+    }
+    if (parsedCarbs && !parsedCarbs.ok) {
+      setError(
+        "Carbohydrates must be 0 or more, with up to one decimal place.",
+      );
+      return;
+    }
+    if (parsedFiber && !parsedFiber.ok) {
+      setError("Fiber must be 0 or more, with up to one decimal place.");
+      return;
+    }
+    const macroArgs =
+      trackMacros && parsedFat?.ok && parsedCarbs?.ok && parsedFiber?.ok
+        ? {
+            fatG: parsedFat.value,
+            carbsG: parsedCarbs.value,
+            fiberG: parsedFiber.value,
+          }
+        : {};
 
     savingRef.current = true;
     setSaving(true);
@@ -88,12 +128,14 @@ export default function SavedMealForm({
           savedMealId: savedMealId as never,
           calories: parsedCalories,
           proteinG: parsedProtein,
+          ...macroArgs,
           description: trimmedDescription,
         });
       } else {
         await createSavedMeal({
           calories: parsedCalories,
           proteinG: parsedProtein,
+          ...macroArgs,
           description: trimmedDescription,
         });
       }
@@ -130,12 +172,28 @@ export default function SavedMealForm({
         calories={calories}
         protein={protein}
         description={description}
+        showMacros={trackMacros}
+        fat={fat}
+        carbs={carbs}
+        fiber={fiber}
         onCalories={(value) => {
           setCalories(value);
           setError(null);
         }}
         onProtein={(value) => {
           setProtein(value);
+          setError(null);
+        }}
+        onFat={(value) => {
+          setFat(value);
+          setError(null);
+        }}
+        onCarbs={(value) => {
+          setCarbs(value);
+          setError(null);
+        }}
+        onFiber={(value) => {
+          setFiber(value);
           setError(null);
         }}
         onDescription={(value) => {

@@ -1,6 +1,10 @@
 import { api } from "@transcend/convex";
 import type { OptimisticLocalStore } from "convex/browser";
 import type { FunctionArgs } from "convex/server";
+import {
+  applyMacroPatch,
+  storedMacros,
+} from "@/components/calories/macroValues";
 
 type CreateCalorieLogArgs = FunctionArgs<
   typeof api.calorieLogs.createCalorieLog.createCalorieLog
@@ -12,6 +16,7 @@ export function applyCreateCalorieLogOptimisticUpdate(
 ) {
   const now = Date.now();
   const proteinG = Math.round(args.proteinG * 10) / 10;
+  const macros = storedMacros(args);
   const bootstrapQueries = localStore.getAllQueries(
     api.home.bootstrap.bootstrap,
   );
@@ -36,6 +41,7 @@ export function applyCreateCalorieLogOptimisticUpdate(
           date: args.date,
           calories: args.calories,
           proteinG,
+          ...macros,
           ...(description ? { description } : {}),
           createdAt: now,
         },
@@ -67,7 +73,9 @@ export function applyUpdateCalorieLogOptimisticUpdate(
     localStore.setQuery(api.home.bootstrap.bootstrap, queryArgs, {
       ...value,
       calorieLogs: value.calorieLogs.map((log) =>
-        log._id === args.calorieLogId ? { ...log, ...patch } : log,
+        log._id === args.calorieLogId
+          ? applyMacroPatch({ ...log, ...patch }, args)
+          : log,
       ),
     });
   }
@@ -80,7 +88,9 @@ export function applyUpdateCalorieLogOptimisticUpdate(
       api.calorieLogs.listCalorieLogs.listCalorieLogs,
       queryArgs,
       value.map((log) =>
-        log._id === args.calorieLogId ? { ...log, ...patch } : log,
+        log._id === args.calorieLogId
+          ? applyMacroPatch({ ...log, ...patch }, args)
+          : log,
       ),
     );
   }

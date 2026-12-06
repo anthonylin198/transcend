@@ -10,6 +10,8 @@ export default defineSchema({
     calendarSyncEnabled: v.boolean(),
     // Device opt-in only. Step counts stay on the phone and are not stored here.
     healthSyncEnabled: v.optional(v.boolean()),
+    // Off unless turned on. Fat, carbohydrates, and fiber on logs stay optional.
+    macroTrackingEnabled: v.optional(v.boolean()),
     displayName: v.optional(v.string()),
     // Viewer-specific friend order for the Friends tab and feed. May contain
     // removed friends; friends missing from it sort after it by friend date.
@@ -103,6 +105,9 @@ export default defineSchema({
     date: v.string(),
     calories: v.number(),
     proteinG: v.number(),
+    fatG: v.optional(v.number()),
+    carbsG: v.optional(v.number()),
+    fiberG: v.optional(v.number()),
     description: v.optional(v.string()),
     createdAt: v.number(),
   }).index("by_profile_id_date", ["profileId", "date"]),
@@ -111,6 +116,9 @@ export default defineSchema({
     profileId: v.id("profiles"),
     calories: v.number(),
     proteinG: v.number(),
+    fatG: v.optional(v.number()),
+    carbsG: v.optional(v.number()),
+    fiberG: v.optional(v.number()),
     description: v.string(),
     createdAt: v.number(),
     updatedAt: v.number(),
