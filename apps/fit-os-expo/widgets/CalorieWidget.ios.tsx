@@ -30,6 +30,7 @@ const CalorieWidget = (
   const secondary = "#9CA3AF";
   const calories = props.calories ?? "—";
   const protein = props.protein ?? "—";
+  const macros = props.macros ?? "";
   const dateLabel = props.dateLabel ?? "";
   const destination =
     props.url != null && props.url !== "" ? props.url : "fitosexpo://";
@@ -97,6 +98,7 @@ const CalorieWidget = (
           </Text>
           {caption("protein")}
         </HStack>
+        {macros !== "" ? caption(macros) : null}
       </VStack>
     );
   }
@@ -135,6 +137,17 @@ const CalorieWidget = (
           {caption("protein")}
         </VStack>
       </HStack>
+      {macros !== "" ? (
+        <Text
+          modifiers={[
+            font({ textStyle: "caption" }),
+            minimumScaleFactor(0.7),
+            foregroundStyle(secondary),
+          ]}
+        >
+          {macros}
+        </Text>
+      ) : null}
       <Spacer />
       <Label
         title="Log calories"

@@ -64,6 +64,37 @@ type NutritionFieldsProps = {
   autoFocus?: "calories" | "description";
 };
 
+function GramField({
+  label,
+  accessibilityLabel,
+  value,
+  onChange,
+  editable,
+}: {
+  label: string;
+  accessibilityLabel: string;
+  value: string;
+  onChange: (value: string) => void;
+  editable: boolean;
+}) {
+  return (
+    <View style={{ gap: 6 }}>
+      <FieldLabel>{label}</FieldLabel>
+      <TextInput
+        value={value}
+        onChangeText={(next) => onChange(sanitizeProtein(next))}
+        keyboardType="decimal-pad"
+        inputMode="decimal"
+        placeholder="0"
+        placeholderTextColor="#6B7280"
+        accessibilityLabel={accessibilityLabel}
+        editable={editable}
+        style={amountStyle}
+      />
+    </View>
+  );
+}
+
 export default function NutritionFields({
   calories,
   protein,
@@ -111,20 +142,13 @@ export default function NutritionFields({
           style={amountStyle}
         />
       </View>
-      <View style={{ gap: 6 }}>
-        <FieldLabel>Protein (g)</FieldLabel>
-        <TextInput
-          value={protein}
-          onChangeText={(value) => onProtein(sanitizeProtein(value))}
-          keyboardType="decimal-pad"
-          inputMode="decimal"
-          placeholder="0"
-          placeholderTextColor="#6B7280"
-          accessibilityLabel="Protein in grams"
-          editable={editable}
-          style={amountStyle}
-        />
-      </View>
+      <GramField
+        label="Protein (g)"
+        accessibilityLabel="Protein in grams"
+        value={protein}
+        onChange={onProtein}
+        editable={editable}
+      />
     </>
   );
 

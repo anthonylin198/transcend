@@ -58,6 +58,7 @@ export const listFriends = query({
         profileId: profile._id,
         displayName: profile.displayName ?? null,
         healthSyncEnabled: profile.healthSyncEnabled ?? false,
+        macroTrackingEnabled: profile.macroTrackingEnabled ?? false,
       },
       friends: sortByFriendOrder(friends, profile.friendOrder),
       incoming: incoming.sort((a, b) => b.createdAt - a.createdAt),

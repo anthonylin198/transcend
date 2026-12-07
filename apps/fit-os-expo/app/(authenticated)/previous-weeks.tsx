@@ -6,11 +6,13 @@ import { useRouter } from "expo-router";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Text from "@/components/ui/Text";
+import { useMacroTrackingEnabled } from "@/hooks/useMacroTrackingEnabled";
 import { useLocalToday } from "@/hooks/useLocalToday";
 import {
   addDays,
   formatCalories,
   formatProtein,
+  formatTrackedMacros,
   formatWeekRange,
   getSundayWeek,
   groupLogsByWeek,
@@ -24,6 +26,7 @@ const HISTORY_START = "1970-01-01";
 export default function PreviousWeeksScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const trackMacros = useMacroTrackingEnabled();
   const today = useLocalToday();
   const currentWeek = getSundayWeek(today);
   const endDate = toLocalDateKey(addDays(currentWeek.start, -1));
@@ -95,15 +98,20 @@ export default function PreviousWeeksScreen() {
                   parseLocalDateKey(week.endKey),
                 );
                 const pounds = weightByWeek.get(week.startKey);
-                const summary = `${formatCalories(week.average.calories)} cal · ${formatProtein(week.average.proteinG)}g protein`;
+                const macroLine = trackMacros
+                  ? formatTrackedMacros(week.average)
+                  : "";
+                const summary = macroLine
+                  ? `${formatCalories(week.average.calories)} cal · ${formatProtein(week.average.proteinG)}g protein · ${macroLine}`
+                  : `${formatCalories(week.average.calories)} cal · ${formatProtein(week.average.proteinG)}g protein`;
                 return (
                   <Pressable
                     key={week.startKey}
                     accessibilityRole="button"
                     accessibilityLabel={
                       pounds === undefined
-                        ? `${rangeLabel}, ${formatCalories(week.average.calories)} calories, ${formatProtein(week.average.proteinG)} grams protein`
-                        : `${rangeLabel}, ${formatCalories(week.average.calories)} calories, ${formatProtein(week.average.proteinG)} grams protein, ${formatWeight(pounds)}`
+                        ? `${rangeLabel}, ${summary}`
+                        : `${rangeLabel}, ${summary}, ${formatWeight(pounds)}`
                     }
                     onPress={() =>
                       router.push({

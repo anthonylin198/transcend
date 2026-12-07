@@ -2,12 +2,20 @@ import { api } from "@transcend/convex";
 import type { OptimisticLocalStore } from "convex/browser";
 import type { FunctionArgs } from "convex/server";
 
+import {
+  applyMacroPatch,
+  storedMacros,
+} from "@/components/calories/macroValues";
+
 type SavedMeal = {
   _id: string;
   _creationTime: number;
   profileId: string;
   calories: number;
   proteinG: number;
+  fatG?: number;
+  carbsG?: number;
+  fiberG?: number;
   description: string;
   createdAt: number;
   updatedAt: number;
@@ -50,6 +58,7 @@ export function applyCreateSavedMealOptimisticUpdate(
       profileId: meals[0]?.profileId ?? "",
       calories: args.calories,
       proteinG: roundProtein(args.proteinG),
+      ...storedMacros(args),
       description: args.description.trim(),
       createdAt: now,
       updatedAt: now,
@@ -73,7 +82,9 @@ export function applyUpdateSavedMealOptimisticUpdate(
   };
   forEachSavedMealList(localStore, (meals) =>
     meals.map((meal) =>
-      meal._id === args.savedMealId ? { ...meal, ...patch } : meal,
+      meal._id === args.savedMealId
+        ? applyMacroPatch({ ...meal, ...patch }, args)
+        : meal,
     ),
   );
 }

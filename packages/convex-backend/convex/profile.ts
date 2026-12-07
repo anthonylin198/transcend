@@ -1,4 +1,4 @@
-import { mutation } from "./_generated/server";
+import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { getCurrentProfileOrThrow } from "./lib/currentProfile";
@@ -24,6 +24,7 @@ export const ensureProfile = mutation({
       userId,
       calendarSyncEnabled: false,
       healthSyncEnabled: false,
+      macroTrackingEnabled: false,
     });
   },
 });
@@ -73,6 +74,36 @@ export const setCalendarSyncEnabled = mutation({
     }
 
     throw new Error("Profile not initialized");
+  },
+});
+
+export const viewerSettings = query({
+  args: {},
+  handler: async (ctx) => {
+    const userId = await getAuthUserId(ctx);
+    if (!userId) return null;
+
+    const profile = await ctx.db
+      .query("profiles")
+      .withIndex("by_user_id", (q) => q.eq("userId", userId))
+      .unique();
+    if (!profile) return null;
+
+    return {
+      macroTrackingEnabled: profile.macroTrackingEnabled ?? false,
+    };
+  },
+});
+
+export const setMacroTrackingEnabled = mutation({
+  args: {
+    enabled: v.boolean(),
+  },
+  handler: async (ctx, args) => {
+    const profile = await getCurrentProfileOrThrow(ctx);
+    await ctx.db.patch(profile._id, {
+      macroTrackingEnabled: args.enabled,
+    });
   },
 });
 

@@ -8,12 +8,20 @@ import CaloriePage, {
 } from "@/components/calories/CaloriePage";
 import { applyDeleteSavedMealOptimisticUpdate } from "@/components/calories/savedMealOptimistic";
 import Text from "@/components/ui/Text";
-import { formatCalories, formatProtein } from "@/utils/calorieWeek";
+import { useMacroTrackingEnabled } from "@/hooks/useMacroTrackingEnabled";
+import {
+  formatCalories,
+  formatProtein,
+  formatTrackedMacros,
+} from "@/utils/calorieWeek";
 
 export type SavedMealChoice = {
   _id: string;
   calories: number;
   proteinG: number;
+  fatG?: number;
+  carbsG?: number;
+  fiberG?: number;
   description: string;
 };
 
@@ -33,6 +41,7 @@ export default function SavedMealsList({
   onPick,
   onEdit,
 }: SavedMealsListProps) {
+  const trackMacros = useMacroTrackingEnabled();
   const savedMeals = useQuery(api.savedMeals.listSavedMeals.listSavedMeals);
   const deleteSavedMeal = useMutation(
     api.savedMeals.deleteSavedMeal.deleteSavedMeal,
@@ -91,7 +100,9 @@ export default function SavedMealsList({
     >
       <Text type="text-detail" color="#9CA3AF">
         {picking
-          ? "Tap a meal to fill calories, protein, and description."
+          ? trackMacros
+            ? "Tap a meal to fill calories, protein, macros, and description."
+            : "Tap a meal to fill calories, protein, and description."
           : "Reuse these when you log calories. Past logs stay as they were."}
       </Text>
 
@@ -109,7 +120,10 @@ export default function SavedMealsList({
         <View>
           {meals.map((meal) => {
             const deleting = deletingId === meal._id;
-            const summary = `${formatCalories(meal.calories)} cal · ${formatProtein(meal.proteinG)}g protein`;
+            const macroLine = trackMacros ? formatTrackedMacros(meal) : "";
+            const summary = macroLine
+              ? `${formatCalories(meal.calories)} cal · ${formatProtein(meal.proteinG)}g protein · ${macroLine}`
+              : `${formatCalories(meal.calories)} cal · ${formatProtein(meal.proteinG)}g protein`;
             return (
               <View
                 key={meal._id}

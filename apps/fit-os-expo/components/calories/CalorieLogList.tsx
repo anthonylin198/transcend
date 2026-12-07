@@ -8,10 +8,12 @@ import ShareItemModal, {
   type ShareItem,
 } from "@/components/feed/ShareItemModal";
 import Text from "@/components/ui/Text";
+import { useMacroTrackingEnabled } from "@/hooks/useMacroTrackingEnabled";
 import {
   formatCalories,
   formatLogDateHeading,
   formatProtein,
+  formatTrackedMacros,
   groupLogsByDate,
 } from "@/utils/calorieWeek";
 import { Alert, Pressable, View } from "react-native";
@@ -35,6 +37,7 @@ export default function CalorieLogList({
   showDateHeadings = true,
   emptyText = "No logs yet",
 }: CalorieLogListProps) {
+  const trackMacros = useMacroTrackingEnabled();
   const [deletingId, setDeletingId] = useState<CalorieLog["_id"] | null>(null);
   const [editingLog, setEditingLog] = useState<CalorieLog | null>(null);
   const [sharingLog, setSharingLog] = useState<CalorieLog | null>(null);
@@ -129,6 +132,7 @@ export default function CalorieLogList({
           ) : null}
           {group.entries.map((log) => {
             const deleting = deletingId === log._id;
+            const macroLine = trackMacros ? formatTrackedMacros(log) : "";
             return (
               <View
                 key={log._id}
@@ -153,6 +157,11 @@ export default function CalorieLogList({
                       {formatProtein(log.proteinG)}g protein
                     </Text>
                   </View>
+                  {macroLine ? (
+                    <Text type="text-detail" color="#9CA3AF">
+                      {macroLine}
+                    </Text>
+                  ) : null}
                   {log.description ? (
                     <Text type="text-regular" color="#D4D4D4">
                       {log.description}

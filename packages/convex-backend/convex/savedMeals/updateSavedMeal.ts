@@ -1,6 +1,7 @@
 import { mutation } from "../_generated/server";
 import { v } from "convex/values";
 import { getCurrentProfileOrThrow } from "../lib/currentProfile";
+import { macroArg, macrosForUpdate } from "../lib/macros";
 import {
   assertNutrition,
   normalizeProtein,
@@ -12,6 +13,9 @@ export const updateSavedMeal = mutation({
     savedMealId: v.id("savedMeals"),
     calories: v.number(),
     proteinG: v.number(),
+    fatG: macroArg,
+    carbsG: macroArg,
+    fiberG: macroArg,
     description: v.string(),
   },
   handler: async (ctx, args) => {
@@ -28,6 +32,7 @@ export const updateSavedMeal = mutation({
       proteinG: normalizeProtein(args.proteinG),
       description,
       updatedAt: Date.now(),
+      ...(profile.macroTrackingEnabled ? macrosForUpdate(args) : {}),
     });
   },
 });

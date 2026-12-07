@@ -28,6 +28,10 @@ export function useCalorieWidgetSync(isAuthenticated: boolean | null) {
       return;
     }
     if (homeBootstrap === undefined || homeBootstrap.profile === null) return;
-    syncCalorieWidget(homeBootstrap.calorieLogs, today);
+    syncCalorieWidget(
+      homeBootstrap.calorieLogs,
+      today,
+      homeBootstrap.profile.macroTrackingEnabled ?? false,
+    );
   }, [homeBootstrap, isAuthenticated, today]);
 }

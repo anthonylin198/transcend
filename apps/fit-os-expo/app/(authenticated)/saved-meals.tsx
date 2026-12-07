@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import SavedMealsList from "@/components/calories/SavedMealsList";
 import { stageSavedMeal } from "@/components/calories/stagedSavedMeal";
-import { formatProtein } from "@/utils/calorieWeek";
+import { formatOptionalMacro, formatProtein } from "@/utils/calorieWeek";
 
 function firstSearchParam(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
@@ -28,6 +28,9 @@ export default function SavedMealsScreen() {
             savedMealId: meal._id,
             initialCalories: String(meal.calories),
             initialProtein: formatProtein(meal.proteinG),
+            initialFat: formatOptionalMacro(meal.fatG),
+            initialCarbs: formatOptionalMacro(meal.carbsG),
+            initialFiber: formatOptionalMacro(meal.fiberG),
             initialDescription: meal.description,
           },
         })

@@ -11,6 +11,7 @@ import {
   Platform,
   Pressable,
   ScrollView,
+  Switch,
   TextInput,
   View,
   useWindowDimensions,
@@ -18,6 +19,7 @@ import {
 import Sortable from "react-native-sortables";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import CalorieAppHeader from "@/components/calories/CalorieAppHeader";
+import { applyMacroTrackingOptimisticUpdate } from "@/components/calories/macroTrackingOptimistic";
 import { requestStepCountAccess } from "@/components/health/appleHealth";
 import Text from "@/components/ui/Text";
 import { appFonts } from "@/constants/fonts";
@@ -143,6 +145,64 @@ function DisplayNameEditor({
         </Text>
       ) : null}
     </View>
+  );
+}
+
+function MacroTrackingSection({ enabled }: { enabled: boolean }) {
+  const setMacroTrackingEnabled = useMutation(
+    api.profile.setMacroTrackingEnabled,
+  ).withOptimisticUpdate((localStore, args) => {
+    applyMacroTrackingOptimisticUpdate(localStore, args);
+  });
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const onChange = async (next: boolean) => {
+    if (saving || next === enabled) return;
+    setSaving(true);
+    setError(null);
+    try {
+      await setMacroTrackingEnabled({ enabled: next });
+    } catch (toggleError) {
+      setError(errorMessage(toggleError, "Could not update nutrition"));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <>
+      <SectionTitle>Nutrition</SectionTitle>
+      <Text type="text-detail" color="#9CA3AF">
+        Fat, carbohydrates, and fiber stay optional on each entry.
+      </Text>
+      <View
+        style={{
+          marginTop: 12,
+          minHeight: 52,
+          flexDirection: "row",
+          alignItems: "center",
+          gap: 12,
+        }}
+      >
+        <Text type="text-medium" style={{ flex: 1 }}>
+          Track fat, carbs, and fiber
+        </Text>
+        <Switch
+          accessibilityLabel="Track fat, carbohydrates, and fiber"
+          value={enabled}
+          onValueChange={(next) => void onChange(next)}
+          disabled={saving}
+          trackColor={{ false: "#374151", true: "#F9FAFB" }}
+          thumbColor={enabled ? "#111827" : "#F9FAFB"}
+        />
+      </View>
+      {error ? (
+        <Text type="text-detail" color="#F87171">
+          {error}
+        </Text>
+      ) : null}
+    </>
   );
 }
 
@@ -478,6 +538,8 @@ export default function YouScreen() {
               )}
             </View>
 
+            <MacroTrackingSection enabled={data.me.macroTrackingEnabled} />
+
             <SectionTitle>Saved meals</SectionTitle>
             <Pressable
               accessibilityRole="button"
@@ -498,7 +560,9 @@ export default function YouScreen() {
               <View style={{ flex: 1, paddingVertical: 12, gap: 2 }}>
                 <Text type="text-semibold">Manage saved meals</Text>
                 <Text type="text-detail" color="#9CA3AF">
-                  Reuse calories, protein, and a description
+                  {data.me.macroTrackingEnabled
+                    ? "Reuse calories, protein, and any macros you saved"
+                    : "Reuse calories, protein, and a description"}
                 </Text>
               </View>
               <Ionicons name="chevron-forward" size={18} color="#9CA3AF" />
