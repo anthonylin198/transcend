@@ -265,7 +265,8 @@ function formatTrackedMacros(macros: {
   fiberG?: number;
 }) {
   const parts: string[] = [];
-  if (macros.fatG !== undefined) parts.push(`${formatProtein(macros.fatG)}g fat`);
+  if (macros.fatG !== undefined)
+    parts.push(`${formatProtein(macros.fatG)}g fat`);
   if (macros.carbsG !== undefined) {
     parts.push(`${formatProtein(macros.carbsG)}g carbs`);
   }

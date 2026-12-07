@@ -51,11 +51,7 @@ export default function WeekAverageValue({
         {formatProtein(proteinG)}g protein
       </Text>
       {macroLine ? (
-        <Text
-          type="text-detail"
-          color="#9CA3AF"
-          style={{ textAlign: "right" }}
-        >
+        <Text type="text-detail" color="#9CA3AF" style={{ textAlign: "right" }}>
           {macroLine}
         </Text>
       ) : null}
