@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "stroke-001",
+  "title": "CVA (Stroke)",
+  "categories": ["neurological"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Unknown medical aid",
+    "location": "Community church",
+    "message": "You are called to a community church for an unknown medical aid."
+  },
+  "patient": {
+    "name": "Earl",
+    "age": 87,
+    "sex": "male",
+    "location": "Sitting in a church pew"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Unknown",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "Upon arrival you find an 87-year-old man sitting in a church pew, leaning to his right side.",
+    "tracksProvider": true,
+    "mentalStatus": "Alert. His speech is slurred (dysarthria), but he is able to answer."
+  },
+  "orientation": {
+    "person": "Earl",
+    "place": "I'm at church.",
+    "time": "Sunday",
+    "event": "I was here for Sunday service.",
+    "orientationScore": 4,
+    "gcs": 15
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "My right side feels weak and I have a headache.",
+    "airway": "Open, clear, maintainable",
+    "breathing": {
+      "rate": 20,
+      "effort": null,
+      "quality": "Normal, regular",
+      "depth": null
+    },
+    "circulation": {
+      "capillaryRefill": "2 seconds",
+      "obviousBleeding": false,
+      "pulseQuality": "94, strong and regular",
+      "skin": "Pink, warm, and dry"
+    },
+    "patientPriority": "Load and go"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Gradual",
+      "provocation": "Nothing",
+      "quality": "My right side feels tingly.",
+      "radiation": "No",
+      "severity": 8,
+      "time": "1 hour"
+    },
+    "sample": {
+      "signsAndSymptoms": ["Slurred speech", "Unsteady gait", "Headache"],
+      "allergies": "Penicillin",
+      "medications": ["Blood pressure medication", "Insulin"],
+      "pastMedicalHistory": "Hypertension, diabetes",
+      "lastOralIntake": "Turkey sandwich at lunch",
+      "eventsLeadingUp": "His wife noticed slurred speech when he was talking to fellow parishioners, with a slight lean to the right."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "Cincinnati stroke scale: slight facial droop on the left side, right arm drift, slurred speech.",
+    "palpation": "Nothing noted",
+    "auscultation": "Clear"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 194, "diastolic": 74 },
+      "pulse": 94,
+      "respiratoryRate": 20,
+      "spo2": 97,
+      "oxygenDelivery": "Room air",
+      "skin": "Pink, warm, dry",
+      "pupils": "PERRL",
+      "lungSounds": "Clear",
+      "bloodGlucose": 110,
+      "notes": "Pulse is strong and regular. The 8/10 severity is for the headache."
+    },
+    "after_oxygen": {
+      "bloodPressure": { "systolic": 184, "diastolic": 76 },
+      "pulse": 96,
+      "respiratoryRate": 20,
+      "spo2": 97,
+      "oxygenDelivery": "High-flow oxygen by non-rebreather",
+      "skin": "Pink, dry, warm",
+      "pupils": "PERRL",
+      "lungSounds": "Clear",
+      "bloodGlucose": 110
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen at 15 LPM by non-rebreather",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "nrb",
+        "non_rebreather",
+        "apply_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "manage_airway",
+      "description": "Monitor and manage the airway",
+      "aliases": [
+        "manage_airway",
+        "monitor_airway",
+        "airway",
+        "suction",
+        "protect_airway"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "position_affected_side",
+      "description": "Position the patient on the affected side",
+      "aliases": [
+        "position",
+        "position_patient",
+        "affected_side",
+        "position_affected_side",
+        "right_side",
+        "lateral_recumbent"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_oxygen",
+      "requiredActions": ["administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Stroke (CVA)",
+    "criticalActionIds": [
+      "request_als",
+      "administer_oxygen",
+      "manage_airway",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      {
+        "category": "mental",
+        "label": "Alert, and orientation to person, place, time, and event despite slurred speech",
+        "critical": false
+      },
+      { "category": "primary", "label": "Airway", "critical": true },
+      {
+        "category": "primary",
+        "label": "Breathing rate and quality",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient",
+        "critical": true
+      },
+      { "category": "history", "label": "OPQRST", "critical": false },
+      {
+        "category": "history",
+        "label": "SAMPLE, including the penicillin allergy, hypertension, diabetes, and insulin",
+        "critical": false
+      },
+      {
+        "category": "history",
+        "label": "Establishes when the symptoms started (about 1 hour ago)",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Performs the Cincinnati stroke scale",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Checks blood glucose",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of stroke",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Requests ALS",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by non-rebreather",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Monitors and manages the airway",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Positions the patient on the affected side",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Introduces self and communicates patiently with a patient who has slurred speech",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. The patient has slurred speech but can answer questions. Blood glucose is 110 mg/dL in both states and is given only if the student checks it. The sheet's secondary findings list facial droop on the left with right arm drift; this is transcribed as written. The sheet gives time as 'Sunday' rather than 'answers correctly'. The sheet does not say whether the updated pulse oximetry is on oxygen; the updated state assumes the high-flow oxygen from the interventions. The sheet's 'manage airway' intervention is recorded as monitoring and managing the airway. The after_oxygen vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

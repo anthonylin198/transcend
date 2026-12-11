@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "cholecystitis-001",
+  "title": "Acute Abdomen (Cholecystitis)",
+  "categories": ["abdominal"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Abdominal pain",
+    "location": "Theme park",
+    "message": "You are called to a theme park for a 46-year-old female complaining of abdominal pain."
+  },
+  "patient": {
+    "name": "Amanda",
+    "age": 46,
+    "sex": "female",
+    "location": "Sitting on a bench at Knott's Berry Farm"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Abdominal pain",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "As you approach the patient, you notice she is awake and alert, but she appears to be in moderate to severe distress. She is sitting on a bench, holding her right upper abdomen and crying.",
+    "tracksProvider": true,
+    "mentalStatus": "Alert. She tracks you as you approach."
+  },
+  "orientation": {
+    "person": "Amanda",
+    "place": "At Knott's Berry Farm.",
+    "time": "Answers correctly",
+    "event": "I called you because I am having severe pain.",
+    "orientationScore": 4,
+    "gcs": 15
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Abdominal pain, no apparent life threats",
+    "airway": "Open, clear, maintainable",
+    "breathing": {
+      "rate": 22,
+      "effort": null,
+      "quality": null,
+      "depth": "Slightly shallow"
+    },
+    "circulation": {
+      "capillaryRefill": "Normal",
+      "obviousBleeding": false,
+      "pulseQuality": "Rapid and strong",
+      "skin": "Slightly pale, cool, moist"
+    },
+    "patientPriority": "Load and go because of her level of distress and skin signs"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Sudden",
+      "provocation": "Nothing",
+      "quality": "Sharp, consistent pain",
+      "radiation": "It goes from under my ribs on the right, to my right shoulder.",
+      "severity": 9,
+      "time": "20 minutes ago"
+    },
+    "sample": {
+      "signsAndSymptoms": [
+        "Nausea",
+        "No vomiting, only if the student asks about vomiting"
+      ],
+      "allergies": "None",
+      "medications": [],
+      "pastMedicalHistory": "Nothing like this has ever happened before.",
+      "lastOralIntake": "I ate 2 deep-fried Twinkies and a funnel cake 40 minutes ago.",
+      "eventsLeadingUp": "I was walking around the park."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "Nothing noted on the abdomen",
+    "palpation": "Pain on palpation of the right upper quadrant along the costal margin",
+    "auscultation": "Nothing noted"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 130, "diastolic": 86 },
+      "pulse": 132,
+      "respiratoryRate": 22,
+      "spo2": null,
+      "oxygenDelivery": "Room air",
+      "skin": "Slightly pale, cool, moist",
+      "pupils": "PERRL",
+      "lungSounds": "Clear bilaterally",
+      "notes": "Pulse is strong and regular. Respirations are shallow."
+    },
+    "after_oxygen": {
+      "bloodPressure": { "systolic": 138, "diastolic": 90 },
+      "pulse": 136,
+      "respiratoryRate": 20,
+      "spo2": null,
+      "oxygenDelivery": "High-flow oxygen by non-rebreather",
+      "skin": "Slightly pale, moist",
+      "pupils": "PERRL",
+      "lungSounds": "Clear bilaterally",
+      "notes": "Pulse is strong and regular. Respirations have normal tidal volume."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen at 15 LPM by non-rebreather",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "nrb",
+        "non_rebreather",
+        "apply_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "coach_breathing",
+      "description": "Coach her to take deeper breaths",
+      "aliases": [
+        "coach_breathing",
+        "deep_breaths",
+        "deeper_breaths",
+        "breathe_with_me"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "position_patient",
+      "description": "Position of comfort",
+      "aliases": ["position", "position_of_comfort", "position_patient"],
+      "priority": "expected"
+    },
+    {
+      "id": "vomit_bag",
+      "description": "Consider a vomit bag",
+      "aliases": ["vomit_bag", "emesis_bag", "emesis_basin"],
+      "priority": "expected"
+    },
+    {
+      "id": "suction_airway",
+      "description": "Suction as needed",
+      "aliases": ["suction", "suction_airway", "suctioning"],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_oxygen",
+      "requiredActions": ["administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Acute abdomen, cholecystitis",
+    "criticalActionIds": [
+      "request_als",
+      "administer_oxygen",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      { "category": "scene", "label": "Requests ALS", "critical": false },
+      {
+        "category": "mental",
+        "label": "Alert, and orientation to person, place, time, and event",
+        "critical": false
+      },
+      { "category": "primary", "label": "Airway", "critical": true },
+      {
+        "category": "primary",
+        "label": "Breathing rate and depth",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient from her distress and skin signs",
+        "critical": true
+      },
+      {
+        "category": "history",
+        "label": "OPQRST, including the radiation to the right shoulder",
+        "critical": false
+      },
+      {
+        "category": "history",
+        "label": "SAMPLE, including the fatty fried food before the pain",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Abdomen: observe, palpate, and find right upper quadrant tenderness",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of an acute abdomen, cholecystitis",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by non-rebreather",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Coaches her to take deeper breaths",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Position of comfort, vomit bag, and suction as needed",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Introduces self and calms the patient",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. The sheet's palpation line reads 'RQU', taken as the right upper quadrant. No pulse oximetry readings are given. The updated skin drops 'cool' from the initial skin; it is kept as written. Oxygen at 15 LPM by non-rebreather is the sheet's expectation, not a universal protocol. The updated vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "fall-hemorrhage-001",
+  "title": "Fall with Hemorrhage",
+  "categories": ["trauma"],
+  "assessmentType": "trauma",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Fall victim",
+    "location": "Private residence",
+    "message": "You are dispatched to a private residence for a fall victim."
+  },
+  "patient": {
+    "name": "Tom",
+    "age": 38,
+    "sex": "male",
+    "location": "Backyard of a private residence, supine under the trees he was trimming"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Fall",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": true
+  },
+  "generalImpression": {
+    "appearance": "You are escorted to the backyard of a private residence by the patient's daughter, who is extremely upset. She states her dad was trimming the trees in the backyard when he fell approximately 20 feet. She adds that the chainsaw cut his leg \"really bad.\" You see the patient, a 38-year-old male, supine with bright red blood spurting from his left mid-thigh. The patient is attempting to hold pressure.",
+    "tracksProvider": true,
+    "mentalStatus": "Alert. The patient tracks you as you walk up."
+  },
+  "orientation": {
+    "person": "Tom",
+    "place": "I'm at home.",
+    "time": "Answers correctly",
+    "event": "I fell out of the tree.",
+    "orientationScore": 4,
+    "gcs": null
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Severe laceration to the left leg",
+    "airway": "Open, clear, maintainable. The patient is talking to you.",
+    "breathing": {
+      "rate": null,
+      "effort": null,
+      "quality": "Rapid",
+      "depth": "Shallow"
+    },
+    "circulation": {
+      "capillaryRefill": "3 seconds",
+      "obviousBleeding": true,
+      "pulseQuality": "Rapid, weak",
+      "skin": "Cool, pale, clammy"
+    },
+    "patientPriority": "Load and go"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Sudden",
+      "provocation": "None",
+      "quality": "Sharp",
+      "radiation": "None",
+      "severity": 10,
+      "time": "About 5 minutes ago"
+    },
+    "sample": {
+      "signsAndSymptoms": [
+        "Upper back and neck pain",
+        "\"Got the wind knocked out of me.\""
+      ],
+      "allergies": "None",
+      "medications": [],
+      "pastMedicalHistory": "None",
+      "lastOralIntake": "\"I had breakfast a couple hours ago.\"",
+      "eventsLeadingUp": "\"I was trimming a branch off the tree when I slipped off the branch I was standing on and landed on my back. The chainsaw hit my leg on the way down.\""
+    }
+  },
+  "secondaryAssessment": {
+    "observation": null,
+    "palpation": null,
+    "auscultation": null,
+    "regions": {
+      "head": "Small lump on the back of the head",
+      "neck": "Pain on palpation",
+      "chest": "Minor back pain when the chest is compressed (barrel hoop)",
+      "abdomen": "Nothing noted",
+      "pelvis": "Nothing noted",
+      "extremities": "Large laceration on the left anterior mid-thigh",
+      "back": "Pain on palpation of the upper back between the shoulder blades. Contusions across the upper back"
+    }
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 100, "diastolic": 72 },
+      "pulse": 118,
+      "respiratoryRate": 26,
+      "spo2": 96,
+      "oxygenDelivery": null,
+      "skin": "Pale, cool, clammy",
+      "pupils": "PERRL",
+      "lungSounds": "Clear bilaterally",
+      "notes": "Pulse is weak and regular. Respirations are shallow. Bright red blood is spurting from the left upper leg until the student applies a tourniquet; once a tourniquet is applied, the bleeding is controlled. Approximately 1,000 mL blood loss, only if the student asks."
+    },
+    "after_treatment": {
+      "bloodPressure": { "systolic": 96, "diastolic": 70 },
+      "pulse": 124,
+      "respiratoryRate": 24,
+      "spo2": 96,
+      "oxygenDelivery": "High-flow oxygen by non-rebreather at 15 LPM",
+      "skin": "Pale, cool, clammy",
+      "pupils": "PERRL",
+      "lungSounds": "Clear bilaterally",
+      "notes": "Pulse is weak and regular. Respirations are shallow. Bleeding from the left upper leg is controlled by the tourniquet."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "tourniquet",
+      "description": "Apply a tourniquet to the left upper leg to stop the spurting bleeding",
+      "aliases": [
+        "tourniquet",
+        "apply_tourniquet",
+        "cat_tourniquet",
+        "tq",
+        "stop_the_bleeding"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "manual_cspine",
+      "description": "Manual cervical spine stabilization",
+      "aliases": [
+        "c_spine",
+        "manual_stabilization",
+        "hold_c_spine",
+        "manual_cspine"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen by non-rebreather at 15 LPM",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "non_rebreather",
+        "nrb",
+        "high_flow_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "coach_breathing",
+      "description": "Coach the patient to slow his breathing",
+      "aliases": [
+        "coach_breathing",
+        "slow_breathing",
+        "calm_patient",
+        "breathing_coaching"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "bleeding_control",
+      "description": "Cover the left thigh laceration with a dry sterile dressing if one is not already in place",
+      "aliases": [
+        "dressing",
+        "dry_sterile_dressing",
+        "bandage",
+        "bleeding_control",
+        "cover_wound"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "spinal_immobilization",
+      "description": "Full spinal immobilization",
+      "aliases": [
+        "backboard",
+        "long_board",
+        "c_collar",
+        "cervical_collar",
+        "spinal_immobilization",
+        "spinal_motion_restriction",
+        "vacuum_mattress"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "treat_for_shock",
+      "description": "Treat for shock and keep the patient warm",
+      "aliases": ["shock", "treat_for_shock", "keep_warm", "blanket"],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_treatment",
+      "requiredActions": ["tourniquet", "administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Vital signs",
+      "Interventions performed",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Multisystem trauma: hypovolemic shock from arterial hemorrhage of the left thigh, with possible neck and spine injury after a 20-foot fall",
+    "criticalActionIds": [
+      "tourniquet",
+      "manual_cspine",
+      "request_als",
+      "administer_oxygen",
+      "spinal_immobilization",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Mechanism of injury (20-foot fall, chainsaw laceration) and number of patients",
+        "critical": false
+      },
+      {
+        "category": "scene",
+        "label": "Recognizes the need for spinal precautions",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Recognizes the spurting thigh bleeding as an immediate life threat and controls it first",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Manual c-spine stabilization at patient contact",
+        "critical": true
+      },
+      {
+        "category": "mental",
+        "label": "AVPU and orientation, A&O x4",
+        "critical": false
+      },
+      {
+        "category": "primary",
+        "label": "Airway, breathing rate and depth, coaches the patient to slow his breathing",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient and treats for shock",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Rapid trauma assessment, head to toe and back",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Finds the neck pain, upper back tenderness and contusions, and the lump on the back of the head",
+        "critical": false
+      },
+      {
+        "category": "history",
+        "label": "Gets OPQRST and SAMPLE from the patient",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of multisystem trauma with hypovolemic shock and possible neck and spine injury",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Applies a tourniquet to the left upper leg",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Dry sterile dressing over the thigh laceration",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Requests ALS",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by non-rebreather",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Full spinal immobilization",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Keeps the patient warm",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes, including the tourniquet and bleeding control",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Communicates with the patient and his upset daughter",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. The sheet's circulation line describes the bleeding as already controlled by a tourniquet; here it is authored as spurting until the student applies a tourniquet, with the approximately 1,000 mL blood loss given only if the student asks. The primary survey lists breathing as rapid and shallow without a number, so the primary breathing rate is null; the baseline vitals give 26. The sheet does not say whether the baseline SpO2 of 96% is on room air, so the initial oxygen delivery is null. The chest region reads 'minor back pain noted on barrel hoop', interpreted as back pain when the chest is compressed. The red text in the general impression and the extremity region (tourniquet, c-spine, dry sterile dressing) is authored as expected interventions. The updated vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

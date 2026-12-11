@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "ectopic-pregnancy-001",
+  "title": "Abdominal Pain (Ectopic Pregnancy)",
+  "categories": ["obstetric", "abdominal"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Abdominal pain",
+    "location": "Local high school",
+    "message": "You are called to the local high school nurse's office for a student with abdominal pain."
+  },
+  "patient": {
+    "name": "Jessica",
+    "age": 18,
+    "sex": "female",
+    "location": "Sitting in the school nurse's office"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Unknown",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "Upon arrival you find an 18-year-old female sitting in a curled position, clutching her stomach.",
+    "tracksProvider": true,
+    "mentalStatus": "Alert"
+  },
+  "orientation": {
+    "person": "Jessica",
+    "place": "At school.",
+    "time": "Answers correctly",
+    "event": "I was in class when my stomach started hurting.",
+    "orientationScore": 4,
+    "gcs": 15
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Abdominal pain",
+    "airway": "Open, clear, maintainable",
+    "breathing": {
+      "rate": 24,
+      "effort": null,
+      "quality": "Rapid",
+      "depth": "Shallow"
+    },
+    "circulation": {
+      "capillaryRefill": "3 seconds",
+      "obviousBleeding": false,
+      "pulseQuality": "110, strong and regular",
+      "skin": "Cool, pale, clammy"
+    },
+    "patientPriority": "Load and go"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Approximately 1 hour ago",
+      "provocation": "Movement makes it worse.",
+      "quality": "Sharp, stabbing pain",
+      "radiation": "Non-radiating",
+      "severity": 10,
+      "time": "1 hour"
+    },
+    "sample": {
+      "signsAndSymptoms": [
+        "Severe right lower abdominal pain",
+        "Nausea",
+        "Vaginal bleeding, but it's not that time of the month",
+        "Using more pads than normal, only if the student asks about the bleeding",
+        "She does not know whether she could be pregnant, only if the student asks"
+      ],
+      "allergies": "Penicillin",
+      "medications": ["Birth control"],
+      "pastMedicalHistory": "I had PID a few months ago.",
+      "lastOralIntake": "Lunch",
+      "eventsLeadingUp": "I felt fine until chemistry class."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "Nothing noted",
+    "palpation": "Pain on palpation of the right lower quadrant",
+    "auscultation": "Clear and equal"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 106, "diastolic": 84 },
+      "pulse": 110,
+      "respiratoryRate": 24,
+      "spo2": 97,
+      "oxygenDelivery": "Room air",
+      "skin": "Cool, pale, moist",
+      "pupils": "PERRL",
+      "lungSounds": "Clear and equal",
+      "notes": "Pulse is strong and regular. Respirations are rapid and shallow."
+    },
+    "after_oxygen": {
+      "bloodPressure": { "systolic": 102, "diastolic": 86 },
+      "pulse": 108,
+      "respiratoryRate": 24,
+      "spo2": 98,
+      "oxygenDelivery": "High-flow oxygen by non-rebreather",
+      "skin": "Cool, pale, moist",
+      "pupils": "PERRL",
+      "lungSounds": "Clear and equal"
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen by non-rebreather",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "nrb",
+        "non_rebreather",
+        "apply_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather" },
+      "priority": "critical"
+    },
+    {
+      "id": "coach_breathing",
+      "description": "Coach the patient to take deeper breaths",
+      "aliases": [
+        "coach_breathing",
+        "deep_breaths",
+        "slow_breathing",
+        "coach_deeper_breaths"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "treat_for_shock",
+      "description": "Treat for shock",
+      "aliases": ["shock", "treat_for_shock", "keep_warm", "blanket"],
+      "priority": "expected"
+    },
+    {
+      "id": "position_of_comfort",
+      "description": "Position of comfort",
+      "aliases": [
+        "position",
+        "position_of_comfort",
+        "poc",
+        "position_patient",
+        "knees_up"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_oxygen",
+      "requiredActions": ["administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Ectopic pregnancy",
+    "criticalActionIds": [
+      "request_als",
+      "administer_oxygen",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      {
+        "category": "mental",
+        "label": "Alert, and orientation to person, place, time, and event",
+        "critical": false
+      },
+      { "category": "primary", "label": "Airway", "critical": true },
+      {
+        "category": "primary",
+        "label": "Breathing rate and depth",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient with signs of shock",
+        "critical": true
+      },
+      { "category": "history", "label": "OPQRST", "critical": false },
+      {
+        "category": "history",
+        "label": "SAMPLE, including the penicillin allergy, birth control, and the history of PID",
+        "critical": false
+      },
+      {
+        "category": "history",
+        "label": "Asks about the vaginal bleeding, pad use, and possible pregnancy",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Abdomen: observe, palpate, and find right lower quadrant pain",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of a possible ectopic pregnancy",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Requests ALS",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen by non-rebreather and coaches deeper breaths",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Treats for shock",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Position of comfort",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Introduces self and talks to the patient with privacy and reassurance",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. Increased pad use and whether she could be pregnant are given only if the student asks. The sheet asks for high-flow oxygen by non-rebreather without a flow rate, so no flow rate is recorded. The sheet's position of comfort and shock care are recorded as expected interventions. The sheet's line about the 9 rights and DDICE applies only if a medication is given; no medication is expected here, so no medication intervention was added. The after_oxygen vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

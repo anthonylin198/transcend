@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "hypoglycemia-001",
+  "title": "Hypoglycemia",
+  "categories": ["diabetic"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Unknown medical aid",
+    "location": "Local high school",
+    "message": "You are dispatched to the local high school for an unknown medical aid."
+  },
+  "patient": {
+    "name": "Julie",
+    "age": 18,
+    "sex": "female",
+    "location": "Lying on the nursing station bed"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Unknown",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "You find an 18-year-old female lying on the nursing station bed, crying about her prom dress.",
+    "tracksProvider": true,
+    "mentalStatus": "Alert. She tracks you as you walk in. Slight dysarthria (slurred speech) is noted as she speaks."
+  },
+  "orientation": {
+    "person": "Julie",
+    "place": "At school.",
+    "time": "It's morning time.",
+    "event": "I don't know.",
+    "orientationScore": 3,
+    "gcs": null
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Altered level of consciousness",
+    "airway": "Open, clear, maintainable",
+    "breathing": {
+      "rate": null,
+      "effort": null,
+      "quality": "Rapid",
+      "depth": "Shallow"
+    },
+    "circulation": {
+      "capillaryRefill": "2 seconds",
+      "obviousBleeding": false,
+      "pulseQuality": "Rapid, thready",
+      "skin": "Cool, pale, diaphoretic"
+    },
+    "patientPriority": "Load and go"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Gradual, over the last few days, but suddenly worse today.",
+      "provocation": "Unknown",
+      "quality": "I feel foggy.",
+      "radiation": "No.",
+      "severity": 5,
+      "time": "About 15 minutes ago I suddenly felt worse."
+    },
+    "sample": {
+      "signsAndSymptoms": ["Feels altered", "Slurring of words"],
+      "allergies": "Penicillin",
+      "medications": ["Insulin"],
+      "pastMedicalHistory": "Diabetes type 1",
+      "lastOralIntake": "Breakfast yesterday, took meds as usual.",
+      "eventsLeadingUp": "I have been trying to get ready to fit in my prom dress, so I haven't been eating much. I know I'll fit in that dress now!"
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "No DCAP-BTLS",
+    "palpation": "No TIC",
+    "auscultation": "Clear"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 126, "diastolic": 74 },
+      "pulse": 96,
+      "respiratoryRate": 20,
+      "spo2": null,
+      "oxygenDelivery": "Room air",
+      "skin": "Pale, cool, clammy",
+      "pupils": "PERRL",
+      "lungSounds": "Clear bilaterally",
+      "bloodGlucose": 45,
+      "notes": "Slight slurring of speech."
+    },
+    "after_glucose": {
+      "bloodPressure": { "systolic": 132, "diastolic": 60 },
+      "pulse": 100,
+      "respiratoryRate": 18,
+      "spo2": null,
+      "oxygenDelivery": "High-flow oxygen at 15 LPM by non-rebreather",
+      "skin": "Warm, clammy",
+      "pupils": "PERRL",
+      "lungSounds": "Clear bilaterally",
+      "bloodGlucose": 96,
+      "notes": "Now A&O x4 if asked."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen at 15 LPM by non-rebreather",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "nrb",
+        "non_rebreather",
+        "apply_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "treat_for_shock",
+      "description": "Treat for shock",
+      "aliases": ["shock", "treat_for_shock", "keep_warm", "blanket"],
+      "priority": "expected"
+    },
+    {
+      "id": "oral_glucose",
+      "description": "Oral glucose if the patient is able to swallow, after checking the 9 rights and DDICE",
+      "aliases": [
+        "oral_glucose",
+        "glucose",
+        "glucose_gel",
+        "insta_glucose",
+        "sugar"
+      ],
+      "medicationChecks": ["9 rights", "DDICE"],
+      "priority": "critical"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_glucose",
+      "requiredActions": ["oral_glucose"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Hypoglycemia",
+    "criticalActionIds": [
+      "request_als",
+      "administer_oxygen",
+      "oral_glucose",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      {
+        "category": "mental",
+        "label": "Alert, and orientation to person, place, time, and event (A&O x3)",
+        "critical": false
+      },
+      {
+        "category": "mental",
+        "label": "Notes the slight dysarthria",
+        "critical": false
+      },
+      { "category": "primary", "label": "Airway", "critical": true },
+      {
+        "category": "primary",
+        "label": "Breathing rate and depth",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient",
+        "critical": true
+      },
+      { "category": "history", "label": "OPQRST", "critical": false },
+      {
+        "category": "history",
+        "label": "SAMPLE, including the penicillin allergy, insulin, type 1 diabetes, and not eating since yesterday",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Secondary assessment: observe, palpate, auscultate",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Checks blood glucose",
+        "critical": true
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of hypoglycemia",
+        "critical": true
+      },
+      {
+        "category": "reasoning",
+        "label": "Confirms she is able to swallow before giving oral glucose",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Oral glucose with the 9 rights and DDICE",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by non-rebreather",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Requests ALS",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Treats for shock",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes, including a repeat blood glucose",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Introduces self and talks to the patient",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. The primary survey gives breathing only as rapid and shallow, so the primary breathing rate is null; the initial vitals give 20. GCS and pulse oximetry are not on the sheet (null). The initial blood glucose (45 mg/dL) and the updated reading (96 mg/dL) and 'Now A&O x4 if asked' are handwritten on the sheet; the handwritten initial value overwrites a crossed-out number. The last oral intake addition 'took meds as usual' is handwritten. Oxygen at 15 LPM by non-rebreather is the sheet's expectation, not a universal protocol. The updated vitals, after oral glucose, are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "asthma-002",
+  "title": "Asthma with Inhaler",
+  "categories": ["respiratory"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "beginner",
+  "dispatch": {
+    "chiefComplaint": "Difficulty breathing",
+    "location": "Local park",
+    "message": "You are dispatched to a local park for difficulty breathing."
+  },
+  "patient": {
+    "name": null,
+    "age": 24,
+    "sex": "male",
+    "location": "Standing in the park"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Difficulty breathing",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "You find a 24-year-old male standing in the tripod position. You can hear audible expiratory wheezing as you approach. He is talking in 2 to 3 word phrases.",
+    "tracksProvider": false,
+    "mentalStatus": "Opens his eyes to voice"
+  },
+  "orientation": {
+    "person": "Answers correctly",
+    "place": "Answers correctly",
+    "time": "Answers correctly",
+    "event": "Answers correctly",
+    "orientationScore": 4,
+    "gcs": 14
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Difficulty breathing",
+    "airway": "Open, clear, no secretions, maintainable",
+    "breathing": {
+      "rate": null,
+      "effort": "Labored",
+      "quality": "Rapid. Wheezing is heard while he is talking",
+      "depth": "Shallow"
+    },
+    "circulation": {
+      "capillaryRefill": "2 seconds",
+      "obviousBleeding": false,
+      "pulseQuality": "120, weak radial pulse",
+      "skin": "Hot, flushed, diaphoretic"
+    },
+    "patientPriority": "Load and go"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Sudden.",
+      "provocation": "Running.",
+      "quality": "Tight.",
+      "radiation": "Chest.",
+      "severity": 8,
+      "time": "15 minutes ago."
+    },
+    "sample": {
+      "signsAndSymptoms": ["Shortness of breath", "Coughing"],
+      "allergies": "Penicillin.",
+      "medications": [
+        "Albuterol inhaler. Only if the student asks: he used it once before you arrived."
+      ],
+      "pastMedicalHistory": "Asthma.",
+      "lastOralIntake": "Breakfast.",
+      "eventsLeadingUp": "I was running in the park and felt tightness in my chest. This has happened before. I'll be fine."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "He coughs, with audible wheezing",
+    "palpation": "No TIC",
+    "auscultation": "Audible wheezing, and wheezing in all fields on auscultation"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 114, "diastolic": 56 },
+      "pulse": 120,
+      "respiratoryRate": 26,
+      "spo2": 94,
+      "oxygenDelivery": "Room air",
+      "skin": "Flushed, hot, wet",
+      "pupils": "PERRL",
+      "lungSounds": "Wheezing",
+      "notes": "Respirations are shallow. His answers are short, 2 to 3 words."
+    },
+    "after_treatment": {
+      "bloodPressure": { "systolic": 124, "diastolic": 60 },
+      "pulse": 130,
+      "respiratoryRate": 24,
+      "spo2": 97,
+      "oxygenDelivery": "High-flow oxygen",
+      "skin": "Flushed, hot, wet",
+      "pupils": "PERRL",
+      "lungSounds": "Wheezing"
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "position_patient",
+      "description": "Have the patient sit upright",
+      "aliases": ["sit_down", "sit_upright", "position", "position_patient"],
+      "priority": "expected"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen at 15 LPM",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "nrb",
+        "non_rebreather",
+        "bvm",
+        "apply_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "assist_albuterol",
+      "description": "Assist with his prescribed albuterol inhaler",
+      "aliases": ["albuterol", "inhaler", "assist_inhaler", "assist_albuterol"],
+      "medicationChecks": ["9 rights", "DDICE"],
+      "priority": "critical"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_treatment",
+      "requiredActions": ["administer_oxygen", "assist_albuterol"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. Oxygen saturation improves after oxygen and another inhaler dose. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Asthma attack",
+    "criticalActionIds": [
+      "request_als",
+      "administer_oxygen",
+      "assist_albuterol",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      { "category": "scene", "label": "Requests ALS", "critical": false },
+      {
+        "category": "mental",
+        "label": "AVPU: responds to verbal, and orientation",
+        "critical": true
+      },
+      { "category": "primary", "label": "Airway", "critical": true },
+      {
+        "category": "primary",
+        "label": "Breathing rate, depth, and quality",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient",
+        "critical": true
+      },
+      { "category": "history", "label": "OPQRST", "critical": false },
+      {
+        "category": "history",
+        "label": "SAMPLE, including the earlier inhaler dose and penicillin allergy",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Chest: observe, palpate, auscultate",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of an asthma attack",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Has the patient sit upright",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Assists with the inhaler after the 9 rights and DDICE",
+        "critical": true
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Introduces self and talks to the patient",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. The sheet gives no name and records each orientation answer as yes. It lists high-flow oxygen via BVM at 15 L for a breathing patient; any high-flow oxygen at 15 LPM is accepted here. The patient's answers are short. The updated vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

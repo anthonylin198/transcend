@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "ectopic-pregnancy-002",
+  "title": "Gynecological Emergency (Ectopic Pregnancy)",
+  "categories": ["obstetric", "abdominal"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Abdominal pain",
+    "location": "Private residence",
+    "message": "You're called to a private residence for a 17-year-old female with abdominal pain."
+  },
+  "patient": {
+    "name": "Lexi",
+    "age": 17,
+    "sex": "female",
+    "location": "Lying on the couch in the living room"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Abdominal pain",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "As you approach the patient, you notice a young female lying on the couch in the living room in the fetal position, crying.",
+    "tracksProvider": false,
+    "mentalStatus": "Responds to verbal stimuli"
+  },
+  "orientation": {
+    "person": "Lexi",
+    "place": "At home.",
+    "time": "Answers correctly",
+    "event": "My mom called you because my stomach hurts really bad.",
+    "orientationScore": 4,
+    "gcs": 14
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Abdominal pain",
+    "airway": "Open, clear, maintainable",
+    "breathing": {
+      "rate": 22,
+      "effort": null,
+      "quality": "Regular",
+      "depth": null
+    },
+    "circulation": {
+      "capillaryRefill": "Delayed",
+      "obviousBleeding": false,
+      "pulseQuality": "126, weak",
+      "skin": "Cool, pale, diaphoretic"
+    },
+    "patientPriority": "Load and go"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Sudden",
+      "provocation": "Nothing.",
+      "quality": "Cramping and sharp",
+      "radiation": "From my lower left stomach to my lower back. (The patient points to her left lower quadrant.)",
+      "severity": 9,
+      "time": "20 minutes"
+    },
+    "sample": {
+      "signsAndSymptoms": [
+        "Nausea",
+        "Vaginal bleeding that is heavier than usual"
+      ],
+      "allergies": "None",
+      "medications": [
+        "Birth control. Only if the student asks about compliance: she missed a few days over a month ago."
+      ],
+      "pastMedicalHistory": "Nothing like this has ever happened.",
+      "lastOralIntake": "I ate cereal 2 hours ago.",
+      "eventsLeadingUp": "I was doing homework in my room."
+    },
+    "additional": {
+      "Last menstrual period": "7 weeks ago, only if the student asks."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "Distention over the left lower abdomen",
+    "palpation": "Tenderness, distention, and guarding",
+    "auscultation": "Nothing noted"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 102, "diastolic": 60 },
+      "pulse": 126,
+      "respiratoryRate": 22,
+      "spo2": 100,
+      "oxygenDelivery": null,
+      "skin": "Cool, pale, diaphoretic",
+      "pupils": "PERRL",
+      "lungSounds": "Clear",
+      "notes": "Pulse is weak. The sheet gives the initial pulse oximetry as 100% on oxygen; no room-air reading is given."
+    },
+    "worsening": {
+      "bloodPressure": { "systolic": 90, "diastolic": 56 },
+      "pulse": 136,
+      "respiratoryRate": 20,
+      "spo2": 100,
+      "oxygenDelivery": "High-flow oxygen by non-rebreather",
+      "skin": "Cool, pale, diaphoretic",
+      "pupils": "PERRL",
+      "lungSounds": "Clear"
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen at 15 LPM by non-rebreather",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "nrb",
+        "non_rebreather",
+        "apply_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "treat_for_shock",
+      "description": "Treat for shock and keep the patient warm",
+      "aliases": ["shock", "treat_for_shock", "keep_warm", "blanket"],
+      "priority": "expected"
+    },
+    {
+      "id": "supply_pads",
+      "description": "Supply extra pads if necessary",
+      "aliases": ["pads", "supply_pads", "trauma_pad", "sanitary_pad"],
+      "priority": "expected"
+    },
+    {
+      "id": "position_patient",
+      "description": "Position supine or in a position of comfort, lateral recumbent",
+      "aliases": [
+        "position",
+        "position_patient",
+        "supine",
+        "position_of_comfort",
+        "poc",
+        "lateral_recumbent",
+        "recovery_position"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "emotional_support",
+      "description": "Provide emotional support",
+      "aliases": ["emotional_support", "reassure", "calm_patient", "comfort"],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "worsening",
+      "requiredActions": ["administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. The patient continues to worsen despite treatment. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Gynecological emergency, possibly ectopic pregnancy",
+    "criticalActionIds": [
+      "request_als",
+      "administer_oxygen",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      {
+        "category": "mental",
+        "label": "AVPU (responds to verbal) and orientation to person, place, time, and event",
+        "critical": false
+      },
+      { "category": "primary", "label": "Airway", "critical": true },
+      {
+        "category": "primary",
+        "label": "Breathing rate and quality",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient with signs of shock",
+        "critical": true
+      },
+      { "category": "history", "label": "OPQRST", "critical": false },
+      { "category": "history", "label": "SAMPLE", "critical": false },
+      {
+        "category": "history",
+        "label": "Asks about birth control compliance and the last menstrual period",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Abdomen: observes distention, palpates tenderness and guarding in the left lower quadrant",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of a gynecological emergency, possibly ectopic pregnancy",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Requests ALS",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by non-rebreather",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Treats for shock and keeps the patient warm",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Supplies extra pads if necessary",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Positions supine or position of comfort, lateral recumbent",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes and recognizes the falling blood pressure",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Provides emotional support to the patient",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. Birth control compliance and the last menstrual period are given only if the student asks. The sheet lists AVPU as responds to verbal stimuli while also giving A&O x4 and GCS 14; these are transcribed as written, and tracksProvider is set to false because the patient is not listed as alert. The sheet gives the initial pulse oximetry as 100% on oxygen with no room-air value, so the initial oxygenDelivery is left null. The sheet's positioning line reads 'position spine or POC lateral recumbent' and was read as supine or position of comfort, lateral recumbent. Rapid transport is added from the load-and-go priority. The worsening vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

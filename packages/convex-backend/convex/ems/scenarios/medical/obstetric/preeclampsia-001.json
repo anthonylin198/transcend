@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "preeclampsia-001",
+  "title": "Preeclampsia (OB)",
+  "categories": ["obstetric"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Headache",
+    "location": "Shopping mall",
+    "message": "You're dispatched to the mall for a pregnant patient complaining of a headache."
+  },
+  "patient": {
+    "name": "Vivian",
+    "age": 30,
+    "sex": "female",
+    "location": "Sitting up at the Tyler Mall"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Headache",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "As you approach, you note a 30-year-old female sitting up, holding her head with her eyes closed.",
+    "tracksProvider": false,
+    "mentalStatus": "Responds to verbal stimuli"
+  },
+  "orientation": {
+    "person": "Vivian",
+    "place": "The Tyler Mall.",
+    "time": "Answers correctly",
+    "event": "I was shopping and a terrible headache started.",
+    "orientationScore": 4,
+    "gcs": 15
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Headache",
+    "airway": "Open, clear, maintainable",
+    "breathing": {
+      "rate": 24,
+      "effort": null,
+      "quality": null,
+      "depth": "Normal tidal volume"
+    },
+    "circulation": {
+      "capillaryRefill": "2 seconds",
+      "obviousBleeding": false,
+      "pulseQuality": "118, rapid and bounding",
+      "skin": "Warm, dry, flushed"
+    },
+    "patientPriority": "Load and go"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Gradual",
+      "provocation": "Nothing",
+      "quality": "Sharp headache",
+      "radiation": "My head.",
+      "severity": 9,
+      "time": "Started about 8 hours ago and just keeps getting worse."
+    },
+    "sample": {
+      "signsAndSymptoms": [
+        "My hands and feet are more swollen than usual.",
+        "My eyes are kind of sensitive."
+      ],
+      "allergies": "None",
+      "medications": [
+        "Labetalol (BP med), but I only take it sometimes. I don't want it to hurt the baby."
+      ],
+      "pastMedicalHistory": "I've been having headaches for a couple weeks, but it hasn't been this bad.",
+      "lastOralIntake": "I ate a hot dog at the food court 40 minutes ago.",
+      "eventsLeadingUp": "I was in the dressing room trying on clothes."
+    },
+    "additional": {
+      "How far along / due date": "29 weeks pregnant, due in 11 weeks.",
+      "Previous pregnancies": "This is my first pregnancy. I'm worried something is wrong.",
+      "Any prenatal care": "I see my OB/GYN regularly and take prenatal vitamins.",
+      "Any anticipated complications": "My doctor said my blood pressure was a little high last time."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "Edema in the hands and feet. Eyes are sensitive to light.",
+    "palpation": "Bounding pulse",
+    "auscultation": "Lungs clear bilaterally"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 168, "diastolic": 92 },
+      "pulse": 118,
+      "respiratoryRate": 26,
+      "spo2": 97,
+      "oxygenDelivery": "Room air",
+      "skin": "Warm, dry, flushed",
+      "pupils": "PERRL",
+      "lungSounds": "Clear bilaterally",
+      "notes": "Pulse is rapid and bounding. Respirations are regular."
+    },
+    "after_oxygen": {
+      "bloodPressure": { "systolic": 170, "diastolic": 92 },
+      "pulse": 116,
+      "respiratoryRate": 26,
+      "spo2": 99,
+      "oxygenDelivery": "High-flow oxygen by non-rebreather",
+      "skin": "Warm, dry, flushed",
+      "pupils": "PERRL",
+      "lungSounds": "Clear bilaterally",
+      "notes": "Pulse is rapid and bounding. Respirations are regular."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen at 15 LPM by non-rebreather",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "nrb",
+        "non_rebreather",
+        "apply_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "left_lateral_position",
+      "description": "Transport the patient on her left side",
+      "aliases": [
+        "left_side",
+        "left_lateral",
+        "left_lateral_recumbent",
+        "position_left_side",
+        "left_lateral_position",
+        "position_patient"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_oxygen",
+      "requiredActions": ["administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Preeclampsia",
+    "criticalActionIds": [
+      "request_als",
+      "administer_oxygen",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      {
+        "category": "mental",
+        "label": "AVPU (responds to verbal) and orientation to person, place, time, and event",
+        "critical": false
+      },
+      { "category": "primary", "label": "Airway", "critical": true },
+      {
+        "category": "primary",
+        "label": "Breathing rate and depth",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient",
+        "critical": true
+      },
+      {
+        "category": "history",
+        "label": "Asks the pregnancy questions: how far along, previous pregnancies, prenatal care, and anticipated complications",
+        "critical": true
+      },
+      { "category": "history", "label": "OPQRST", "critical": false },
+      {
+        "category": "history",
+        "label": "SAMPLE, including inconsistent labetalol use and the recent headaches",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Finds the edema in the hands and feet and light sensitivity",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Recognizes the high blood pressure in a pregnant patient",
+        "critical": true
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of preeclampsia",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Requests ALS",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by non-rebreather",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Transports the patient on her left side",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Introduces self and reassures the worried patient",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. The dispatch line is partly unreadable in the photo and was reconstructed as a call to the mall for a pregnant patient complaining of a headache. The four pregnancy questions are recorded in history.additional. The primary survey lists a respiratory rate of 24 while the initial vitals list 26; both are transcribed as written. tracksProvider is false because the patient responds to verbal stimuli with her eyes closed. The after_oxygen vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}
