@@ -10,6 +10,11 @@ const DIFFICULTY_LABEL: Record<string, string> = {
   advanced: "Advanced",
 };
 
+const GROUPS = [
+  { type: "medical", label: "Medical" },
+  { type: "trauma", label: "Trauma" },
+] as const;
+
 export function CallSetup() {
   const router = useRouter();
   const calls = useQuery(api.ems.sessions.calls, {});
@@ -48,38 +53,54 @@ export function CallSetup() {
         You only see what dispatch would tell you.
       </p>
 
-      <div className="mt-4 space-y-2">
+      <div className="mt-4 space-y-6">
         {calls === undefined ? (
           <p className="text-sm text-zinc-500">Loading calls...</p>
         ) : calls.length === 0 ? (
           <p className="text-sm text-zinc-500">No calls are available yet.</p>
         ) : (
-          calls.map((call) => {
-            const active = call.key === selected;
+          GROUPS.map((group) => {
+            const groupCalls = calls.filter(
+              (call) => call.assessmentType === group.type,
+            );
+            if (groupCalls.length === 0) return null;
             return (
-              <button
-                key={call.key}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setPicked(call.key)}
-                className={`w-full rounded-xl border px-4 py-3 text-left transition ${
-                  active
-                    ? "border-white bg-white/[0.06]"
-                    : "border-zinc-800 hover:border-zinc-600"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <p className="text-sm font-medium text-white">
-                    {call.chiefComplaint}
-                  </p>
-                  <span className="text-[11px] text-zinc-500">
-                    {DIFFICULTY_LABEL[call.difficulty] ?? call.difficulty}
-                  </span>
+              <section key={group.type}>
+                <h3 className="text-[11px] font-medium tracking-[0.14em] text-zinc-500 uppercase">
+                  {group.label}
+                </h3>
+                <div className="mt-2 space-y-2">
+                  {groupCalls.map((call) => {
+                    const active = call.key === selected;
+                    return (
+                      <button
+                        key={call.key}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setPicked(call.key)}
+                        className={`w-full rounded-xl border px-4 py-3 text-left transition ${
+                          active
+                            ? "border-white bg-white/[0.06]"
+                            : "border-zinc-800 hover:border-zinc-600"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-3">
+                          <p className="text-sm font-medium text-white">
+                            {call.chiefComplaint}
+                          </p>
+                          <span className="text-[11px] text-zinc-500">
+                            {DIFFICULTY_LABEL[call.difficulty] ??
+                              call.difficulty}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-sm text-zinc-400">
+                          {call.location} · {call.demographic}
+                        </p>
+                      </button>
+                    );
+                  })}
                 </div>
-                <p className="mt-1 text-sm text-zinc-400">
-                  {call.location} · {call.demographic}
-                </p>
-              </button>
+              </section>
             );
           })
         )}

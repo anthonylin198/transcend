@@ -1,5 +1,6 @@
 import asthma from "./medical/respiratory/asthma-001.json";
 import pulmonaryEmbolism from "./medical/respiratory/pulmonary-embolism-001.json";
+import neurogenicShock from "./trauma/fall/neurogenic-shock-001.json";
 import { selectScenario as pickScenario } from "./select";
 import { validateScenario } from "./validate";
 import { publicDispatch, type PublicDispatch, type Scenario } from "./types";
@@ -7,6 +8,7 @@ import { publicDispatch, type PublicDispatch, type Scenario } from "./types";
 const scenarios = [
   validateScenario(asthma),
   validateScenario(pulmonaryEmbolism),
+  validateScenario(neurogenicShock),
 ];
 
 /** A stable key for the call picker. Scenario ids can name the diagnosis. */
@@ -26,10 +28,12 @@ export function listScenarios(): Scenario[] {
 export function listCalls(): (PublicDispatch & {
   key: string;
   difficulty: Scenario["difficulty"];
+  assessmentType: Scenario["assessmentType"];
 })[] {
   return scenarios.map((scenario) => ({
     key: callKey(scenario),
     difficulty: scenario.difficulty,
+    assessmentType: scenario.assessmentType,
     ...publicDispatch(scenario),
   }));
 }

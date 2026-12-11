@@ -127,6 +127,7 @@ export type Scenario = {
     observation: string | null;
     palpation: string | null;
     auscultation: string | null;
+    regions?: Record<string, string>;
   };
   patientStates: Record<string, PatientVitals>;
   initialStateId: string;

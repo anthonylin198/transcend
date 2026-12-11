@@ -159,7 +159,7 @@ Adding a respiratory case should mean a new JSON file and one import. Do not add
 9. Import the file from `scenarios/registry.ts` and pass it through `validateScenario`.
 10. Run `pnpm --filter @transcend/convex test`.
 
-Registered scenarios appear on the setup screen automatically. Category ids should still match `apps/callready-web/lib/callTypes.ts`.
+Registered scenarios appear on the setup screen automatically, grouped under Medical or Trauma by `assessmentType`. Trauma scenarios can put rapid trauma findings in `secondaryAssessment.regions` (head, neck, chest, abdomen, pelvis, lowerExtremities, upperExtremities, back); see `scenarios/trauma/fall/neurogenic-shock-001.json`. Category ids should still match `apps/callready-web/lib/callTypes.ts`.
 
 Minimal template:
 

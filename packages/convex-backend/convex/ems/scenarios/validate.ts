@@ -478,6 +478,18 @@ export function validateScenario(input: unknown): Scenario {
         secondary.auscultation,
         "secondaryAssessment.auscultation",
       ),
+      ...(secondary.regions !== undefined
+        ? {
+            regions: Object.fromEntries(
+              Object.entries(
+                record(secondary.regions, "secondaryAssessment.regions"),
+              ).map(([region, finding]) => [
+                region,
+                text(finding, `secondaryAssessment.regions.${region}`),
+              ]),
+            ),
+          }
+        : {}),
     },
     patientStates,
     initialStateId,

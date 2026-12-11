@@ -126,15 +126,40 @@ test("pulmonary embolism call validates without leaking its diagnosis", () => {
   );
 });
 
+test("fall trauma call validates with regional findings and no diagnosis", () => {
+  const fall = validateScenario(
+    JSON.parse(
+      readFileSync(
+        new URL(
+          "../convex/ems/scenarios/trauma/fall/neurogenic-shock-001.json",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    ),
+  );
+  assert.equal(fall.assessmentType, "trauma");
+  assert.equal(fall.secondaryAssessment.regions?.neck, "Step-off");
+  assert.equal(fall.patientStates.after_ventilation?.pulse, 54);
+  const serialized = JSON.stringify(simulationContext(fall)).toLowerCase();
+  assert.equal(serialized.includes("neurogenic"), false);
+  assert.equal(serialized.includes(fall.title.toLowerCase()), false);
+});
+
 test("call keys are stable and do not expose scenario ids", () => {
   const calls = listCalls();
-  assert.equal(calls.length, 2);
+  assert.equal(calls.length, 3);
+  assert.deepEqual(
+    calls.map((call) => call.assessmentType),
+    ["medical", "medical", "trauma"],
+  );
   for (const call of calls) {
     assert.match(call.key, /^call-[0-9a-f]{8}$/);
     assert.equal(getScenarioByCallKey(call.key) !== null, true);
     const serialized = JSON.stringify(call).toLowerCase();
     assert.equal(serialized.includes("asthma"), false);
     assert.equal(serialized.includes("embolism"), false);
+    assert.equal(serialized.includes("neurogenic"), false);
   }
   assert.equal(new Set(calls.map((call) => call.key)).size, calls.length);
   assert.equal(getScenarioByCallKey("call-00000000"), null);
@@ -143,7 +168,11 @@ test("call keys are stable and do not expose scenario ids", () => {
 test("session instructions are the versioned prompt plus that context, once", () => {
   const instructions = buildSessionInstructions(asthma);
   const context = JSON.stringify(simulationContext(asthma));
-  assert.equal(FACILITATOR_PROMPT_VERSION, 8);
+  assert.equal(FACILITATOR_PROMPT_VERSION, 10);
+  assert.match(instructions, /No coaching/);
+  assert.match(instructions, /Never name a treatment, intervention, or device/);
+  assert.match(instructions, /Never tell them what to check next/);
+  assert.match(instructions, /secondaryAssessment\.regions/);
   assert.match(instructions, /Findings carry forward/);
   assert.match(instructions, /"He's still unresponsive\."/);
   assert.match(instructions, /Never say an update is not provided/);
