@@ -25,7 +25,6 @@ export function ActiveCall(props: { sessionId: string }) {
   const debrief = useQuery(api.ems.debrief.get, { sessionId });
   const usage = useQuery(api.ems.usage.summary, { sessionId });
   const append = useMutation(api.ems.transcripts.append);
-  const execute = useMutation(api.ems.tools.execute);
   const complete = useMutation(api.ems.sessions.complete);
   const abandon = useMutation(api.ems.sessions.abandon);
   const retryScenario = useMutation(api.ems.sessions.retry);
@@ -72,6 +71,7 @@ export function ActiveCall(props: { sessionId: string }) {
     enabled: live,
     sessionId: props.sessionId,
     dispatchDelivered,
+    dispatchMessage: session?.dispatch.message ?? "",
     mint: async (delivered) => {
       const minted = await mint({ sessionId, dispatchDelivered: delivered });
       return {
@@ -79,15 +79,6 @@ export function ActiveCall(props: { sessionId: string }) {
         mode: minted.mode === "resume" ? "resume" : "dispatch",
         resumeContext: minted.resumeContext,
       };
-    },
-    executeTool: async (call) => {
-      const response = await execute({
-        sessionId,
-        toolCallId: call.callId,
-        name: call.name,
-        arguments: call.arguments,
-      });
-      return response.result;
     },
     persist: (line) => {
       void append({
@@ -276,76 +267,88 @@ export function ActiveCall(props: { sessionId: string }) {
         : "Live";
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-8rem)] w-full max-w-xl flex-col py-4">
-      <div className="relative flex min-h-0 flex-1 flex-col rounded-3xl border border-[#2a2a2e] bg-[#141416] px-5 py-5 sm:px-6">
-        <CallHeader
-          callNumber={session.callNumber}
-          chiefComplaint={session.dispatch.chiefComplaint}
-          location={session.dispatch.location}
-          demographic={session.dispatch.demographic}
-          startedAt={session.startedAt}
-          now={now}
-          connection={connection}
-        />
-        <CallTranscript dispatch={session.dispatch.message} entries={entries} />
-        <VoiceControls
-          phase={voice.inactive ? "disconnected" : voice.phase}
-          muted={voice.muted}
-          audioMuted={voice.audioMuted}
-          typing={typing}
-          draft={draft}
-          onDraft={setDraft}
-          onSubmitText={() => {
-            voice.sendText(draft);
-            setDraft("");
-          }}
-          onToggleMic={() => voice.setMicMuted(!voice.muted)}
-          onToggleAudio={() => voice.setSpeakerMuted(!voice.audioMuted)}
-          onToggleTyping={() => setTyping((value) => !value)}
-        />
-        {voice.error || actionError ? (
-          <p className="mt-4 text-center text-sm text-zinc-300">
-            {voice.error || actionError}
-          </p>
-        ) : null}
-        {voice.phase === "error" || voice.inactive ? (
-          <button
-            type="button"
-            onClick={voice.reconnect}
-            className="mt-3 text-sm text-zinc-400"
-          >
-            Reconnect voice
-          </button>
-        ) : null}
-        <p className="mt-4 text-center text-[11px] leading-5 text-zinc-600">
-          Simulated training. Your voice is processed by AI and the transcript
-          is saved for your debrief.
-        </p>
-        <button
-          type="button"
-          onClick={() => {
-            voice.disconnect();
-            finished.current = true;
-            void abandon({ sessionId }).finally(() => router.push("/calls"));
-          }}
-          className="mt-3 text-center text-xs text-zinc-600"
-        >
-          Exit call
-        </button>
-        <button
-          type="button"
-          onClick={() => setConfirming(true)}
-          className="mt-4 w-full rounded-xl bg-white px-3 py-3 text-sm font-semibold text-black"
-        >
-          Complete call
-        </button>
-        <CompleteCallDialog
-          open={confirming}
-          pending={finishing}
-          onCancel={() => setConfirming(false)}
-          onConfirm={() => void finish()}
-        />
+    <div className="fixed inset-0 z-20 flex flex-col bg-[#0e0e10] text-zinc-100">
+      <div className="border-b border-[#1f1f23]">
+        <div className="mx-auto w-full max-w-3xl px-5 py-4 sm:px-8">
+          <CallHeader
+            callNumber={session.callNumber}
+            chiefComplaint={session.dispatch.chiefComplaint}
+            location={session.dispatch.location}
+            demographic={session.dispatch.demographic}
+            startedAt={session.startedAt}
+            now={now}
+            connection={connection}
+          />
+        </div>
       </div>
+      <CallTranscript dispatch={session.dispatch.message} entries={entries} />
+      <div className="border-t border-[#1f1f23]">
+        <div className="mx-auto w-full max-w-3xl px-5 pb-4 pt-3 sm:px-8">
+          <VoiceControls
+            phase={voice.inactive ? "disconnected" : voice.phase}
+            muted={voice.muted}
+            audioMuted={voice.audioMuted}
+            typing={typing}
+            draft={draft}
+            onDraft={setDraft}
+            onSubmitText={() => {
+              voice.sendText(draft);
+              setDraft("");
+            }}
+            onToggleMic={() => voice.setMicMuted(!voice.muted)}
+            onToggleAudio={() => voice.setSpeakerMuted(!voice.audioMuted)}
+            onToggleTyping={() => setTyping((value) => !value)}
+          />
+          {voice.error || actionError ? (
+            <p className="mt-3 text-center text-sm text-zinc-300">
+              {voice.error || actionError}
+            </p>
+          ) : null}
+          {voice.phase === "error" || voice.inactive ? (
+            <div className="text-center">
+              <button
+                type="button"
+                onClick={voice.reconnect}
+                className="mt-2 text-sm text-zinc-400"
+              >
+                Reconnect voice
+              </button>
+            </div>
+          ) : null}
+          <div className="mt-4 flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                voice.disconnect();
+                finished.current = true;
+                void abandon({ sessionId }).finally(() =>
+                  router.push("/calls"),
+                );
+              }}
+              className="rounded-xl border border-zinc-800 px-4 py-3 text-sm text-zinc-400"
+            >
+              Exit call
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirming(true)}
+              className="flex-1 rounded-xl bg-white px-3 py-3 text-sm font-semibold text-black"
+            >
+              Complete call
+            </button>
+          </div>
+          <p className="mt-3 text-center text-[11px] leading-5 text-zinc-600">
+            Simulated training. Your voice is processed by AI and the transcript
+            is saved for your debrief.
+          </p>
+        </div>
+      </div>
+      <CompleteCallDialog
+        open={confirming}
+        pending={finishing}
+        onCancel={() => setConfirming(false)}
+        onConfirm={() => void finish()}
+      />
     </div>
   );
 }

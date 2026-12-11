@@ -2,7 +2,6 @@ export type VoicePhase =
   | "connecting"
   | "listening"
   | "processing"
-  | "retrieving"
   | "speaking"
   | "disconnected"
   | "error";
@@ -18,13 +17,6 @@ export type TranscriptLine = {
   responseId?: string;
 };
 
-export type ToolCall = {
-  callId: string;
-  name: string;
-  arguments: string;
-  responseId: string;
-};
-
 export type UsageEffect = {
   providerEventId: string;
   kind: "realtime" | "transcription";
@@ -38,7 +30,6 @@ export type UsageEffect = {
 
 export type RealtimeEffect =
   | { type: "persist"; line: TranscriptLine }
-  | { type: "execute_tools"; calls: ToolCall[] }
   | { type: "usage"; usage: UsageEffect }
   | { type: "error"; message: string }
   | { type: "playback_cleared" };
@@ -50,8 +41,6 @@ export type ReducerState = {
   activeResponseId: string | null;
   interruptedResponses: string[];
   closedResponses: Record<string, { interrupted: boolean }>;
-  pendingTools: ToolCall[];
-  executedToolIds: string[];
   finalizedItemIds: string[];
   lines: TranscriptLine[];
   audioTranscriptIds: string[];
@@ -65,8 +54,6 @@ export function initialRealtimeState(): ReducerState {
     activeResponseId: null,
     interruptedResponses: [],
     closedResponses: {},
-    pendingTools: [],
-    executedToolIds: [],
     finalizedItemIds: [],
     lines: [],
     audioTranscriptIds: [],
@@ -74,18 +61,6 @@ export function initialRealtimeState(): ReducerState {
 }
 
 type Reduced = { state: ReducerState; effects: RealtimeEffect[] };
-
-export function markToolsFinished(state: ReducerState): ReducerState {
-  if (state.phase !== "retrieving") return state;
-  return { ...state, phase: "listening" };
-}
-
-export function shouldCreateResponseAfterTools(state: {
-  userSpeaking: boolean;
-  responseInProgress: boolean;
-}): boolean {
-  return !state.userSpeaking && !state.responseInProgress;
-}
 
 export function reduceRealtimeEvent(
   state: ReducerState,
@@ -102,9 +77,7 @@ export function reduceRealtimeEvent(
         state: {
           ...state,
           userSpeaking: false,
-          phase: (state.pendingTools.length > 0
-            ? "retrieving"
-            : "processing") satisfies VoicePhase,
+          phase: "processing" satisfies VoicePhase,
         },
         effects: [],
       };
@@ -123,7 +96,7 @@ export function reduceRealtimeEvent(
     case "conversation.item.input_audio_transcription.completed":
       return studentCompleted(state, event);
     case "response.function_call_arguments.done":
-      return toolArgumentsDone(state, event);
+      return { state, effects: [] };
     case "response.done":
       return responseDone(state, event);
     case "output_audio_buffer.started":
@@ -135,12 +108,7 @@ export function reduceRealtimeEvent(
       return {
         state: {
           ...state,
-          phase:
-            state.pendingTools.length > 0
-              ? "retrieving"
-              : state.userSpeaking
-                ? "listening"
-                : "listening",
+          phase: "listening",
         },
         effects: [],
       };
@@ -351,33 +319,6 @@ function studentCompleted(state: ReducerState, event: Record<string, unknown>) {
   };
 }
 
-function toolArgumentsDone(
-  state: ReducerState,
-  event: Record<string, unknown>,
-) {
-  const callId = stringField(event, "call_id");
-  const name = stringField(event, "name");
-  const responseId = stringField(event, "response_id");
-  if (!callId || !name || state.executedToolIds.includes(callId)) {
-    return { state, effects: [] };
-  }
-  if (state.pendingTools.some((call) => call.callId === callId)) {
-    return { state, effects: [] };
-  }
-  const call: ToolCall = {
-    callId,
-    name,
-    arguments: stringField(event, "arguments") || "{}",
-    responseId,
-  };
-  const pendingTools = [...state.pendingTools, call];
-  const next = { ...state, pendingTools, phase: "retrieving" as const };
-  if (!responseId || !state.closedResponses[responseId]) {
-    return { state: next, effects: [] };
-  }
-  return flushTools(next, responseId);
-}
-
 function responseDone(state: ReducerState, event: Record<string, unknown>) {
   const response = isRecord(event.response) ? event.response : event;
   const responseId =
@@ -419,43 +360,9 @@ function responseDone(state: ReducerState, event: Record<string, unknown>) {
     responseInProgress: false,
     activeResponseId:
       state.activeResponseId === responseId ? null : state.activeResponseId,
-    phase: state.userSpeaking ? "listening" : "processing",
+    phase: "listening",
   };
-  const flushed = responseId
-    ? flushTools(base, responseId)
-    : { state: base, effects: [] };
-  return { state: flushed.state, effects: [...effects, ...flushed.effects] };
-}
-
-function flushTools(state: ReducerState, responseId: string) {
-  const calls = state.pendingTools.filter(
-    (call) =>
-      call.responseId === responseId &&
-      !state.executedToolIds.includes(call.callId),
-  );
-  if (calls.length === 0) {
-    return {
-      state: {
-        ...state,
-        phase: state.userSpeaking ? ("listening" as const) : state.phase,
-      },
-      effects: [] as RealtimeEffect[],
-    };
-  }
-  return {
-    state: {
-      ...state,
-      pendingTools: state.pendingTools.filter(
-        (call) => call.responseId !== responseId,
-      ),
-      executedToolIds: [
-        ...state.executedToolIds,
-        ...calls.map((call) => call.callId),
-      ],
-      phase: "retrieving" as const,
-    },
-    effects: [{ type: "execute_tools" as const, calls }],
-  };
+  return { state: base, effects };
 }
 
 function playbackCleared(state: ReducerState) {

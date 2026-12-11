@@ -110,6 +110,9 @@ function vitals(value: unknown, path: string): PatientVitals {
     skin: textOrNull(source.skin, `${path}.skin`),
     pupils: textOrNull(source.pupils, `${path}.pupils`),
     lungSounds: textOrNull(source.lungSounds, `${path}.lungSounds`),
+    ...(source.notes !== undefined
+      ? { notes: textOrNull(source.notes, `${path}.notes`) }
+      : {}),
   };
 }
 
@@ -328,7 +331,7 @@ export function validateScenario(input: unknown): Scenario {
       message: text(dispatch.message, "dispatch.message"),
     },
     patient: {
-      name: text(patient.name, "patient.name"),
+      name: textOrNull(patient.name, "patient.name"),
       age,
       sex: text(patient.sex, "patient.sex"),
       location: text(patient.location, "patient.location"),
@@ -424,6 +427,9 @@ export function validateScenario(input: unknown): Scenario {
       ),
     },
     history: {
+      ...(history.informant !== undefined
+        ? { informant: textOrNull(history.informant, "history.informant") }
+        : {}),
       opqrst: {
         onset: textOrNull(opqrst.onset, "history.opqrst.onset"),
         provocation: textOrNull(

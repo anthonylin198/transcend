@@ -30,13 +30,13 @@ export function CallHeader(props: {
           <p className="text-[11px] text-zinc-500">{props.connection}</p>
         </div>
       </div>
-      <p className="mt-6 text-[11px] font-medium tracking-[0.16em] text-zinc-500">
+      <p className="mt-4 text-[11px] font-medium tracking-[0.16em] text-zinc-500">
         CALL {formatCallNumber(props.callNumber)}
       </p>
-      <h1 className="mt-2 text-2xl font-semibold tracking-tight text-white">
+      <h1 className="mt-1 text-xl font-semibold tracking-tight text-white sm:text-2xl">
         {props.chiefComplaint}
       </h1>
-      <p className="mt-1 text-sm text-zinc-400">
+      <p className="mt-0.5 text-sm text-zinc-400">
         {props.location} · {props.demographic}
       </p>
     </header>

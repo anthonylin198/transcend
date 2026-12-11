@@ -18,6 +18,7 @@ export type PatientVitals = {
   skin: string | null;
   pupils: string | null;
   lungSounds: string | null;
+  notes?: string | null;
 };
 
 export type ExpectedIntervention = {
@@ -59,7 +60,7 @@ export type Scenario = {
     message: string;
   };
   patient: {
-    name: string;
+    name: string | null;
     age: number;
     sex: string;
     location: string;
@@ -104,6 +105,7 @@ export type Scenario = {
     patientPriority: string | null;
   };
   history: {
+    informant?: string | null;
     opqrst: {
       onset: string | null;
       provocation: string | null;

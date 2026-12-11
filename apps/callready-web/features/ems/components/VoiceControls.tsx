@@ -7,7 +7,6 @@ const PHASE_LABEL: Record<VoicePhase, string> = {
   connecting: "Connecting",
   listening: "Listening to you",
   processing: "Processing",
-  retrieving: "Retrieving findings",
   speaking: "Speaking",
   disconnected: "Disconnected",
   error: "Connection problem",
@@ -27,13 +26,9 @@ export function VoiceControls(props: {
 }) {
   const live = props.phase === "listening" || props.phase === "speaking";
   return (
-    <div className="mt-4">
-      <Waveform
-        active={
-          live || props.phase === "processing" || props.phase === "retrieving"
-        }
-      />
-      <div className="mt-3 text-center">
+    <div>
+      <Waveform active={live || props.phase === "processing"} />
+      <div className="mt-2 text-center">
         <p className="flex items-center justify-center gap-2 text-sm text-zinc-100">
           <span
             className={`h-1.5 w-1.5 rounded-full ${
@@ -48,7 +43,7 @@ export function VoiceControls(props: {
           Speak naturally. No need to press anything.
         </p>
       </div>
-      <div className="mt-4 flex items-start justify-center gap-6">
+      <div className="mt-3 flex items-start justify-center gap-6">
         <RoundButton
           label={props.muted ? "Unmute mic" : "Mute mic"}
           pressed={props.muted}

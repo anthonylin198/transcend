@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 
 export type TranscriptEntry = {
   id: string;
@@ -15,13 +15,25 @@ export function CallTranscript(props: {
   entries: TranscriptEntry[];
 }) {
   const scroller = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = scroller.current;
     if (!node || !stick.current) return;
     node.scrollTop = node.scrollHeight;
   }, [props.entries, props.dispatch]);
+
+  useEffect(() => {
+    const node = scroller.current;
+    const inner = content.current;
+    if (!node || !inner) return;
+    const observer = new ResizeObserver(() => {
+      if (stick.current) node.scrollTop = node.scrollHeight;
+    });
+    observer.observe(inner);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div
@@ -31,33 +43,40 @@ export function CallTranscript(props: {
         stick.current =
           node.scrollHeight - node.scrollTop - node.clientHeight < 80;
       }}
-      className="mt-6 min-h-0 flex-1 space-y-5 overflow-y-auto pr-1"
+      className="min-h-0 flex-1 overflow-y-auto"
     >
-      <div>
-        <p className="text-[11px] font-medium tracking-[0.16em] text-zinc-500">
-          DISPATCH
-        </p>
-        <p className="mt-2 text-sm leading-6 text-zinc-200">{props.dispatch}</p>
+      <div
+        ref={content}
+        className="mx-auto w-full max-w-3xl space-y-6 px-5 py-6 sm:px-8"
+      >
+        <div>
+          <p className="text-[11px] font-medium tracking-[0.16em] text-zinc-500">
+            DISPATCH
+          </p>
+          <p className="mt-2 text-[15px] leading-7 text-zinc-200">
+            {props.dispatch}
+          </p>
+        </div>
+        {props.entries.map((entry) =>
+          entry.speaker === "student" ? (
+            <div key={entry.id} className="flex justify-end">
+              <p className="max-w-[80%] whitespace-pre-wrap rounded-2xl bg-[#2a2a2e] px-4 py-2.5 text-[15px] leading-7 text-zinc-100">
+                {entry.content}
+              </p>
+            </div>
+          ) : (
+            <div key={entry.id}>
+              <p className="text-[11px] font-medium tracking-[0.16em] text-zinc-500">
+                {entry.roleLabel.toUpperCase()}
+                {entry.interrupted ? " · INTERRUPTED" : ""}
+              </p>
+              <p className="mt-2 whitespace-pre-wrap text-[15px] leading-7 text-zinc-200">
+                {entry.content}
+              </p>
+            </div>
+          ),
+        )}
       </div>
-      {props.entries.map((entry) =>
-        entry.speaker === "student" ? (
-          <div key={entry.id} className="flex justify-end">
-            <p className="max-w-[85%] rounded-2xl bg-[#2a2a2e] px-3.5 py-2.5 text-sm leading-6 text-zinc-100">
-              {entry.content}
-            </p>
-          </div>
-        ) : (
-          <div key={entry.id}>
-            <p className="text-[11px] font-medium tracking-[0.16em] text-zinc-500">
-              {entry.roleLabel.toUpperCase()}
-              {entry.interrupted ? " · INTERRUPTED" : ""}
-            </p>
-            <p className="mt-2 text-sm leading-6 text-zinc-200">
-              {entry.content}
-            </p>
-          </div>
-        ),
-      )}
     </div>
   );
 }

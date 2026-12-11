@@ -2,7 +2,6 @@ import { internalMutation, query } from "../_generated/server";
 import { v } from "convex/values";
 import { findOwnedSession } from "./access";
 import { estimateDebriefCost, roundUsd, type TokenUsage } from "./config";
-import { engineForClient, type EngineState } from "./engine";
 import { RUBRIC_VERSION } from "./evaluation";
 
 const STALE_MS = 3 * 60 * 1000;
@@ -27,12 +26,6 @@ export const claim = internalMutation({
       .query("emsEvents")
       .withIndex("by_session", (q) => q.eq("sessionId", session._id))
       .collect();
-    let engine: unknown = null;
-    try {
-      engine = engineForClient(JSON.parse(session.engineState) as EngineState);
-    } catch {
-      engine = null;
-    }
     return {
       scenarioId: session.scenarioId,
       profileId: session.profileId,
@@ -47,7 +40,7 @@ export const claim = internalMutation({
         eventType: event.eventType,
         summary: event.payload.slice(0, 4000),
       })),
-      engine,
+      engine: null,
     };
   },
 });

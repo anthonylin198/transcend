@@ -9,12 +9,9 @@ import {
 } from "@/lib/realtime/webrtc";
 import {
   initialRealtimeState,
-  markToolsFinished,
   reduceRealtimeEvent,
-  shouldCreateResponseAfterTools,
   type RealtimeEffect,
   type ReducerState,
-  type ToolCall,
   type TranscriptLine,
   type UsageEffect,
   type VoicePhase,
@@ -52,10 +49,8 @@ export function useEMSRealtime(options: {
   enabled: boolean;
   sessionId: string | null;
   dispatchDelivered: boolean;
+  dispatchMessage: string;
   mint: (dispatchDelivered: boolean) => Promise<MintedSession>;
-  executeTool: (
-    call: Omit<ToolCall, "arguments"> & { arguments: unknown },
-  ) => Promise<unknown>;
   persist: (line: TranscriptLine) => void;
   recordUsage: (usage: UsageEffect) => void;
 }) {
@@ -109,42 +104,6 @@ export function useEMSRealtime(options: {
     channel.send(JSON.stringify(payload));
   }, []);
 
-  const runTools = useCallback(
-    async (calls: ToolCall[]) => {
-      for (const call of calls) {
-        let output: unknown;
-        try {
-          output = await optionsRef.current.executeTool({
-            ...call,
-            arguments: JSON.parse(call.arguments || "{}") as unknown,
-          });
-        } catch (toolError) {
-          output = {
-            error:
-              toolError instanceof Error
-                ? toolError.message
-                : "The simulation could not complete that request.",
-          };
-        }
-        send({
-          type: "conversation.item.create",
-          item: {
-            type: "function_call_output",
-            call_id: call.callId,
-            output: JSON.stringify(output ?? { error: "Empty tool result" }),
-          },
-        });
-      }
-      stateRef.current = markToolsFinished(stateRef.current);
-      setPhase(stateRef.current.phase);
-      if (shouldCreateResponseAfterTools(stateRef.current)) {
-        stateRef.current = { ...stateRef.current, responseInProgress: true };
-        send({ type: "response.create" });
-      }
-    },
-    [send],
-  );
-
   const applyEffects = useCallback(
     (effects: RealtimeEffect[]) => {
       for (const effect of effects) {
@@ -166,12 +125,10 @@ export function useEMSRealtime(options: {
           optionsRef.current.recordUsage(effect.usage);
         } else if (effect.type === "error") {
           setError(effect.message);
-        } else if (effect.type === "execute_tools") {
-          void runTools(effect.calls);
         }
       }
     },
-    [runTools, touchActivity],
+    [touchActivity],
   );
 
   const onEvent = useCallback(
@@ -256,8 +213,7 @@ export function useEMSRealtime(options: {
           send({
             type: "response.create",
             response: {
-              instructions:
-                "Deliver only the dispatch message now, then stop and wait. Do not add findings or questions.",
+              instructions: `You are EMS dispatch. Say exactly this, word for word, and nothing else: "${optionsRef.current.dispatchMessage}"`,
             },
           });
           connection.mode = "resume";

@@ -6,7 +6,6 @@ import {
   initialRealtimeState,
   mergeTranscript,
   reduceRealtimeEvent,
-  shouldCreateResponseAfterTools,
 } from "./events.ts";
 
 test("final transcripts are stored once and late deltas are ignored", () => {
@@ -87,7 +86,7 @@ test("interrupted facilitator audio is marked and not persisted twice", () => {
   );
 });
 
-test("tool results are returned once, in either event order", () => {
+test("function-call events do not leave the conversation", () => {
   let state = initialRealtimeState();
   state = reduceRealtimeEvent(state, {
     type: "response.created",
@@ -97,57 +96,18 @@ test("tool results are returned once, in either event order", () => {
     type: "response.function_call_arguments.done",
     response_id: "resp-2",
     call_id: "call-1",
-    name: "get_findings",
-    arguments: '{"findingIds":["primary.airway"]}',
+    name: "get_vitals",
+    arguments: "{}",
   });
   assert.equal(afterArgs.effects.length, 0);
+  assert.equal(afterArgs.state.phase, state.phase);
   const afterDone = reduceRealtimeEvent(afterArgs.state, {
     type: "response.done",
     response: { id: "resp-2", status: "completed" },
   });
-  const tools = afterDone.effects.find(
-    (effect) => effect.type === "execute_tools",
-  );
-  assert.equal(tools?.type, "execute_tools");
-  if (tools?.type === "execute_tools") assert.equal(tools.calls.length, 1);
-
-  let reversed = initialRealtimeState();
-  reversed = reduceRealtimeEvent(reversed, {
-    type: "response.done",
-    response: { id: "resp-3", status: "completed" },
-  }).state;
-  const lateTool = reduceRealtimeEvent(reversed, {
-    type: "response.function_call_arguments.done",
-    response_id: "resp-3",
-    call_id: "call-2",
-    name: "get_vitals",
-    arguments: "{}",
-  });
   assert.equal(
-    lateTool.effects.filter((effect) => effect.type === "execute_tools").length,
-    1,
-  );
-  const duplicate = reduceRealtimeEvent(lateTool.state, {
-    type: "response.function_call_arguments.done",
-    response_id: "resp-3",
-    call_id: "call-2",
-    name: "get_vitals",
-    arguments: "{}",
-  });
-  assert.equal(duplicate.effects.length, 0);
-  assert.equal(
-    shouldCreateResponseAfterTools({
-      userSpeaking: true,
-      responseInProgress: false,
-    }),
+    afterDone.effects.some((effect) => effect.type === "persist"),
     false,
-  );
-  assert.equal(
-    shouldCreateResponseAfterTools({
-      userSpeaking: false,
-      responseInProgress: false,
-    }),
-    true,
   );
 });
 

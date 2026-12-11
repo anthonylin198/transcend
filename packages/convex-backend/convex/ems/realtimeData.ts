@@ -2,7 +2,8 @@ import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 import { v } from "convex/values";
 import { EMS_LIMITS } from "./config";
-import { buildFacilitatorInstructions, buildResumeContext } from "./prompts";
+import { buildResumeContext, buildSessionInstructions } from "./prompts";
+import { getScenario } from "./scenarios/registry";
 
 export const reserve = internalMutation({
   args: {
@@ -38,34 +39,27 @@ export const reserve = internalMutation({
       realtimeConnectionCount: session.realtimeConnectionCount + 1,
       lastActivityAt: Date.now(),
     });
+    const scenario = getScenario(session.scenarioId);
+    if (!scenario) throw new Error("This scenario is no longer available.");
     const messages = await ctx.db
       .query("emsTranscriptMessages")
       .withIndex("by_session_sequence", (q) => q.eq("sessionId", session._id))
       .order("desc")
       .take(8);
-    const engine = JSON.parse(session.engineState) as {
-      patientStateId?: string;
-      transportStatus?: string;
-      actions?: { id: string; disposition: string }[];
-    };
     const mode: "dispatch" | "resume" = args.dispatchDelivered
       ? "resume"
       : "dispatch";
     return {
       mode,
-      instructions: buildFacilitatorInstructions(session.dispatchMessage),
+      instructions: buildSessionInstructions(scenario),
       resumeContext:
         mode === "resume"
-          ? buildResumeContext({
-              patientStateId: engine.patientStateId ?? session.patientStateId,
-              transportStatus:
-                engine.transportStatus ?? session.transportStatus,
-              actions: engine.actions ?? [],
-              recentTranscript: messages.reverse().map((message) => ({
+          ? buildResumeContext(
+              messages.reverse().map((message) => ({
                 speaker: message.speaker,
                 content: message.content,
               })),
-            })
+            )
           : null,
       profileId: session.profileId,
     };

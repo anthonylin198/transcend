@@ -6,9 +6,14 @@ import { v } from "convex/values";
 import { getCurrentProfileOrThrow } from "../lib/currentProfile";
 import { findOwnedSession, requireOwnedSession } from "./access";
 import { EMS_LIMITS } from "./config";
-import { createEngineState } from "./engine";
 import { shouldGenerateDebrief } from "./guards";
-import { getScenario, selectScenario } from "./scenarios/registry";
+import { FACILITATOR_PROMPT_VERSION } from "./prompts";
+import {
+  getScenario,
+  getScenarioByCallKey,
+  listCalls,
+  selectScenario,
+} from "./scenarios/registry";
 import { publicDispatch } from "./scenarios/types";
 import type { Scenario } from "./scenarios/types";
 
@@ -24,6 +29,7 @@ async function createSession(
   profileId: Id<"profiles">,
   scenario: Scenario,
   categories: string[],
+  dedupeKey: string = categoryKey(categories),
 ) {
   const now = Date.now();
   const recent = await ctx.db
@@ -32,11 +38,11 @@ async function createSession(
       q.eq("profileId", profileId).gte("startedAt", now - HOUR_MS),
     )
     .collect();
-  if (recent.length >= EMS_LIMITS.maxStartsPerHour) {
-    throw new Error(
-      "You've started several calls recently. Wait a bit before starting another.",
-    );
-  }
+  // if (recent.length >= EMS_LIMITS.maxStartsPerHour) {
+  //   throw new Error(
+  //     "You've started several calls recently. Wait a bit before starting another.",
+  //   );
+  // }
   const active = await ctx.db
     .query("emsSessions")
     .withIndex("by_profile_status", (q) =>
@@ -61,13 +67,17 @@ async function createSession(
     patientStateId: scenario.initialStateId,
     transportStatus: "none",
     callNumber: (latest[0]?.callNumber ?? 0) + 1,
-    categoryKey: categoryKey(categories),
+    categoryKey: dedupeKey,
     categories,
     dispatchChiefComplaint: dispatch.chiefComplaint,
     dispatchLocation: dispatch.location,
     dispatchDemographic: dispatch.demographic,
     dispatchMessage: dispatch.message,
-    engineState: JSON.stringify(createEngineState(scenario)),
+    facilitatorPromptVersion: FACILITATOR_PROMPT_VERSION,
+    engineState: JSON.stringify({
+      patientStateId: scenario.initialStateId,
+      managedBy: "realtime",
+    }),
     startedAt: now,
     lastActivityAt: now,
     maxDurationMs: EMS_LIMITS.maxCallMs,
@@ -78,13 +88,49 @@ async function createSession(
   return sessionId;
 }
 
+export const calls = query({
+  args: {},
+  handler: async (ctx) => {
+    await getCurrentProfileOrThrow(ctx);
+    return listCalls();
+  },
+});
+
 export const start = mutation({
   args: {
     categories: v.array(v.string()),
     scenarioId: v.optional(v.string()),
+    callKey: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
     const profile = await getCurrentProfileOrThrow(ctx);
+    if (args.callKey) {
+      const chosen = getScenarioByCallKey(args.callKey);
+      if (!chosen) throw new Error("That call is not available.");
+      const key = `call:${args.callKey}`;
+      const active = await ctx.db
+        .query("emsSessions")
+        .withIndex("by_profile_status", (q) =>
+          q.eq("profileId", profile._id).eq("status", "active"),
+        )
+        .collect();
+      const duplicate = active.find(
+        (session) =>
+          session.categoryKey === key &&
+          Date.now() - session.startedAt < EMS_LIMITS.duplicateStartWindowMs,
+      );
+      if (duplicate) {
+        return { kind: "session" as const, sessionId: duplicate._id };
+      }
+      const sessionId = await createSession(
+        ctx,
+        profile._id,
+        chosen,
+        chosen.categories,
+        key,
+      );
+      return { kind: "session" as const, sessionId };
+    }
     const categories = [
       ...new Set(args.categories.map((item) => item.trim())),
     ].filter(Boolean);

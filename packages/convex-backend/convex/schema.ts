@@ -210,8 +210,8 @@ export default defineSchema({
     createdAt: v.number(),
     updatedAt: v.number(),
   }).index("by_profile_id", ["profileId"]),
-  // EMS call simulations. Clinical state lives in engineState. The scenario
-  // answer key stays in server files and is not copied onto these documents.
+  // EMS call simulations. The scenario file stays on the server. The live
+  // call tracks patient state in the conversation, not in engineState.
   emsSessions: defineTable({
     profileId: v.id("profiles"),
     scenarioId: v.string(),
@@ -236,6 +236,7 @@ export default defineSchema({
     dispatchLocation: v.string(),
     dispatchDemographic: v.string(),
     dispatchMessage: v.string(),
+    facilitatorPromptVersion: v.optional(v.number()),
     engineState: v.string(),
     startedAt: v.number(),
     completedAt: v.optional(v.number()),

@@ -8,12 +8,12 @@ export function CompleteCallDialog(props: {
 }) {
   if (!props.open) return null;
   return (
-    <div className="absolute inset-0 z-10 flex items-end bg-black/50 p-4 sm:items-center">
+    <div className="fixed inset-0 z-30 flex items-end justify-center bg-black/50 p-4 sm:items-center">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="complete-call-title"
-        className="w-full rounded-2xl border border-[#2a2a2e] bg-[#161618] p-5"
+        className="w-full max-w-md rounded-2xl border border-[#2a2a2e] bg-[#161618] p-5"
       >
         <h2
           id="complete-call-title"

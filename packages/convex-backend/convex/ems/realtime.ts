@@ -9,7 +9,7 @@ import {
   realtimeModel,
   transcriptionModel,
 } from "./config";
-import { EMS_TOOLS, FACILITATOR_VOICE } from "./prompts";
+import { FACILITATOR_VOICE } from "./prompts";
 
 async function safetyIdentifier(profileId: string): Promise<string> {
   const digest = await crypto.subtle.digest(
@@ -84,17 +84,15 @@ export const mint = action({
               type: "realtime",
               model: realtimeModel(),
               instructions: reserved.instructions,
-              tools: EMS_TOOLS,
-              tool_choice: "auto",
+              tool_choice: "none",
               max_output_tokens: EMS_LIMITS.maxOutputTokens,
               truncation: { type: "retention_ratio", retention_ratio: 0.8 },
               audio: {
                 input: {
+                  noise_reduction: { type: "near_field" },
                   transcription: {
                     model: transcriptionModel(),
                     language: "en",
-                    prompt:
-                      "Emergency medical services training. The speaker is an EMT student. Expect BSI, PPE, OPQRST, SAMPLE, AVPU, GCS, SpO2, non-rebreather, albuterol, ALS, BLS, PERRL, capillary refill, wheezing, and tripod.",
                   },
                   turn_detection: REALTIME_TURN_DETECTION,
                 },

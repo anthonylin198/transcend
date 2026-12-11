@@ -6,11 +6,6 @@ import {
   REALTIME_TURN_DETECTION,
 } from "../convex/ems/config.ts";
 import {
-  applyTool,
-  createEngineState,
-  spokenVitals,
-} from "../convex/ems/engine.ts";
-import {
   applyRubric,
   buildDebriefRequest,
   validateDebrief,
@@ -22,12 +17,19 @@ import {
   shouldGenerateDebrief,
 } from "../convex/ems/guards.ts";
 import {
-  buildFacilitatorInstructions,
   buildResumeContext,
+  buildSessionInstructions,
+  EMS_FACILITATOR_PROMPT,
+  FACILITATOR_PROMPT_VERSION,
 } from "../convex/ems/prompts.ts";
+import {
+  getScenarioByCallKey,
+  listCalls,
+} from "../convex/ems/scenarios/registry.ts";
 import { selectScenario } from "../convex/ems/scenarios/select.ts";
 import { publicDispatch } from "../convex/ems/scenarios/types.ts";
 import { validateScenario } from "../convex/ems/scenarios/validate.ts";
+import { simulationContext } from "../convex/ems/simulationContext.ts";
 
 const asthma = validateScenario(
   JSON.parse(
@@ -41,19 +43,6 @@ const asthma = validateScenario(
   ),
 );
 
-function state() {
-  return createEngineState(asthma);
-}
-
-function tool(
-  engineState: ReturnType<typeof state>,
-  name: string,
-  args: unknown,
-  toolCallId = `${name}-${JSON.stringify(args)}`,
-) {
-  return applyTool(asthma, engineState, { toolCallId, name, arguments: args });
-}
-
 test("asthma scenario validates and selects by category", () => {
   assert.equal(asthma.id, "asthma-001");
   assert.equal(selectScenario([asthma], ["respiratory"])?.id, "asthma-001");
@@ -65,221 +54,176 @@ test("asthma scenario validates and selects by category", () => {
   );
 });
 
-test("dispatch does not reveal the diagnosis", () => {
+test("simulation context keeps clinical facts and drops the answer key", () => {
+  const context = simulationContext(asthma);
+  const serialized = JSON.stringify(context);
+  assert.equal(context.initialStateId, "initial");
+  assert.equal(context.patientStates.initial?.pulse, 126);
+  assert.equal(context.patientStates.initial?.spo2, 93);
+  assert.equal(context.patientStates.initial?.oxygenDelivery, "Room air");
+  assert.equal(context.patientStates.improving?.spo2, 96);
+  assert.equal(
+    context.patientStates.improving?.oxygenDelivery,
+    "Non-rebreather mask",
+  );
+  assert.equal(
+    context.primaryAssessment.circulation.capillaryRefill,
+    "Delayed",
+  );
+  assert.equal(context.orientation.time, "Answers correctly");
+  assert.equal(context.orientation.event, "I can't breathe");
+  assert.deepEqual(context.stateTransitions[0]?.requiredActions, [
+    "administer_oxygen",
+  ]);
+  assert.equal(context.stateTransitions[0]?.trigger, "reassessment");
+  assert.equal(context.stateTransitions[0]?.authoredAssumption, true);
+  assert.equal(
+    context.expectedInterventions.find(
+      (item) => item.id === "administer_oxygen",
+    )?.sourceParameters?.flowRateLpm,
+    15,
+  );
+  assert.equal("evaluation" in context, false);
+  assert.equal("radioReport" in context, false);
+  assert.equal("title" in context, false);
+  assert.equal("id" in context, false);
+  assert.equal(serialized.toLowerCase().includes("asthma"), false);
+  assert.equal(serialized.includes(asthma.title), false);
+  assert.equal(serialized.includes("expectedFieldImpression"), false);
+  assert.equal(serialized.includes("Patient age and sex"), false);
+  assert.equal(
+    serialized.includes(asthma.evaluation.expectedFieldImpression),
+    false,
+  );
+});
+
+test("pulmonary embolism call validates without leaking its diagnosis", () => {
+  const embolism = validateScenario(
+    JSON.parse(
+      readFileSync(
+        new URL(
+          "../convex/ems/scenarios/medical/respiratory/pulmonary-embolism-001.json",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    ),
+  );
+  assert.equal(embolism.patient.name, null);
+  assert.equal(embolism.history.informant, "The patient's wife");
+  assert.equal(embolism.patientStates.initial?.spo2, 85);
+  assert.equal(embolism.patientStates.after_ventilation?.spo2, 83);
+  const serialized = JSON.stringify(simulationContext(embolism)).toLowerCase();
+  assert.equal(serialized.includes("embolism"), false);
+  assert.equal(serialized.includes("pulmonary"), false);
+  assert.match(serialized, /prostate surgery 4 days ago/);
+  assert.match(serialized, /10 per minute with bvm/);
+  const dispatch = JSON.stringify(publicDispatch(embolism)).toLowerCase();
+  assert.equal(dispatch.includes("embolism"), false);
+  assert.equal(
+    publicDispatch(embolism).message,
+    "You're dispatched to a private residence for an unconscious 53-year-old male.",
+  );
+});
+
+test("call keys are stable and do not expose scenario ids", () => {
+  const calls = listCalls();
+  assert.equal(calls.length, 2);
+  for (const call of calls) {
+    assert.match(call.key, /^call-[0-9a-f]{8}$/);
+    assert.equal(getScenarioByCallKey(call.key) !== null, true);
+    const serialized = JSON.stringify(call).toLowerCase();
+    assert.equal(serialized.includes("asthma"), false);
+    assert.equal(serialized.includes("embolism"), false);
+  }
+  assert.equal(new Set(calls.map((call) => call.key)).size, calls.length);
+  assert.equal(getScenarioByCallKey("call-00000000"), null);
+});
+
+test("session instructions are the versioned prompt plus that context, once", () => {
+  const instructions = buildSessionInstructions(asthma);
+  const context = JSON.stringify(simulationContext(asthma));
+  assert.equal(FACILITATOR_PROMPT_VERSION, 8);
+  assert.match(instructions, /Findings carry forward/);
+  assert.match(instructions, /"He's still unresponsive\."/);
+  assert.match(instructions, /Never say an update is not provided/);
+  assert.match(instructions, /history\.informant is set/);
+  assert.match(instructions, /"No response", say the patient does not respond/);
+  assert.match(instructions, /"He says his name is Sam\."/);
+  assert.match(instructions, /Never answer in the first person as the patient/);
+  assert.match(instructions, /Do not state mental status, AVPU/);
+  assert.match(instructions, /At scene arrival, "What do I see\?"/);
+  assert.match(instructions, /You're loaded in the ambulance/);
+  assert.match(instructions, /Never describe the student in the third person/);
+  assert.match(instructions, /"Sam answers correctly\."/);
+  assert.equal(instructions.startsWith(EMS_FACILITATOR_PROMPT), true);
+  assert.equal(instructions.includes("# Scenario Data"), true);
+  assert.equal(instructions.includes(context), true);
+  assert.equal(
+    instructions.indexOf(context),
+    instructions.lastIndexOf(context),
+  );
+  assert.equal(instructions.toLowerCase().includes("asthma"), false);
+  assert.match(instructions, /only dispatch\.message/);
+  assert.match(instructions, /full set of vital signs/);
+  assert.match(instructions, /specific signs, give only those/);
+  assert.match(instructions, /Do not add findings they have not asked for/);
+  assert.match(instructions, /not performing it/);
+  assert.match(instructions, /asked for vital signs again/);
+  assert.match(instructions, /sourceParameters/);
+  assert.match(instructions, /Do not call a tool/);
+  assert.match(
+    instructions,
+    /additionalResourcesExpected is not a scene finding/,
+  );
+  assert.doesNotMatch(instructions, /expectedFieldImpression/);
+});
+
+test("dispatch shown to the student does not name the diagnosis", () => {
   const dispatch = publicDispatch(asthma);
   const serialized = JSON.stringify(dispatch).toLowerCase();
   assert.equal(dispatch.chiefComplaint, "Difficulty breathing");
   assert.equal(serialized.includes("asthma"), false);
   assert.equal(serialized.includes(asthma.title.toLowerCase()), false);
-  const instructions = buildFacilitatorInstructions(dispatch.message);
-  assert.equal(instructions.includes(asthma.title), false);
-  assert.equal(instructions.toLowerCase().includes("asthma"), false);
 });
 
-test("scene, history, and grouped findings come from the scenario", () => {
-  const findings = tool(state(), "get_findings", {
-    findingIds: [
-      "scene.safety",
-      "scene.hazards",
-      "scene.patient_count",
-      "scene.nature",
-      "scene.extrication",
-      "scene.resources",
-      "primary.airway",
-      "primary.breathing",
-      "primary.circulation",
-      "not.a.real.finding",
+test("a restored call continues from the transcript instead of resetting", () => {
+  const resume = buildResumeContext([
+    { speaker: "student", content: "I am applying oxygen by non-rebreather." },
+    { speaker: "facilitator", content: "Okay." },
+  ]);
+  assert.match(resume, /Do not repeat the dispatch/);
+  assert.match(resume, /applying oxygen/);
+  assert.equal(resume.includes(asthma.title), false);
+});
+
+test("debrief receives the full scenario and the transcript, not a live grade", () => {
+  const request = buildDebriefRequest({
+    scenario: asthma,
+    transcript: [
+      {
+        speaker: "student",
+        content: "I'll get a full set of vitals.",
+        interrupted: false,
+      },
+      {
+        speaker: "facilitator",
+        content: "Blood pressure is 148 over 88.",
+        interrupted: true,
+      },
     ],
-  }).result as { findings: { id: string; spoken: string; reveal?: boolean }[] };
-  const spoken = Object.fromEntries(
-    findings.findings.map((finding) => [finding.id, finding.spoken]),
-  );
-  assert.match(spoken["scene.safety"], /scene is safe/i);
-  assert.match(spoken["scene.hazards"], /no environmental hazards/i);
-  assert.match(spoken["scene.patient_count"], /one patient/i);
-  assert.match(spoken["scene.nature"], /difficulty breathing/i);
-  assert.match(spoken["scene.extrication"], /no extrication/i);
-  assert.equal(
-    findings.findings.find((finding) => finding.id === "scene.resources")
-      ?.reveal,
-    false,
-  );
-  assert.match(spoken["primary.airway"], /open, clear, maintainable/i);
-  assert.match(spoken["primary.breathing"], /26/);
-  assert.match(spoken["primary.breathing"], /not specified/i);
-  assert.match(spoken["primary.circulation"], /delayed/i);
-  assert.match(spoken["primary.circulation"], /no obvious bleeding/i);
-  assert.match(spoken["not.a.real.finding"], /not available/i);
-  assert.equal(JSON.stringify(findings).includes(asthma.title), false);
-});
-
-test("patient history answers only the requested fields", () => {
-  const result = tool(state(), "ask_patient", {
-    historyFields: ["identity.name", "sample.medications", "sample.allergies"],
-  }).result as { responses: { field: string; authored: string }[] };
-  assert.deepEqual(
-    result.responses.map((item) => item.authored),
-    ["Sam", "Albuterol inhaler", "None reported"],
-  );
-});
-
-test("vitals stay on the initial state until a qualifying reassessment", () => {
-  let engine = state();
-  const first = tool(engine, "get_vitals", { type: "current" }, "vitals-1");
-  engine = first.state;
-  const vitals = first.result as {
-    spoken: string;
-    patientStateId: string;
-    improved: boolean;
-  };
-  assert.equal(vitals.patientStateId, "initial");
-  assert.equal(vitals.improved, false);
-  assert.match(vitals.spoken, /148 over 88/);
-  assert.match(vitals.spoken, /93 percent on room air/);
-  assert.equal(engine.patientStateId, "initial");
-
-  const again = tool(engine, "get_vitals", { type: "current" }, "vitals-2");
-  assert.equal(again.state.vitalSnapshots.length, 1);
-  assert.equal(again.state.patientStateId, "initial");
-});
-
-test("considering oxygen does not count, and performing it does not improve the patient yet", () => {
-  let engine = state();
-  engine = tool(
-    engine,
-    "record_actions",
-    {
-      actions: [
-        {
-          type: "intervention",
-          id: "oxygen",
-          disposition: "considered",
-          parameters: {},
-        },
-      ],
-    },
-    "consider",
-  ).state;
-  engine = tool(engine, "reassess_patient", {}, "reassess-considered").state;
-  assert.equal(engine.patientStateId, "initial");
-
-  const performed = tool(
-    engine,
-    "record_actions",
-    {
-      actions: [
-        {
-          type: "intervention",
-          id: "nrb",
-          disposition: "performed",
-          parameters: { device: "non_rebreather", flowRateLpm: 15 },
-        },
-      ],
-    },
-    "oxygen",
-  );
-  engine = performed.state;
-  assert.equal(
-    engine.actions.filter(
-      (action) =>
-        action.id === "administer_oxygen" && action.disposition === "performed",
-    ).length,
-    1,
-  );
-  assert.equal(engine.patientStateId, "initial");
-  const vitals = tool(engine, "get_vitals", { type: "current" }, "baseline");
-  assert.match((vitals.result as { spoken: string }).spoken, /93 percent/);
-});
-
-test("authored reassessment transition returns the improving vitals once", () => {
-  let engine = state();
-  engine = tool(
-    engine,
-    "record_actions",
-    {
-      actions: [
-        {
-          type: "intervention",
-          id: "oxygen",
-          disposition: "delegated",
-          parameters: { flowRateLpm: 15 },
-        },
-      ],
-    },
-    "delegated-oxygen",
-  ).state;
-  const reassessed = tool(engine, "reassess_patient", {}, "reassess-1");
-  engine = reassessed.state;
-  const result = reassessed.result as {
-    patientStateId: string;
-    spoken: string;
-    transition: { authoredAssumption: boolean } | null;
-  };
-  assert.equal(result.patientStateId, "improving");
-  assert.equal(result.transition?.authoredAssumption, true);
-  assert.match(result.spoken, /140 over 84/);
-  assert.match(result.spoken, /96 percent on a non-rebreather mask/);
-  assert.match(result.spoken, /improving/i);
-  const repeat = tool(engine, "reassess_patient", {}, "reassess-2");
-  assert.equal(repeat.state.transitions.length, 1);
-  assert.equal(repeat.state.patientStateId, "improving");
-});
-
-test("duplicate tool calls and repeated interventions do not double-apply", () => {
-  let engine = state();
-  const first = tool(
-    engine,
-    "record_actions",
-    {
-      actions: [
-        {
-          type: "intervention",
-          id: "administer_oxygen",
-          disposition: "performed",
-        },
-      ],
-    },
-    "same-call",
-  );
-  const second = tool(
-    first.state,
-    "record_actions",
-    {
-      actions: [
-        {
-          type: "intervention",
-          id: "administer_oxygen",
-          disposition: "performed",
-        },
-      ],
-    },
-    "same-call",
-  );
-  assert.equal(second.changed, false);
-  assert.equal(second.state.actions.length, 1);
-  const third = tool(
-    first.state,
-    "record_actions",
-    {
-      actions: [
-        { type: "intervention", id: "oxygen", disposition: "performed" },
-      ],
-    },
-    "another-call",
-  );
-  assert.equal(
-    third.state.actions.filter((action) => action.id === "administer_oxygen")
-      .length,
-    1,
-  );
-});
-
-test("unknown findings are not replaced with normal values", () => {
-  const result = tool(state(), "get_findings", {
-    findingIds: ["labs.troponin", "primary.breathing"],
-  }).result as { findings: { spoken: string }[] };
-  assert.match(result.findings[0].spoken, /not available/i);
-  assert.doesNotMatch(result.findings[0].spoken, /normal/i);
+    events: [],
+    engine: null,
+    transcriptIncomplete: true,
+  });
+  assert.match(request.input, /I'll get a full set of vitals/);
+  assert.match(request.input, /interrupted":true/);
+  assert.match(request.input, /asthma-001/);
+  assert.match(request.input, /expectedFieldImpression/);
+  assert.match(request.input, /Patient age and sex/);
+  assert.match(request.instructions, /educational estimate/i);
+  assert.match(request.instructions, /only considered/i);
+  assert.match(request.instructions, /authoredAssumption/);
 });
 
 test("guards reject other users and closed calls", () => {
@@ -306,31 +250,6 @@ test("turn detection waits through pauses and cost uses token rates", () => {
     cachedAudioTokens: 0,
   });
   assert.ok(Math.abs(cost - 0.02018) < 0.000001);
-});
-
-test("resume context and debrief request include the call without the title", () => {
-  const resume = buildResumeContext({
-    patientStateId: "initial",
-    transportStatus: "none",
-    actions: [{ id: "administer_oxygen", disposition: "performed" }],
-    recentTranscript: [
-      { speaker: "student", content: "I am applying oxygen." },
-    ],
-  });
-  assert.match(resume, /administer_oxygen/);
-  assert.equal(resume.includes(asthma.title), false);
-  const request = buildDebriefRequest({
-    scenario: asthma,
-    transcript: [
-      { speaker: "student", content: "Scene is safe.", interrupted: false },
-    ],
-    events: [{ eventType: "record_actions", summary: "oxygen" }],
-    engine: { patientStateId: "initial" },
-    transcriptIncomplete: true,
-  });
-  assert.match(request.input, /Scene is safe/);
-  assert.match(request.input, /asthma-001/);
-  assert.match(request.instructions, /educational estimate/i);
 });
 
 test("rubric ignores uncertain items and rejects a partial category set", () => {
@@ -374,13 +293,6 @@ test("rubric ignores uncertain items and rejects a partial category set", () => 
   const invalid = structuredClone(sampleDebrief());
   invalid.categories = invalid.categories.slice(0, 3);
   assert.throws(() => validateDebrief(invalid));
-});
-
-test("initial vitals helper matches the authored numbers", () => {
-  assert.match(
-    spokenVitals(asthma.patientStates.initial, "past"),
-    /pulse 126, respirations 26/,
-  );
 });
 
 function sampleDebrief(): EMSDebrief {

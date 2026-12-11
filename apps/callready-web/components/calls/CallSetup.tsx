@@ -2,39 +2,32 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { api, useMutation } from "@transcend/convex";
-import { CALL_TYPES, type CallTypeId } from "@/lib/callTypes";
+import { api, useMutation, useQuery } from "@transcend/convex";
 
-const ALL_CALL_TYPE_IDS = CALL_TYPES.map((callType) => callType.id);
+const DIFFICULTY_LABEL: Record<string, string> = {
+  beginner: "Beginner",
+  intermediate: "Intermediate",
+  advanced: "Advanced",
+};
 
 export function CallSetup() {
   const router = useRouter();
+  const calls = useQuery(api.ems.sessions.calls, {});
   const start = useMutation(api.ems.sessions.start);
-  const [selectedIds, setSelectedIds] =
-    useState<CallTypeId[]>(ALL_CALL_TYPE_IDS);
+  const [picked, setPicked] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const [empty, setEmpty] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const allSelected = selectedIds.length === CALL_TYPES.length;
-
-  const toggle = (id: CallTypeId) => {
-    setSelectedIds((current) =>
-      current.includes(id)
-        ? current.filter((item) => item !== id)
-        : [...current, id],
-    );
-  };
+  const selected = picked ?? calls?.[0]?.key ?? null;
 
   const startCall = async () => {
-    if (pending || selectedIds.length === 0) return;
+    if (pending || !selected) return;
     setPending(true);
-    setEmpty(false);
     setError(null);
     try {
-      const result = await start({ categories: selectedIds });
+      const result = await start({ categories: [], callKey: selected });
       if (result.kind === "empty") {
-        setEmpty(true);
         setPending(false);
+        setError("That call is not available.");
         return;
       }
       router.push(`/calls/${result.sessionId}`);
@@ -50,56 +43,53 @@ export function CallSetup() {
 
   return (
     <div className="mt-8">
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <h2 className="text-sm font-medium text-zinc-200">Call types</h2>
-          <p className="mt-1 text-sm text-zinc-500">
-            {selectedIds.length} selected
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() =>
-            setSelectedIds(allSelected ? [] : [...ALL_CALL_TYPE_IDS])
-          }
-          className="text-sm text-zinc-400 transition hover:text-white"
-        >
-          {allSelected ? "Clear" : "Select all"}
-        </button>
+      <h2 className="text-sm font-medium text-zinc-200">Calls</h2>
+      <p className="mt-1 text-sm text-zinc-500">
+        You only see what dispatch would tell you.
+      </p>
+
+      <div className="mt-4 space-y-2">
+        {calls === undefined ? (
+          <p className="text-sm text-zinc-500">Loading calls...</p>
+        ) : calls.length === 0 ? (
+          <p className="text-sm text-zinc-500">No calls are available yet.</p>
+        ) : (
+          calls.map((call) => {
+            const active = call.key === selected;
+            return (
+              <button
+                key={call.key}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setPicked(call.key)}
+                className={`w-full rounded-xl border px-4 py-3 text-left transition ${
+                  active
+                    ? "border-white bg-white/[0.06]"
+                    : "border-zinc-800 hover:border-zinc-600"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-sm font-medium text-white">
+                    {call.chiefComplaint}
+                  </p>
+                  <span className="text-[11px] text-zinc-500">
+                    {DIFFICULTY_LABEL[call.difficulty] ?? call.difficulty}
+                  </span>
+                </div>
+                <p className="mt-1 text-sm text-zinc-400">
+                  {call.location} · {call.demographic}
+                </p>
+              </button>
+            );
+          })
+        )}
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2">
-        {CALL_TYPES.map((callType) => {
-          const selected = selectedIds.includes(callType.id);
-          return (
-            <button
-              key={callType.id}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => toggle(callType.id)}
-              className={
-                selected
-                  ? "rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-black"
-                  : "rounded-full border border-zinc-700 px-3.5 py-1.5 text-sm text-zinc-300 transition hover:border-zinc-500"
-              }
-            >
-              {callType.label}
-            </button>
-          );
-        })}
-      </div>
-
-      {empty ? (
-        <p className="mt-6 text-sm leading-6 text-zinc-400">
-          No scenarios match those call types yet. Respiratory and pediatric
-          calls are available.
-        </p>
-      ) : null}
       {error ? <p className="mt-6 text-sm text-zinc-300">{error}</p> : null}
       <button
         type="button"
         onClick={() => void startCall()}
-        disabled={selectedIds.length === 0 || pending}
+        disabled={!selected || pending}
         className="mt-8 w-full rounded-lg bg-white px-3 py-2.5 text-sm font-semibold text-black transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
       >
         {pending ? "Starting..." : "Start call"}

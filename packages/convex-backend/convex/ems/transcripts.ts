@@ -14,8 +14,14 @@ export const list = query({
         q.eq("sessionId", args.sessionId),
       )
       .collect();
+    const session = owned.session;
     return messages.map((message) => ({
       id: message._id,
+      sessionId: session._id,
+      scenarioId: session.scenarioId,
+      scenarioVersion: session.scenarioVersion,
+      sessionStatus: session.status,
+      facilitatorPromptVersion: session.facilitatorPromptVersion ?? null,
       speaker: message.speaker,
       roleLabel: message.roleLabel,
       content: message.content,
