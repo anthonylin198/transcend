@@ -210,4 +210,102 @@ export default defineSchema({
     createdAt: v.number(),
     updatedAt: v.number(),
   }).index("by_profile_id", ["profileId"]),
+  // EMS call simulations. Clinical state lives in engineState. The scenario
+  // answer key stays in server files and is not copied onto these documents.
+  emsSessions: defineTable({
+    profileId: v.id("profiles"),
+    scenarioId: v.string(),
+    scenarioVersion: v.number(),
+    schemaVersion: v.number(),
+    status: v.union(
+      v.literal("active"),
+      v.literal("completed"),
+      v.literal("abandoned"),
+      v.literal("failed"),
+    ),
+    patientStateId: v.string(),
+    transportStatus: v.union(
+      v.literal("none"),
+      v.literal("transporting"),
+      v.literal("arrived"),
+    ),
+    callNumber: v.number(),
+    categoryKey: v.string(),
+    categories: v.array(v.string()),
+    dispatchChiefComplaint: v.string(),
+    dispatchLocation: v.string(),
+    dispatchDemographic: v.string(),
+    dispatchMessage: v.string(),
+    engineState: v.string(),
+    startedAt: v.number(),
+    completedAt: v.optional(v.number()),
+    lastActivityAt: v.number(),
+    maxDurationMs: v.number(),
+    debriefStatus: v.union(
+      v.literal("none"),
+      v.literal("pending"),
+      v.literal("ready"),
+      v.literal("failed"),
+    ),
+    debriefClaimedAt: v.optional(v.number()),
+    transcriptIncomplete: v.boolean(),
+    realtimeConnectionCount: v.number(),
+  })
+    .index("by_profile_started", ["profileId", "startedAt"])
+    .index("by_profile_status", ["profileId", "status"]),
+  emsTranscriptMessages: defineTable({
+    sessionId: v.id("emsSessions"),
+    profileId: v.id("profiles"),
+    speaker: v.union(v.literal("student"), v.literal("facilitator")),
+    roleLabel: v.string(),
+    content: v.string(),
+    createdAt: v.number(),
+    sequence: v.number(),
+    providerItemId: v.string(),
+    interrupted: v.boolean(),
+    source: v.string(),
+  })
+    .index("by_session_sequence", ["sessionId", "sequence"])
+    .index("by_session_item", ["sessionId", "providerItemId"]),
+  emsEvents: defineTable({
+    sessionId: v.id("emsSessions"),
+    profileId: v.id("profiles"),
+    eventType: v.string(),
+    toolCallId: v.string(),
+    payload: v.string(),
+    createdAt: v.number(),
+  })
+    .index("by_session", ["sessionId", "createdAt"])
+    .index("by_session_tool", ["sessionId", "toolCallId"]),
+  emsDebriefs: defineTable({
+    sessionId: v.id("emsSessions"),
+    profileId: v.id("profiles"),
+    status: v.union(v.literal("ready"), v.literal("failed")),
+    model: v.string(),
+    rubricVersion: v.number(),
+    payload: v.string(),
+    error: v.optional(v.string()),
+    createdAt: v.number(),
+  }).index("by_session", ["sessionId"]),
+  emsUsage: defineTable({
+    sessionId: v.id("emsSessions"),
+    profileId: v.id("profiles"),
+    kind: v.union(
+      v.literal("realtime"),
+      v.literal("transcription"),
+      v.literal("debrief"),
+    ),
+    model: v.string(),
+    providerEventId: v.string(),
+    inputTextTokens: v.number(),
+    outputTextTokens: v.number(),
+    inputAudioTokens: v.number(),
+    outputAudioTokens: v.number(),
+    cachedTextTokens: v.number(),
+    cachedAudioTokens: v.number(),
+    estimatedCostUsd: v.number(),
+    createdAt: v.number(),
+  })
+    .index("by_session", ["sessionId", "createdAt"])
+    .index("by_session_event", ["sessionId", "providerEventId"]),
 });

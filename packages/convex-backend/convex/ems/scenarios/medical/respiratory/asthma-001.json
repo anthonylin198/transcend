@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "asthma-001",
+  "title": "Respiratory Distress (Asthma)",
+  "categories": ["respiratory", "pediatric"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "beginner",
+  "dispatch": {
+    "chiefComplaint": "Difficulty breathing",
+    "location": "Local high school",
+    "message": "You are called to a local high school for a 17-year-old male complaining of difficulty breathing."
+  },
+  "patient": {
+    "name": "Sam",
+    "age": 17,
+    "sex": "male",
+    "location": "School nurse's office"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Difficulty breathing",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "Sitting in the tripod position with obvious labored breathing and audible wheezing from across the room.",
+    "tracksProvider": true,
+    "mentalStatus": "Alert"
+  },
+  "orientation": {
+    "person": "Sam",
+    "place": "At school",
+    "time": "Answers correctly",
+    "event": "I can't breathe",
+    "orientationScore": 4,
+    "gcs": 15
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Difficulty breathing",
+    "airway": "Open, clear, maintainable",
+    "breathing": {
+      "rate": 26,
+      "effort": "Labored",
+      "quality": "Rapid",
+      "depth": null
+    },
+    "circulation": {
+      "capillaryRefill": "Delayed",
+      "obviousBleeding": false,
+      "pulseQuality": "Rapid and weak",
+      "skin": "Pale, cool, moist"
+    },
+    "patientPriority": "High priority, load and go"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Sudden",
+      "provocation": "It got worse when I walked to the nurse's office.",
+      "quality": "Tightness",
+      "radiation": "None",
+      "severity": 9,
+      "time": "20 minutes ago"
+    },
+    "sample": {
+      "signsAndSymptoms": ["Wheezing", "Coughing"],
+      "allergies": "None reported",
+      "medications": ["Albuterol inhaler"],
+      "pastMedicalHistory": "I had the same thing happen two months ago.",
+      "lastOralIntake": "A cheeseburger at lunch",
+      "eventsLeadingUp": "I was in class and the girl next to me had really strong perfume on. It made me start coughing."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "No additional findings noted",
+    "palpation": "No additional findings noted",
+    "auscultation": "Bilateral wheezing in all lung fields"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 148, "diastolic": 88 },
+      "pulse": 126,
+      "respiratoryRate": 26,
+      "spo2": 93,
+      "oxygenDelivery": "Room air",
+      "skin": "Pale, cool, moist",
+      "pupils": "PERRL",
+      "lungSounds": "Bilateral wheezing"
+    },
+    "improving": {
+      "bloodPressure": { "systolic": 140, "diastolic": 84 },
+      "pulse": 120,
+      "respiratoryRate": 20,
+      "spo2": 96,
+      "oxygenDelivery": "Non-rebreather mask",
+      "skin": "Improving",
+      "pupils": "PERRL",
+      "lungSounds": "Bilateral wheezing"
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request appropriate ALS resources",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "Administer oxygen via non-rebreather mask",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "nrb",
+        "non_rebreather",
+        "apply_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "position_patient",
+      "description": "Position of comfort or Fowler's position",
+      "aliases": [
+        "position",
+        "position_of_comfort",
+        "fowlers",
+        "position_patient"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "assist_albuterol",
+      "description": "Assist with the patient's prescribed inhaler when authorized and appropriate",
+      "aliases": ["albuterol", "inhaler", "assist_inhaler", "assist_albuterol"],
+      "medicationChecks": ["9 rights", "DDICE"],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "notify_parents",
+      "description": "Have the school contact the patient's parents",
+      "aliases": ["parents", "notify_parents", "contact_parents"],
+      "priority": "expected"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "improving",
+      "requiredActions": ["administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. Improvement is not a universal clinical rule, and it does not happen just because vitals are requested again."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "Patient age and sex",
+      "General impression",
+      "Chief complaint",
+      "Relevant medical history",
+      "Medications",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Respiratory distress secondary to suspected asthma exacerbation",
+    "criticalActionIds": [
+      "request_als",
+      "administer_oxygen",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      { "category": "scene", "label": "Extrication need", "critical": false },
+      {
+        "category": "mental",
+        "label": "Mental status or orientation",
+        "critical": false
+      },
+      { "category": "primary", "label": "Airway", "critical": true },
+      {
+        "category": "primary",
+        "label": "Breathing rate and effort",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a high-priority patient",
+        "critical": true
+      },
+      { "category": "history", "label": "OPQRST", "critical": false },
+      {
+        "category": "history",
+        "label": "SAMPLE, including medications and allergies",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Lung auscultation",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of respiratory distress",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Requests ALS",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Oxygen by non-rebreather",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Position of comfort",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Assists with the prescribed inhaler when appropriate",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses after treatment",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Introduces self and talks to the patient",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Has the school contact the parents",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Findings come from an EMT school practice scenario. Oxygen at 15 LPM by non-rebreather is the authored expectation for this sheet, not a universal protocol. The improving patient state is an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

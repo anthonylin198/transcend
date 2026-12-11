@@ -1,3 +1,9 @@
+# Transcend
+
+This repository holds several apps on one Convex backend. CallReady (`apps/callready-web`) is the voice training app for EMS and, later, other emergency-service practice. FitOS, Life OS, and the resume builder live beside it and are not part of the simulation.
+
+CallReady's EMS Calls flow is a hands-free BLS assessment. The student speaks with a realtime voice model. Convex owns the scenario, the patient state, the transcript, and the post-call debrief. The design, setup, and instructions for adding a scenario are in [docs/ems-simulation.md](docs/ems-simulation.md).
+
 # Turborepo starter
 
 This Turborepo starter is maintained by the Turborepo core team.
