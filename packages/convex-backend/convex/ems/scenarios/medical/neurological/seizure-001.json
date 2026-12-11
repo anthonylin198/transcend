@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "seizure-001",
+  "title": "Seizure (Possible Status Epilepticus)",
+  "categories": ["neurological"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Seizure-like activity",
+    "location": "Local grocery store",
+    "message": "You are called to a local grocery store for a customer experiencing seizure-like activity."
+  },
+  "patient": {
+    "name": null,
+    "age": 36,
+    "sex": "male",
+    "location": "Supine on the floor in a grocery store aisle"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Seizure",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "As you approach, you see a 36-year-old male lying supine on the ground with tonic-clonic seizure activity. A witness is holding the patient's head. You note apparent urinary incontinence and no obvious trauma. The witness states the patient lay down after his service dog started barking, and then the seizure activity started.",
+    "tracksProvider": false,
+    "mentalStatus": "Unresponsive"
+  },
+  "orientation": {
+    "person": "No response",
+    "place": "No response",
+    "time": "No response",
+    "event": "No response",
+    "orientationScore": 0,
+    "gcs": 3
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Altered level of consciousness with seizure activity. Airway threat noted.",
+    "airway": "Not open, clear, or maintainable",
+    "breathing": {
+      "rate": null,
+      "effort": null,
+      "quality": "Apneic due to the seizure activity",
+      "depth": null
+    },
+    "circulation": {
+      "capillaryRefill": "Delayed",
+      "obviousBleeding": false,
+      "pulseQuality": "Tachycardic",
+      "skin": "Pale, cyanotic around the lips and fingertips"
+    },
+    "patientPriority": "Load and go"
+  },
+  "history": {
+    "informant": "A bystander",
+    "opqrst": {
+      "onset": "Sudden",
+      "provocation": "Unknown",
+      "quality": "Unknown",
+      "radiation": "Unknown",
+      "severity": null,
+      "time": "Approximately 10 minutes. He has been jerking this whole time."
+    },
+    "sample": {
+      "signsAndSymptoms": ["Altered level of consciousness"],
+      "allergies": "Unknown",
+      "medications": ["Unknown"],
+      "pastMedicalHistory": "Unknown to the bystander. The patient has a service dog whose vest says \"Seizure alert.\"",
+      "lastOralIntake": "Unknown",
+      "eventsLeadingUp": "I saw him lie down on the ground in the middle of an aisle, then start shaking, and he wouldn't answer when I asked if he was okay."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "No obvious trauma",
+    "palpation": "Nothing noted",
+    "auscultation": "Clear bilaterally"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 142, "diastolic": 90 },
+      "pulse": 146,
+      "respiratoryRate": null,
+      "spo2": null,
+      "oxygenDelivery": null,
+      "skin": "Pale, cool, clammy",
+      "pupils": "Sluggish response to light",
+      "lungSounds": "Clear",
+      "notes": "Pulse is weak and regular. Respiratory rate unable to determine because of seizure activity; the patient is apneic during the seizure. The patient is still actively seizing."
+    },
+    "postictal": {
+      "bloodPressure": { "systolic": 138, "diastolic": 88 },
+      "pulse": 120,
+      "respiratoryRate": 26,
+      "spo2": null,
+      "oxygenDelivery": "High-flow oxygen by non-rebreather",
+      "skin": "Pale, cool",
+      "pupils": "Sluggish to respond",
+      "lungSounds": "Clear bilaterally",
+      "notes": "Seizure activity has stopped and the patient is postictal. Pulse is strong and regular. Respirations are deep and labored."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Call ALS for medication to stop the seizure",
+      "aliases": [
+        "als",
+        "request_als",
+        "call_als",
+        "als_intercept",
+        "seizure_medication"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "position_on_side",
+      "description": "Turn the patient on their side",
+      "aliases": [
+        "turn_on_side",
+        "position_on_side",
+        "recovery_position",
+        "lateral_recumbent",
+        "log_roll_to_side"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "suction_airway",
+      "description": "Suction around the mouth as needed",
+      "aliases": ["suction", "suction_airway", "suctioning"],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen by blow-by during the seizure, switching to a non-rebreather once the seizure stops",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "blow_by",
+        "blow_by_oxygen",
+        "nrb",
+        "non_rebreather",
+        "apply_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": {
+        "initialDevice": "blow_by",
+        "laterDevice": "non_rebreather"
+      },
+      "priority": "critical"
+    },
+    {
+      "id": "protect_from_harm",
+      "description": "Protect the patient from harm while seizing",
+      "aliases": [
+        "protect_from_harm",
+        "protect_patient",
+        "clear_area",
+        "move_objects",
+        "pad_head",
+        "protect_head"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "postictal",
+      "requiredActions": ["protect_from_harm", "administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Seizure, possible status epilepticus",
+    "criticalActionIds": [
+      "request_als",
+      "position_on_side",
+      "suction_airway",
+      "administer_oxygen",
+      "protect_from_harm",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      {
+        "category": "mental",
+        "label": "AVPU, unresponsive",
+        "critical": true
+      },
+      {
+        "category": "mental",
+        "label": "Orientation and GCS",
+        "critical": false
+      },
+      {
+        "category": "primary",
+        "label": "Recognizes a non-maintainable airway",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Recognizes apnea during the seizure",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient",
+        "critical": true
+      },
+      {
+        "category": "history",
+        "label": "Gets OPQRST and SAMPLE from the bystander",
+        "critical": false
+      },
+      {
+        "category": "history",
+        "label": "Notices the service dog's \"Seizure alert\" vest",
+        "critical": false
+      },
+      {
+        "category": "history",
+        "label": "Establishes the seizure has lasted about 10 minutes",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Checks for trauma and auscultates lung sounds",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of seizure, possible status epilepticus",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Turns the patient on their side and suctions as needed",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Protects the patient from harm while seizing",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Blow-by oxygen during the seizure, switching to a non-rebreather when postictal",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Calls ALS for medication to stop the seizure",
+        "critical": true
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Communicates with the bystander",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. History is given by a bystander and the patient's name is never given. The patient is actively seizing in the initial state, so the respiratory rate is null (unable to determine; apneic during the seizure). The sheet gives no pulse oximetry in either state, so spo2 is null. The sheet's general impression says 'her service dog' for a male patient; this was changed to 'his'. The initial pulse was read as 146 from a smudged photo. The sheet asks for high-flow oxygen without a flow rate, so no flow rate is recorded. The sheet's line about the 9 rights and DDICE applies to ALS-administered medication, so no BLS medication intervention was added. The postictal vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

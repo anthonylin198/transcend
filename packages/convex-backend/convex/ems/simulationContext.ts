@@ -3,13 +3,13 @@ import type { Scenario } from "./scenarios/types";
 /**
  * Clinical facts the facilitator needs during the call.
  * Evaluation fields stay out and are sent only to the debrief.
- * The scenario id and title stay out because they name the diagnosis.
+ * The scenario id, title, and categories stay out because they can name the
+ * diagnosis.
  */
 export function simulationContext(scenario: Scenario) {
   return {
     schemaVersion: scenario.schemaVersion,
     version: scenario.version,
-    categories: scenario.categories,
     assessmentType: scenario.assessmentType,
     providerLevel: scenario.providerLevel,
     difficulty: scenario.difficulty,

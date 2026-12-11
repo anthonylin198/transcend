@@ -98,6 +98,7 @@ export const summary = query({
       estimatedCostUsd: 0,
       realtimeCostUsd: 0,
       transcriptionCostUsd: 0,
+      chatCostUsd: 0,
       debriefCostUsd: 0,
     };
     for (const row of rows) {
@@ -113,6 +114,7 @@ export const summary = query({
       if (row.kind === "transcription") {
         totals.transcriptionCostUsd += row.estimatedCostUsd;
       }
+      if (row.kind === "chat") totals.chatCostUsd += row.estimatedCostUsd;
       if (row.kind === "debrief") totals.debriefCostUsd += row.estimatedCostUsd;
     }
     return {
@@ -120,7 +122,9 @@ export const summary = query({
       estimatedCostUsd: roundUsd(totals.estimatedCostUsd),
       realtimeCostUsd: roundUsd(totals.realtimeCostUsd),
       transcriptionCostUsd: roundUsd(totals.transcriptionCostUsd),
+      chatCostUsd: roundUsd(totals.chatCostUsd),
       debriefCostUsd: roundUsd(totals.debriefCostUsd),
+      mode: session.mode ?? "voice",
       durationMs: (session.completedAt ?? Date.now()) - session.startedAt,
       models: [...new Set(rows.map((row) => row.model))],
       pricedAsEstimate: true,

@@ -1,5 +1,6 @@
 import type { Scenario } from "./scenarios/types";
 import { buildDebriefInstructions } from "./prompts";
+import type { CallMode } from "./config";
 
 export const RUBRIC_VERSION = 1;
 
@@ -389,7 +390,7 @@ export function applyRubric(debrief: EMSDebrief): EMSDebrief {
 
 export function withEvaluationLimits(
   debrief: EMSDebrief,
-  options: { transcriptIncomplete: boolean },
+  options: { transcriptIncomplete: boolean; mode?: CallMode },
 ): EMSDebrief {
   const notes = [...debrief.evaluationLimitations];
   if (
@@ -403,9 +404,11 @@ export function withEvaluationLimits(
   const boilerplate =
     "This score is an educational estimate for practice. It is not an NREMT score or a certification result.";
   if (!notes.includes(boilerplate)) notes.push(boilerplate);
-  const transcription =
-    "The student's audio transcript is a separate transcription and can differ from what the realtime model understood.";
-  if (!notes.includes(transcription)) notes.push(transcription);
+  if (options.mode !== "chat") {
+    const transcription =
+      "The student's audio transcript is a separate transcription and can differ from what the realtime model understood.";
+    if (!notes.includes(transcription)) notes.push(transcription);
+  }
   return { ...debrief, evaluationLimitations: notes };
 }
 

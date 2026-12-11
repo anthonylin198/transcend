@@ -5,7 +5,7 @@ import type { MutationCtx } from "../_generated/server";
 import { v } from "convex/values";
 import { getCurrentProfileOrThrow } from "../lib/currentProfile";
 import { findOwnedSession, requireOwnedSession } from "./access";
-import { EMS_LIMITS } from "./config";
+import { EMS_LIMITS, type CallMode } from "./config";
 import { shouldGenerateDebrief } from "./guards";
 import { FACILITATOR_PROMPT_VERSION } from "./prompts";
 import {
@@ -29,6 +29,7 @@ async function createSession(
   profileId: Id<"profiles">,
   scenario: Scenario,
   categories: string[],
+  mode: CallMode,
   dedupeKey: string = categoryKey(categories),
 ) {
   const now = Date.now();
@@ -76,7 +77,7 @@ async function createSession(
     facilitatorPromptVersion: FACILITATOR_PROMPT_VERSION,
     engineState: JSON.stringify({
       patientStateId: scenario.initialStateId,
-      managedBy: "realtime",
+      managedBy: mode === "chat" ? "chat" : "realtime",
     }),
     startedAt: now,
     lastActivityAt: now,
@@ -84,7 +85,22 @@ async function createSession(
     debriefStatus: "none",
     transcriptIncomplete: false,
     realtimeConnectionCount: 0,
+    mode,
   });
+  if (mode === "chat") {
+    await ctx.db.insert("emsTranscriptMessages", {
+      sessionId,
+      profileId,
+      speaker: "facilitator",
+      roleLabel: "Dispatch",
+      content: dispatch.message,
+      createdAt: now,
+      sequence: 1,
+      providerItemId: "chat-dispatch",
+      interrupted: false,
+      source: "chat",
+    });
+  }
   return sessionId;
 }
 
@@ -101,13 +117,15 @@ export const start = mutation({
     categories: v.array(v.string()),
     scenarioId: v.optional(v.string()),
     callKey: v.optional(v.string()),
+    mode: v.optional(v.union(v.literal("voice"), v.literal("chat"))),
   },
   handler: async (ctx, args) => {
     const profile = await getCurrentProfileOrThrow(ctx);
+    const mode: CallMode = args.mode ?? "voice";
     if (args.callKey) {
       const chosen = getScenarioByCallKey(args.callKey);
       if (!chosen) throw new Error("That call is not available.");
-      const key = `call:${args.callKey}`;
+      const key = `call:${args.callKey}:${mode}`;
       const active = await ctx.db
         .query("emsSessions")
         .withIndex("by_profile_status", (q) =>
@@ -127,6 +145,7 @@ export const start = mutation({
         profile._id,
         chosen,
         chosen.categories,
+        mode,
         key,
       );
       return { kind: "session" as const, sessionId };
@@ -164,6 +183,7 @@ export const start = mutation({
       profile._id,
       scenario,
       categories,
+      mode,
     );
     return { kind: "session" as const, sessionId };
   },
@@ -183,6 +203,7 @@ export const retry = mutation({
       profile._id,
       scenario,
       session.categories,
+      session.mode ?? "voice",
     );
     return { sessionId };
   },
@@ -202,6 +223,7 @@ function view(session: {
   dispatchMessage: string;
   transcriptIncomplete: boolean;
   scenarioId: string;
+  mode?: CallMode;
 }) {
   const diagnosisTitle =
     session.status === "completed"
@@ -209,6 +231,7 @@ function view(session: {
       : null;
   return {
     sessionId: session._id,
+    mode: session.mode ?? "voice",
     status: session.status,
     callNumber: session.callNumber,
     startedAt: session.startedAt,

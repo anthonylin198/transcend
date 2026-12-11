@@ -10,17 +10,7 @@ import {
   transcriptionModel,
 } from "./config";
 import { FACILITATOR_VOICE } from "./prompts";
-
-async function safetyIdentifier(profileId: string): Promise<string> {
-  const digest = await crypto.subtle.digest(
-    "SHA-256",
-    new TextEncoder().encode(`callready:${profileId}`),
-  );
-  return [...new Uint8Array(digest)]
-    .map((byte) => byte.toString(16).padStart(2, "0"))
-    .join("")
-    .slice(0, 32);
-}
+import { safetyIdentifier } from "./openai";
 
 export const mint = action({
   args: {

@@ -71,6 +71,15 @@ function stringList(value: unknown, path: string): string[] {
   return value.map((item, index) => text(item, `${path}[${index}]`));
 }
 
+function textRecord(value: unknown, path: string): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(record(value, path)).map(([key, item]) => [
+      key,
+      text(item, `${path}.${key}`),
+    ]),
+  );
+}
+
 function stringListOrNull(value: unknown, path: string): string[] | null {
   if (value === null || value === undefined) return null;
   return stringList(value, path);
@@ -110,6 +119,14 @@ function vitals(value: unknown, path: string): PatientVitals {
     skin: textOrNull(source.skin, `${path}.skin`),
     pupils: textOrNull(source.pupils, `${path}.pupils`),
     lungSounds: textOrNull(source.lungSounds, `${path}.lungSounds`),
+    ...(source.bloodGlucose !== undefined
+      ? {
+          bloodGlucose: numberOrNull(
+            source.bloodGlucose,
+            `${path}.bloodGlucose`,
+          ),
+        }
+      : {}),
     ...(source.notes !== undefined
       ? { notes: textOrNull(source.notes, `${path}.notes`) }
       : {}),
@@ -464,6 +481,9 @@ export function validateScenario(input: unknown): Scenario {
           "history.sample.eventsLeadingUp",
         ),
       },
+      ...(history.additional !== undefined
+        ? { additional: textRecord(history.additional, "history.additional") }
+        : {}),
     },
     secondaryAssessment: {
       observation: textOrNull(
@@ -480,13 +500,9 @@ export function validateScenario(input: unknown): Scenario {
       ),
       ...(secondary.regions !== undefined
         ? {
-            regions: Object.fromEntries(
-              Object.entries(
-                record(secondary.regions, "secondaryAssessment.regions"),
-              ).map(([region, finding]) => [
-                region,
-                text(finding, `secondaryAssessment.regions.${region}`),
-              ]),
+            regions: textRecord(
+              secondary.regions,
+              "secondaryAssessment.regions",
             ),
           }
         : {}),

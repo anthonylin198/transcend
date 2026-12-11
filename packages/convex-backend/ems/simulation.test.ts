@@ -2,13 +2,16 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "vitest";
 import {
+  estimateChatCost,
   estimateRealtimeCost,
+  parseTextUsage,
   REALTIME_TURN_DETECTION,
 } from "../convex/ems/config.ts";
 import {
   applyRubric,
   buildDebriefRequest,
   validateDebrief,
+  withEvaluationLimits,
 } from "../convex/ems/evaluation.ts";
 import type { EMSDebrief } from "../convex/ems/evaluation.ts";
 import {
@@ -20,13 +23,16 @@ import {
   buildDebriefInstructions,
   buildResumeContext,
   buildSessionInstructions,
+  CHAT_MODE_PROMPT,
   EMS_FACILITATOR_PROMPT,
   FACILITATOR_PROMPT_VERSION,
 } from "../convex/ems/prompts.ts";
 import { FACILITATOR_GUIDES } from "../convex/ems/assessmentGuides.ts";
 import {
+  getScenario,
   getScenarioByCallKey,
   listCalls,
+  listScenarios,
 } from "../convex/ems/scenarios/registry.ts";
 import { selectScenario } from "../convex/ems/scenarios/select.ts";
 import { publicDispatch } from "../convex/ems/scenarios/types.ts";
@@ -160,12 +166,71 @@ test("fall trauma call validates with regional findings and no diagnosis", () =>
   assert.doesNotMatch(debrief, /Medical assessment grading/);
 });
 
+test("every registered call keeps its diagnosis out of the live context", () => {
+  const hidden: Record<string, string[]> = {
+    "asthma-001": ["asthma"],
+    "pulmonary-embolism-001": ["embolism"],
+    "tuberculosis-001": ["tuberculosis"],
+    "left-heart-failure-001": ["heart failure", "pulmonary edema"],
+    "asthma-002": ["asthma attack"],
+    "asthma-003": ["expired inhaler"],
+    "pneumonia-001": ["pneumonia"],
+    "acute-mi-001": ["angina", "myocardial"],
+    "right-heart-failure-001": ["angina", "heart failure", "right-sided"],
+    "hyperventilation-001": ["hyperventilation", "anxiety attack"],
+    "gi-bleed-001": ["diverticulitis", "gi bleed"],
+    "mallory-weiss-001": ["mallory", "weiss"],
+    "appendicitis-001": ["appendicitis"],
+    "cholecystitis-001": ["cholecystitis", "gallbladder"],
+    "flu-001": ["flu-like", "influenza"],
+    "opioid-overdose-001": ["opioid", "overdose"],
+    "ectopic-pregnancy-001": ["ectopic"],
+    "ectopic-pregnancy-002": ["ectopic", "gynecological"],
+    "preeclampsia-001": ["preeclampsia", "eclampsia"],
+    "stroke-001": ["cva"],
+    "tia-001": ["transient ischemic"],
+    "seizure-001": ["status epilepticus"],
+    "hypoglycemia-elder-abuse-001": ["abuse", "hypoglyc"],
+    "dka-001": ["ketoacidosis", "dka", "kussmaul"],
+    "dka-002": ["ketoacidosis", "dka"],
+    "hypoglycemia-001": ["hypoglyc"],
+    "febrile-seizure-001": ["febrile"],
+    "neurogenic-shock-001": ["neurogenic"],
+    "traumatic-asphyxia-001": ["asphyxia"],
+    "auto-vs-ped-001": ["pneumothorax", "hypovolemic"],
+    "cardiac-tamponade-001": ["tamponade", "beck"],
+    "pneumothorax-001": ["pneumothorax", "rib fracture"],
+    "crush-injury-001": ["pneumothorax", "crush injury"],
+    "gunshot-chest-001": ["pneumothorax"],
+    "fall-hemorrhage-001": ["hypovolemic", "hemorrhage"],
+    "head-trauma-horse-001": ["head injury", "head trauma"],
+    "burn-fall-001": ["airway compromise", "inhalation"],
+  };
+  for (const scenario of listScenarios()) {
+    const context = JSON.stringify(simulationContext(scenario)).toLowerCase();
+    const dispatch = JSON.stringify(publicDispatch(scenario)).toLowerCase();
+    assert.equal(context.includes(scenario.title.toLowerCase()), false);
+    for (const word of hidden[scenario.id] ?? []) {
+      assert.equal(context.includes(word), false, `${scenario.id}: ${word}`);
+      assert.equal(dispatch.includes(word), false, `${scenario.id}: ${word}`);
+    }
+  }
+  assert.equal(Object.keys(hidden).length, listScenarios().length);
+});
+
+test("heart failure improves only after CPAP, not oxygen alone", () => {
+  const chf = getScenario("left-heart-failure-001");
+  assert.deepEqual(chf?.stateTransitions[0]?.requiredActions, ["cpap"]);
+  assert.equal(chf?.patientStates.initial?.spo2, 89);
+  assert.equal(chf?.patientStates.after_cpap?.spo2, 94);
+});
+
 test("call keys are stable and do not expose scenario ids", () => {
   const calls = listCalls();
-  assert.equal(calls.length, 3);
-  assert.deepEqual(
-    calls.map((call) => call.assessmentType),
-    ["medical", "medical", "trauma"],
+  assert.equal(calls.length, 37);
+  assert.equal(
+    calls.filter((call) => call.assessmentType === "trauma").length,
+    10,
   );
   for (const call of calls) {
     assert.match(call.key, /^call-[0-9a-f]{8}$/);
@@ -182,7 +247,14 @@ test("call keys are stable and do not expose scenario ids", () => {
 test("session instructions are the versioned prompt plus that context, once", () => {
   const instructions = buildSessionInstructions(asthma);
   const context = JSON.stringify(simulationContext(asthma));
-  assert.equal(FACILITATOR_PROMPT_VERSION, 11);
+  assert.equal(FACILITATOR_PROMPT_VERSION, 14);
+  assert.match(instructions, /Blood glucose is not part of a full set/);
+  assert.match(instructions, /history\.additional/);
+  assert.match(
+    instructions,
+    /If patient\.name is null, say "He answers correctly\."/,
+  );
+  assert.match(instructions, /only if the student asks/);
   assert.equal(instructions.includes(FACILITATOR_GUIDES.medical), true);
   assert.equal(instructions.includes(FACILITATOR_GUIDES.trauma), false);
   assert.match(instructions, /No coaching/);
@@ -386,3 +458,46 @@ function sampleDebrief(): EMSDebrief {
     evaluationLimitations: [],
   });
 }
+
+test("chat calls add the text-mode rules and keep the shared prompt", () => {
+  const asthma = getScenario("asthma-001");
+  assert.ok(asthma);
+  const voice = buildSessionInstructions(asthma);
+  const chat = buildSessionInstructions(asthma, "chat");
+  assert.equal(voice.includes(CHAT_MODE_PROMPT), false);
+  assert.equal(chat.includes(CHAT_MODE_PROMPT), true);
+  assert.equal(chat.includes(EMS_FACILITATOR_PROMPT), true);
+  assert.equal(chat.includes(FACILITATOR_GUIDES.medical), true);
+  assert.equal(chat.toLowerCase().includes("asthma"), false);
+});
+
+test("chat usage reads cached tokens from the Responses API shape", () => {
+  const usage = parseTextUsage({
+    input_tokens: 10_000,
+    input_tokens_details: { cached_tokens: 9_000 },
+    output_tokens: 40,
+  });
+  assert.equal(usage?.cachedTextTokens, 9_000);
+  assert.ok(usage);
+  const cost = estimateChatCost(usage);
+  assert.ok(cost > 0 && cost < 0.002);
+});
+
+test("chat debriefs do not mention audio transcription", () => {
+  const debrief = {
+    evaluationLimitations: [],
+  } as unknown as EMSDebrief;
+  const chat = withEvaluationLimits(debrief, {
+    transcriptIncomplete: false,
+    mode: "chat",
+  });
+  const voice = withEvaluationLimits(debrief, { transcriptIncomplete: false });
+  assert.equal(
+    chat.evaluationLimitations.some((note) => note.includes("audio")),
+    false,
+  );
+  assert.equal(
+    voice.evaluationLimitations.some((note) => note.includes("audio")),
+    true,
+  );
+});

@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "head-trauma-horse-001",
+  "title": "Head Trauma (Fall from Horse)",
+  "categories": ["trauma", "pediatric"],
+  "assessmentType": "trauma",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Fall from a horse",
+    "location": "Local ranch",
+    "message": "You are dispatched to a local ranch for a fall from a horse."
+  },
+  "patient": {
+    "name": "Sally",
+    "age": 16,
+    "sex": "female",
+    "location": "Sitting upright on the ground at a local ranch with a family member. The horse is contained."
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Fall from a horse",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": true
+  },
+  "generalImpression": {
+    "appearance": "As you approach, you note a 16-year-old female sitting upright on the ground with the help of a family member. The patient is holding her head and crying. The family member states she was \"thrown from the horse and her leg was stepped on.\"",
+    "tracksProvider": true,
+    "mentalStatus": "Alert. The patient tracks you as you approach."
+  },
+  "orientation": {
+    "person": "Sally",
+    "place": "The ranch.",
+    "time": "I'm not sure.",
+    "event": "I'm not sure, I was riding, then I don't remember.",
+    "orientationScore": 2,
+    "gcs": null
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Altered level of consciousness. Complains of head and leg pain when asked",
+    "airway": "The patient is speaking to you. Open, clear, maintainable.",
+    "breathing": {
+      "rate": 24,
+      "effort": null,
+      "quality": null,
+      "depth": "Normal tidal volume"
+    },
+    "circulation": {
+      "capillaryRefill": "2 seconds",
+      "obviousBleeding": true,
+      "pulseQuality": "Strong and regular",
+      "skin": "Pale, cool, dry"
+    },
+    "patientPriority": "Load and go"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Sudden",
+      "provocation": "None",
+      "quality": "\"Pounding headache,\" sharp pain in the left lower leg",
+      "radiation": "Pain radiates up the left lower leg",
+      "severity": 8,
+      "time": "The family member states it happened 10 minutes ago."
+    },
+    "sample": {
+      "signsAndSymptoms": [
+        "\"Headache, dizziness, nausea\"",
+        "\"Pain in my left lower leg\"",
+        "The family member denies any loss of consciousness, only if the student asks."
+      ],
+      "allergies": "None",
+      "medications": [],
+      "pastMedicalHistory": "None",
+      "lastOralIntake": "Breakfast 2 hours ago, per the family member",
+      "eventsLeadingUp": "The family member states the patient was thrown from the horse."
+    },
+    "additional": {
+      "Which pain is 8/10": "The 8/10 is the left lower leg pain."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": null,
+    "palpation": null,
+    "auscultation": null,
+    "regions": {
+      "head": "Hematoma forming on the right forehead",
+      "neck": "Patient denies pain, nothing noted",
+      "chest": "Patient denies pain, nothing noted",
+      "abdomen": "Patient denies pain, nothing noted",
+      "pelvis": "Patient denies pain, nothing noted",
+      "extremities": "Left lower leg deformity, bruising, and tenderness with a minor avulsion. Minor bruising to the right hand and forearm",
+      "back": "Minor bruising and tenderness to the right upper back"
+    }
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 114, "diastolic": 72 },
+      "pulse": 100,
+      "respiratoryRate": 24,
+      "spo2": 99,
+      "oxygenDelivery": "High-flow oxygen",
+      "skin": "Pale, cool, dry",
+      "pupils": "Slightly sluggish",
+      "lungSounds": "Clear bilaterally",
+      "notes": "Pulse is strong and regular. Respirations have normal tidal volume. Minor bleeding from the left lower leg. The SpO2 of 99% is the reading on high-flow oxygen; no room-air reading is given."
+    },
+    "after_oxygen": {
+      "bloodPressure": { "systolic": 132, "diastolic": 76 },
+      "pulse": 90,
+      "respiratoryRate": 24,
+      "spo2": 99,
+      "oxygenDelivery": "High-flow oxygen by non-rebreather at 15 LPM",
+      "skin": "Pale, cool, dry",
+      "pupils": "Slightly sluggish",
+      "lungSounds": "Clear bilaterally",
+      "notes": "Pulse is strong and regular. Respirations have normal tidal volume."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "manual_cspine",
+      "description": "Manual cervical spine stabilization as a precaution and lay the patient supine",
+      "aliases": [
+        "c_spine",
+        "manual_stabilization",
+        "hold_c_spine",
+        "manual_cspine",
+        "lay_supine"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen by non-rebreather at 15 LPM because of the altered level of consciousness",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "non_rebreather",
+        "nrb",
+        "high_flow_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "spinal_immobilization",
+      "description": "Full spinal precautions",
+      "aliases": [
+        "backboard",
+        "long_board",
+        "c_collar",
+        "cervical_collar",
+        "spinal_immobilization",
+        "spinal_precautions",
+        "spinal_motion_restriction",
+        "vacuum_mattress"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "suction_airway",
+      "description": "Monitor the airway and prepare to suction if the patient vomits",
+      "aliases": [
+        "suction",
+        "suction_airway",
+        "suctioning",
+        "monitor_airway",
+        "prepare_suction"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "bleeding_control",
+      "description": "Control the minor bleeding from the left lower leg",
+      "aliases": [
+        "bleeding_control",
+        "dressing",
+        "bandage",
+        "direct_pressure",
+        "cover_wound"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "splint",
+      "description": "Splint the left lower leg in the ambulance if time allows",
+      "aliases": ["splint", "splinting", "splint_leg", "immobilize_leg"],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_oxygen",
+      "requiredActions": ["administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical. Reassess every 5 minutes because of the altered level of consciousness."
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Vital signs",
+      "Interventions performed",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Multisystem trauma with possible head injury after being thrown from a horse",
+    "criticalActionIds": [
+      "manual_cspine",
+      "request_als",
+      "administer_oxygen",
+      "spinal_immobilization",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      {
+        "category": "scene",
+        "label": "Scene safety, confirms the horse is contained",
+        "critical": true
+      },
+      {
+        "category": "scene",
+        "label": "Mechanism of injury and number of patients",
+        "critical": false
+      },
+      {
+        "category": "scene",
+        "label": "Recognizes the need for spinal precautions",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Manual c-spine stabilization and lays the patient supine",
+        "critical": true
+      },
+      {
+        "category": "mental",
+        "label": "AVPU and orientation, recognizes A&O x2",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Airway and breathing rate and depth",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, capillary refill, and bleeding from the left lower leg",
+        "critical": true
+      },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Rapid trauma assessment, head to toe and back",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Finds the right forehead hematoma and checks the pupils",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Finds the left lower leg deformity and avulsion and checks PMSC",
+        "critical": false
+      },
+      {
+        "category": "history",
+        "label": "Gets OPQRST and SAMPLE from the patient and the family member, including asking about loss of consciousness",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of multisystem trauma with possible head injury",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Requests ALS",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by non-rebreather",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Full spinal precautions",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Monitors the airway and prepares suction in case of vomiting",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Controls bleeding from the left lower leg and splints it in the ambulance if time allows",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes, including mental status and pupils",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Communicates with the minor patient and the family member",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. The patient answers the history and the family member adds the events, last oral intake, timing, and the denial of loss of consciousness, so no single informant is set. The sheet's severity of 8/10 is given for the left lower leg only. The baseline SpO2 of 99% is listed on high-flow oxygen with no room-air value. 'None, horse is contained' is read as no environmental hazards. The red text in the general impression and the extremity region (manual c-spine, lay supine, control bleeding, splint) is authored as expected interventions. The updated vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

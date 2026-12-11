@@ -30,6 +30,7 @@ export const claim = internalMutation({
       scenarioId: session.scenarioId,
       profileId: session.profileId,
       transcriptIncomplete: session.transcriptIncomplete,
+      mode: session.mode ?? "voice",
       transcript: transcript.map((message) => ({
         speaker: message.speaker,
         roleLabel: message.roleLabel,

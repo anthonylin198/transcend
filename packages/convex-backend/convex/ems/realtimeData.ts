@@ -27,6 +27,9 @@ export const reserve = internalMutation({
     if (session.status !== "active") {
       throw new Error("This call is no longer active");
     }
+    if (session.mode === "chat") {
+      throw new Error("This is a chat call. Voice is not available.");
+    }
     if (Date.now() - session.startedAt > session.maxDurationMs) {
       throw new Error("This call has reached the maximum duration");
     }

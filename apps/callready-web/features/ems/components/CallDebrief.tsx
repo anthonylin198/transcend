@@ -14,7 +14,9 @@ export function CallDebrief(props: {
     estimatedCostUsd: number;
     realtimeCostUsd: number;
     transcriptionCostUsd: number;
+    chatCostUsd: number;
     debriefCostUsd: number;
+    mode: "voice" | "chat";
     inputTextTokens: number;
     outputTextTokens: number;
     inputAudioTokens: number;
@@ -185,9 +187,15 @@ export function CallDebrief(props: {
           <div className="text-sm leading-6 text-zinc-300">
             <p>{formatUsd(props.usage.estimatedCostUsd)} for this call</p>
             <p className="text-zinc-500">
-              Realtime {formatUsd(props.usage.realtimeCostUsd)} · Transcription{" "}
-              {formatUsd(props.usage.transcriptionCostUsd)} · Evaluation{" "}
-              {formatUsd(props.usage.debriefCostUsd)}
+              {props.usage.mode === "chat" ? (
+                <>Chat {formatUsd(props.usage.chatCostUsd)}</>
+              ) : (
+                <>
+                  Realtime {formatUsd(props.usage.realtimeCostUsd)} ·
+                  Transcription {formatUsd(props.usage.transcriptionCostUsd)}
+                </>
+              )}{" "}
+              · Evaluation {formatUsd(props.usage.debriefCostUsd)}
             </p>
             <p className="text-zinc-500">
               Audio in {props.usage.inputAudioTokens.toLocaleString()} · Audio

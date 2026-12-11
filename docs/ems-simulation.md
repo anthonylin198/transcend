@@ -128,6 +128,8 @@ npx convex env set OPENAI_API_KEY sk-...
 npx convex env set EMS_REALTIME_MODEL gpt-realtime-2.1-mini
 npx convex env set EMS_DEBRIEF_MODEL gpt-4.1-mini
 npx convex env set EMS_TRANSCRIPTION_MODEL gpt-4o-mini-transcribe
+npx convex env set EMS_CHAT_MODEL gpt-6.1-terra
+npx convex env set EMS_CHAT_REASONING_EFFORT low
 ```
 
 Only `OPENAI_API_KEY` is required. The model variables have those defaults. `gpt-4.1-mini` is the debrief default because it is an inexpensive text model with structured output. `gpt-5-mini` is shut down and is not used.
@@ -311,6 +313,19 @@ Each saved transcript line is tied to the session. The session holds the scenari
 
 Known limits: transcription can disagree with what the realtime model heard; the first audio context may be blocked until the browser allows sound.
 
+## Chat calls
+
+The calls page has a Voice / Chat switch. A chat call uses the same scenario, facilitator prompt, transcript table, and debrief as a voice call. Only the transport changes.
+
+- `sessions.start` stores `mode: "chat"` and saves the dispatch as the first transcript line, so no model call is needed to open the call.
+- Each student message goes to the `ems.chat.send` action. `chatData.begin` saves the message and locks the session for one reply. The action sends the instructions plus the whole transcript to the Responses API with `store: false`, and `chatData.finish` saves the reply and its usage.
+- The instructions are `buildSessionInstructions(scenario, "chat")`: the shared prompt plus `CHAT_MODE_PROMPT` (typed, plain text, dispatch already shown).
+- `prompt_cache_key` is the session, so every turn after the first reads the instructions from cache.
+- If a reply fails, the student message stays saved and the call screen offers "Try the reply again", which calls `send` without content.
+- A chat session cannot mint a realtime secret.
+
+The default model is `gpt-6.1-terra` at `low` reasoning effort. It follows the no-coaching and hidden-diagnosis rules much better than `gpt-6-luna`, and with caching a turn costs well under a tenth of a cent. A full chat call is a few cents, compared with dollars of realtime audio.
+
 ## Patient state
 
 The patient starts in `initialStateId`. The facilitator is told to move to another `patientStates` entry only when a `stateTransitions` rule is satisfied: the trigger has happened, every required intervention was actually performed or delegated, and any `sourceParameters` on that intervention were spoken. Asking for vital signs again does not change the state. Considering a treatment does not count as doing it.
@@ -352,6 +367,7 @@ Prices are USD per 1,000,000 tokens, checked against the OpenAI pricing page on 
 | `gpt-realtime-2.1-mini`  | Text and audio input, output, and cached input. Cached tokens are billed at the cached rate and are not billed again at the full rate. |
 | `gpt-4o-mini-transcribe` | Token usage reported on transcription events. The published per-minute rate is not added on top.                                       |
 | `gpt-4.1-mini`           | Debrief input, cached input, and output.                                                                                               |
+| `gpt-6.1-terra`          | Chat call input, cached input, and output, one row per reply.                                                                          |
 
 Call duration is stored so you can see how long a simulation ran. Duration is not multiplied by a per-minute realtime price. These numbers are planning estimates, not an invoice.
 

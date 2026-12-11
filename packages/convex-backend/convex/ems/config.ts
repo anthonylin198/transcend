@@ -8,7 +8,10 @@
  *
  * https://developers.openai.com/api/docs/pricing
  * https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini
+ * https://developers.openai.com/api/docs/models/gpt-6.1-terra
  */
+
+export type CallMode = "voice" | "chat";
 
 export const EMS_LIMITS = {
   maxCallMs: 20 * 60 * 1000,
@@ -18,7 +21,23 @@ export const EMS_LIMITS = {
   duplicateStartWindowMs: 15_000,
   clientSecretTtlSeconds: 10 * 60,
   maxOutputTokens: 2048,
+  maxChatTurns: 200,
+  maxChatMessageChars: 2000,
+  chatPendingMs: 90_000,
 };
+
+/**
+ * Chat calls send the full instructions every turn, so the cached input rate
+ * matters most. Terra follows the facilitator rules well at low reasoning
+ * effort; gpt-6-luna is cheaper but weaker at staying in role.
+ */
+export function chatModel(): string {
+  return process.env.EMS_CHAT_MODEL?.trim() || "gpt-6.1-terra";
+}
+
+export function chatReasoningEffort(): string {
+  return process.env.EMS_CHAT_REASONING_EFFORT?.trim() || "low";
+}
 
 export function realtimeModel(): string {
   return process.env.EMS_REALTIME_MODEL?.trim() || "gpt-realtime-2.1-mini";
@@ -55,6 +74,13 @@ export const DEBRIEF_PRICING = {
   textInput: 0.4,
   textCachedInput: 0.1,
   textOutput: 1.6,
+};
+
+export const CHAT_PRICING = {
+  model: "gpt-6.1-terra",
+  textInput: 1,
+  textCachedInput: 0.05,
+  textOutput: 5,
 };
 
 export const TRANSCRIPTION_PRICING = {
@@ -118,6 +144,15 @@ export function estimateDebriefCost(usage: TokenUsage): number {
   );
 }
 
+export function estimateChatCost(usage: TokenUsage): number {
+  const cachedText = Math.min(usage.cachedTextTokens, usage.inputTextTokens);
+  return (
+    rate(usage.inputTextTokens - cachedText, CHAT_PRICING.textInput) +
+    rate(cachedText, CHAT_PRICING.textCachedInput) +
+    rate(usage.outputTextTokens, CHAT_PRICING.textOutput)
+  );
+}
+
 export function estimateTranscriptionCost(usage: TokenUsage): number {
   return (
     rate(
@@ -175,9 +210,11 @@ export function parseTextUsage(value: unknown): TokenUsage | null {
   if (!isRecord(value)) return null;
   const input = tokens(value.input_tokens);
   const output = tokens(value.output_tokens);
-  const details = isRecord(value.input_token_details)
-    ? value.input_token_details
-    : {};
+  const details = isRecord(value.input_tokens_details)
+    ? value.input_tokens_details
+    : isRecord(value.input_token_details)
+      ? value.input_token_details
+      : {};
   const cached = Math.min(tokens(details.cached_tokens), input);
   if (input + output === 0) return null;
   return {

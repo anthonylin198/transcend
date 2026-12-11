@@ -251,6 +251,9 @@ export default defineSchema({
     debriefClaimedAt: v.optional(v.number()),
     transcriptIncomplete: v.boolean(),
     realtimeConnectionCount: v.number(),
+    // Missing on older rows, which were all voice calls.
+    mode: v.optional(v.union(v.literal("voice"), v.literal("chat"))),
+    chatPendingAt: v.optional(v.number()),
   })
     .index("by_profile_started", ["profileId", "startedAt"])
     .index("by_profile_status", ["profileId", "status"]),
@@ -295,6 +298,7 @@ export default defineSchema({
       v.literal("realtime"),
       v.literal("transcription"),
       v.literal("debrief"),
+      v.literal("chat"),
     ),
     model: v.string(),
     providerEventId: v.string(),

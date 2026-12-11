@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "cardiac-tamponade-001",
+  "title": "Cardiac Tamponade (Vehicle vs Tree)",
+  "categories": ["trauma"],
+  "assessmentType": "trauma",
+  "providerLevel": "BLS",
+  "difficulty": "advanced",
+  "dispatch": {
+    "chiefComplaint": "Traffic collision, vehicle vs tree",
+    "location": "Freeway",
+    "message": "You're dispatched at 0100 to a traffic collision, vehicle vs tree."
+  },
+  "patient": {
+    "name": "Allison",
+    "age": 30,
+    "sex": "female",
+    "location": "Driver seat of the vehicle, leaning forward over a bent steering wheel"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": ["Freeway; traffic is controlled by CHP"],
+    "patientCount": 1,
+    "natureOfIllness": "Car vs tree, head-on collision, moderate front end damage",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": true,
+    "spinalPrecautionsIndicated": true
+  },
+  "generalImpression": {
+    "appearance": "As you approach the vehicle, you note moderate front end damage; the windshield and door glass are broken. You see an approximately 30-year-old female leaning forward in the driver seat over a bent steering wheel. No apparent air bag deployment and no seatbelt in place. She appears to be alert, with small lacerations from glass on her exposed skin.",
+    "tracksProvider": true,
+    "mentalStatus": "Alert. The patient tracks you as you approach."
+  },
+  "orientation": {
+    "person": "Allison",
+    "place": "I'm in my car.",
+    "time": "Nighttime?",
+    "event": "I don't know, but my chest hurts.",
+    "orientationScore": 2,
+    "gcs": null
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Altered level of consciousness and chest pain following trauma",
+    "airway": "Open, clear, maintainable",
+    "breathing": {
+      "rate": 26,
+      "effort": "Rapid",
+      "quality": null,
+      "depth": "Slightly shallow"
+    },
+    "circulation": {
+      "capillaryRefill": "Delayed, 3 seconds",
+      "obviousBleeding": false,
+      "pulseQuality": "Rapid, weak",
+      "skin": "Pale, cool, diaphoretic. Minor bleeding on the face from broken glass"
+    },
+    "patientPriority": "Load and go. Treat for shock"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Sudden",
+      "provocation": "It hurts more when I breathe in.",
+      "quality": "Pressure",
+      "radiation": "No",
+      "severity": 9,
+      "time": "I dunno... My chest was fine before."
+    },
+    "sample": {
+      "signsAndSymptoms": ["My neck and upper back hurt too."],
+      "allergies": "Peanuts",
+      "medications": ["EpiPen", "Warfarin (blood thinner)"],
+      "pastMedicalHistory": "DVT",
+      "lastOralIntake": "I don't remember.",
+      "eventsLeadingUp": "I don't remember."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": null,
+    "palpation": null,
+    "auscultation": null,
+    "regions": {
+      "head": "Multiple small lacerations and minor facial bleeding",
+      "neck": "JVD noted",
+      "chest": "Bruising and tenderness over the center of the chest. Muffled heart sounds on auscultation. Lung sounds: minor crackles",
+      "abdomen": "Bruising and tenderness across the lower abdomen",
+      "pelvis": "Nothing noted",
+      "extremities": "Nothing noted",
+      "back": "Nothing noted"
+    }
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 90, "diastolic": 70 },
+      "pulse": 120,
+      "respiratoryRate": 26,
+      "spo2": 94,
+      "oxygenDelivery": "Room air",
+      "skin": "Cool, pale, diaphoretic",
+      "pupils": "PERRL",
+      "lungSounds": "Slight crackles",
+      "notes": "Pulse is weak. Respirations are slightly shallow and labored."
+    },
+    "after_oxygen": {
+      "bloodPressure": { "systolic": 86, "diastolic": 76 },
+      "pulse": 130,
+      "respiratoryRate": 28,
+      "spo2": 96,
+      "oxygenDelivery": "High-flow oxygen by NRB at 15 LPM",
+      "skin": "Pale, cool, diaphoretic",
+      "pupils": "PERRL",
+      "lungSounds": "Crackles",
+      "notes": "Pulse is weak. Respirations are slightly shallow and weak."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "manual_cspine",
+      "description": "Manual cervical spine stabilization",
+      "aliases": [
+        "c_spine",
+        "manual_stabilization",
+        "hold_c_spine",
+        "manual_cspine"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen at 15 LPM by non-rebreather, prepared to switch to BVM if breathing becomes inadequate",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "non_rebreather",
+        "nrb",
+        "high_flow_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "coach_breathing",
+      "description": "Coach the patient to take deeper breaths",
+      "aliases": [
+        "coach_breathing",
+        "deep_breaths",
+        "coaching",
+        "breathing_coaching"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "spinal_immobilization",
+      "description": "Full spinal immobilization, including a cervical collar",
+      "aliases": [
+        "backboard",
+        "long_board",
+        "c_collar",
+        "cervical_collar",
+        "spinal_immobilization",
+        "spinal_motion_restriction",
+        "vacuum_mattress",
+        "ked"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "treat_for_shock",
+      "description": "Treat for shock and keep the patient warm",
+      "aliases": ["shock", "treat_for_shock", "keep_warm", "blanket"],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_oxygen",
+      "requiredActions": ["administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. SpO2 improves on oxygen while the other vital signs keep worsening. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical. Reassess every 5 minutes and watch closely for deterioration."
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Vital signs",
+      "Interventions performed",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Cardiac tamponade from blunt chest trauma (Beck's triad: narrowing pulse pressure with low blood pressure, muffled heart sounds, JVD), with possible pulmonary edema secondary to the tamponade (crackles)",
+    "criticalActionIds": [
+      "manual_cspine",
+      "request_als",
+      "administer_oxygen",
+      "spinal_immobilization",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      {
+        "category": "scene",
+        "label": "Scene safety, including freeway traffic",
+        "critical": true
+      },
+      {
+        "category": "scene",
+        "label": "Mechanism of injury: unrestrained driver, head-on into a tree, bent steering wheel",
+        "critical": false
+      },
+      {
+        "category": "scene",
+        "label": "Recognizes the need for spinal precautions and possible extrication",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Manual c-spine stabilization at patient contact",
+        "critical": true
+      },
+      {
+        "category": "mental",
+        "label": "AVPU and orientation, A&O x2",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Airway and breathing rate, depth, and effort",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, capillary refill, and bleeding check",
+        "critical": true
+      },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient who needs shock treatment",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Rapid trauma assessment, head to toe and back",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Finds the JVD, muffled heart sounds, and center chest bruising",
+        "critical": true
+      },
+      {
+        "category": "history",
+        "label": "OPQRST for the chest pain",
+        "critical": false
+      },
+      {
+        "category": "history",
+        "label": "SAMPLE history, including the peanut allergy, warfarin, and DVT history",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Recognizes the narrowing pulse pressure on repeat vitals",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of cardiac tamponade (Beck's triad) with possible pulmonary edema",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Recognizes added bleeding risk because the patient takes a blood thinner",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Requests ALS",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by NRB and coaches deeper breaths, ready to switch to BVM",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Full spinal immobilization",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Treats for shock",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes and watches closely for deterioration",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. The sheet gives an approximate age of 30. The sheet marks the need for extrication as 'Possible'; extricationRequired is set to true because the patient is seated in the damaged vehicle. No GCS is given, so it is null. The sheet's oxygen expectation notes the patient may need a BVM at some point; that is folded into the oxygen intervention. Manual c-spine stabilization is not written as red text but is included because the sheet marks the need for c-spine as yes; the cervical collar is folded into full spinal immobilization. The updated vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

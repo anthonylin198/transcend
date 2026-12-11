@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "asthma-003",
+  "title": "Asthma with an Expired Inhaler",
+  "categories": ["respiratory"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Shortness of breath",
+    "location": "Private residence",
+    "message": "You are called to a private residence for shortness of breath."
+  },
+  "patient": {
+    "name": "Sally",
+    "age": 25,
+    "sex": "female",
+    "location": "Sitting on a stool in the garage"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Unknown",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "You find a 25-year-old female sitting on a stool in the garage after mowing the lawn, in a tripod position, with difficulty breathing.",
+    "tracksProvider": true,
+    "mentalStatus": "Alert"
+  },
+  "orientation": {
+    "person": "Sally",
+    "place": "I'm at home.",
+    "time": "Answers correctly",
+    "event": "I can't catch my breath.",
+    "orientationScore": 4,
+    "gcs": 15
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Difficulty breathing",
+    "airway": "Open, clear, maintainable",
+    "breathing": {
+      "rate": 26,
+      "effort": null,
+      "quality": "Rapid",
+      "depth": "Shallow"
+    },
+    "circulation": {
+      "capillaryRefill": "2 seconds",
+      "obviousBleeding": false,
+      "pulseQuality": "Rapid and weak radial pulse",
+      "skin": "Cool, pale, normal moisture"
+    },
+    "patientPriority": "Load and go"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Sudden",
+      "provocation": "Sitting up makes it a little better.",
+      "quality": "Tightness, squeezing",
+      "radiation": "No",
+      "severity": 7,
+      "time": "30 minutes ago. I tried using my inhaler, but it's not helping."
+    },
+    "sample": {
+      "signsAndSymptoms": ["Shortness of breath", "Wheezing"],
+      "allergies": "Latex",
+      "medications": [
+        "Proventil (albuterol) inhaler. If the student checks it, the inhaler is expired."
+      ],
+      "pastMedicalHistory": "Asthma",
+      "lastOralIntake": "Breakfast this morning",
+      "eventsLeadingUp": "I was mowing the lawn."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "Shallow, rapid respirations",
+    "palpation": "Nothing noted",
+    "auscultation": "Bilateral wheezing"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 138, "diastolic": 54 },
+      "pulse": 120,
+      "respiratoryRate": 26,
+      "spo2": 93,
+      "oxygenDelivery": "Room air",
+      "skin": "Cool, pale, normal",
+      "pupils": "PEARRL",
+      "lungSounds": "Bilateral wheezing",
+      "notes": "Pulse is thready. Respirations are labored."
+    },
+    "improving": {
+      "bloodPressure": { "systolic": 130, "diastolic": 68 },
+      "pulse": 112,
+      "respiratoryRate": 24,
+      "spo2": 95,
+      "oxygenDelivery": "High-flow oxygen by non-rebreather",
+      "skin": "Cool, pale, normal",
+      "pupils": "PERRL",
+      "lungSounds": "Wheezing, improving",
+      "notes": "Pulse is thready. Respirations are labored."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Call ALS for a nebulizer",
+      "aliases": [
+        "als",
+        "request_als",
+        "call_als",
+        "als_intercept",
+        "nebulizer"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen at 15 LPM by non-rebreather",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "nrb",
+        "non_rebreather",
+        "apply_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "position_patient",
+      "description": "Fowler's position",
+      "aliases": ["position", "fowlers", "sit_upright", "position_patient"],
+      "priority": "expected"
+    },
+    {
+      "id": "check_inhaler",
+      "description": "Check the inhaler with the rights and DDICE, find it expired, and do not assist with it",
+      "aliases": [
+        "check_inhaler",
+        "check_expiration",
+        "ddice",
+        "rights_of_medication"
+      ],
+      "medicationChecks": ["9 rights", "DDICE"],
+      "priority": "critical"
+    },
+    {
+      "id": "cpap",
+      "description": "CPAP if allowed",
+      "aliases": ["cpap", "continuous_positive_airway_pressure"],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "improving",
+      "requiredActions": ["administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. Improvement is not a universal clinical rule, and it does not happen just because vitals are requested again."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Vital signs",
+      "Interventions performed",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Asthma",
+    "criticalActionIds": [
+      "request_als",
+      "administer_oxygen",
+      "check_inhaler",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      {
+        "category": "mental",
+        "label": "Alert, and orientation to person, place, time, and event",
+        "critical": false
+      },
+      { "category": "primary", "label": "Airway", "critical": true },
+      {
+        "category": "primary",
+        "label": "Breathing rate and depth",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient",
+        "critical": true
+      },
+      { "category": "history", "label": "OPQRST", "critical": false },
+      {
+        "category": "history",
+        "label": "SAMPLE, including the latex allergy and the inhaler",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Chest: observe, palpate, auscultate",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of asthma",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Checks the inhaler with the rights and DDICE, finds it expired, and does not use it",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Calls ALS for a nebulizer",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by non-rebreather",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Fowler's position",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "CPAP if allowed",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Introduces self and talks to the patient",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. The patient's inhaler is expired and is found only when the student checks it. Oxygen at 15 LPM by non-rebreather is the sheet's expectation, not a universal protocol. The improving state is an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

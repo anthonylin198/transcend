@@ -18,6 +18,7 @@ export type PatientVitals = {
   skin: string | null;
   pupils: string | null;
   lungSounds: string | null;
+  bloodGlucose?: number | null;
   notes?: string | null;
 };
 
@@ -122,6 +123,7 @@ export type Scenario = {
       lastOralIntake: string | null;
       eventsLeadingUp: string | null;
     };
+    additional?: Record<string, string>;
   };
   secondaryAssessment: {
     observation: string | null;

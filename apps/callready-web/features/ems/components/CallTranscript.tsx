@@ -13,6 +13,7 @@ export type TranscriptEntry = {
 export function CallTranscript(props: {
   dispatch: string;
   entries: TranscriptEntry[];
+  replying?: boolean;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
@@ -22,7 +23,7 @@ export function CallTranscript(props: {
     const node = scroller.current;
     if (!node || !stick.current) return;
     node.scrollTop = node.scrollHeight;
-  }, [props.entries, props.dispatch]);
+  }, [props.entries, props.dispatch, props.replying]);
 
   useEffect(() => {
     const node = scroller.current;
@@ -76,6 +77,22 @@ export function CallTranscript(props: {
             </div>
           ),
         )}
+        {props.replying ? (
+          <div aria-live="polite">
+            <p className="text-[11px] font-medium tracking-[0.16em] text-zinc-500">
+              FACILITATOR
+            </p>
+            <p className="mt-2 flex gap-1" aria-label="Facilitator is replying">
+              {[0, 1, 2].map((dot) => (
+                <span
+                  key={dot}
+                  className="h-1.5 w-1.5 animate-pulse rounded-full bg-zinc-500"
+                  style={{ animationDelay: `${dot * 200}ms` }}
+                />
+              ))}
+            </p>
+          </div>
+        ) : null}
       </div>
     </div>
   );

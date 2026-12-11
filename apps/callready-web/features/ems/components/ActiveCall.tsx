@@ -9,6 +9,7 @@ import { api, useMutation, useQuery } from "@transcend/convex";
 import { CallDebrief } from "./CallDebrief";
 import { CallHeader } from "./CallHeader";
 import { CallTranscript } from "./CallTranscript";
+import { ChatControls } from "./ChatControls";
 import { CompleteCallDialog } from "./CompleteCallDialog";
 import { VoiceControls } from "./VoiceControls";
 import { useEMSRealtime } from "../hooks/useEMSRealtime";
@@ -30,6 +31,7 @@ export function ActiveCall(props: { sessionId: string }) {
   const retryScenario = useMutation(api.ems.sessions.retry);
   const retryDebrief = useMutation(api.ems.sessions.retryDebrief);
   const mint = useAction(api.ems.realtime.mint);
+  const sendChat = useAction(api.ems.chat.send);
   const recordUsage = useMutation(api.ems.usage.record);
   const [now, setNow] = useState(() => Date.now());
   const [confirming, setConfirming] = useState(false);
@@ -38,6 +40,8 @@ export function ActiveCall(props: { sessionId: string }) {
   const [draft, setDraft] = useState("");
   const [actionError, setActionError] = useState<string | null>(null);
   const [retrying, setRetrying] = useState(false);
+  const [replying, setReplying] = useState(false);
+  const [chatError, setChatError] = useState<string | null>(null);
   const finished = useRef(false);
 
   useEffect(() => {
@@ -67,8 +71,9 @@ export function ActiveCall(props: { sessionId: string }) {
     (message) => message.speaker === "facilitator",
   );
   const live = session?.status === "active" && !finishing;
+  const chat = session?.mode === "chat";
   const voice = useEMSRealtime({
-    enabled: live,
+    enabled: live && session?.mode === "voice",
     sessionId: props.sessionId,
     dispatchDelivered,
     dispatchMessage: session?.dispatch.message ?? "",
@@ -129,12 +134,33 @@ export function ActiveCall(props: { sessionId: string }) {
       .filter((entry) => entry.roleLabel !== "Dispatch");
   }, [transcript, voice.drafts]);
 
+  const replyToChat = async (content?: string) => {
+    setReplying(true);
+    setChatError(null);
+    try {
+      await sendChat({ sessionId, content });
+    } catch (error) {
+      setChatError(
+        error instanceof Error
+          ? error.message
+          : "The instructor did not reply.",
+      );
+    } finally {
+      setReplying(false);
+    }
+  };
+
+  const awaitingReply =
+    chat && !replying && (transcript ?? []).at(-1)?.speaker === "student";
+
   const finish = async () => {
     setFinishing(true);
     setActionError(null);
-    const drafts = voice.flushDrafts();
-    voice.disconnect();
-    await new Promise((resolve) => window.setTimeout(resolve, 1200));
+    const drafts = chat ? [] : voice.flushDrafts();
+    if (!chat) {
+      voice.disconnect();
+      await new Promise((resolve) => window.setTimeout(resolve, 1200));
+    }
     try {
       for (const line of drafts) {
         await append({
@@ -258,13 +284,15 @@ export function ActiveCall(props: { sessionId: string }) {
     );
   }
 
-  const connection = voice.inactive
-    ? "Paused"
-    : voice.phase === "error"
-      ? "Offline"
-      : voice.phase === "connecting"
-        ? "Connecting"
-        : "Live";
+  const connection = chat
+    ? "Chat"
+    : voice.inactive
+      ? "Paused"
+      : voice.phase === "error"
+        ? "Offline"
+        : voice.phase === "connecting"
+          ? "Connecting"
+          : "Live";
 
   return (
     <div className="fixed inset-0 z-20 flex flex-col bg-[#0e0e10] text-zinc-100">
@@ -281,45 +309,82 @@ export function ActiveCall(props: { sessionId: string }) {
           />
         </div>
       </div>
-      <CallTranscript dispatch={session.dispatch.message} entries={entries} />
+      <CallTranscript
+        dispatch={session.dispatch.message}
+        entries={entries}
+        replying={replying}
+      />
       <div className="border-t border-[#1f1f23]">
         <div className="mx-auto w-full max-w-3xl px-5 pb-4 pt-3 sm:px-8">
-          <VoiceControls
-            phase={voice.inactive ? "disconnected" : voice.phase}
-            muted={voice.muted}
-            audioMuted={voice.audioMuted}
-            typing={typing}
-            draft={draft}
-            onDraft={setDraft}
-            onSubmitText={() => {
-              voice.sendText(draft);
-              setDraft("");
-            }}
-            onToggleMic={() => voice.setMicMuted(!voice.muted)}
-            onToggleAudio={() => voice.setSpeakerMuted(!voice.audioMuted)}
-            onToggleTyping={() => setTyping((value) => !value)}
-          />
-          {voice.error || actionError ? (
-            <p className="mt-3 text-center text-sm text-zinc-300">
-              {voice.error || actionError}
-            </p>
-          ) : null}
-          {voice.phase === "error" || voice.inactive ? (
-            <div className="text-center">
-              <button
-                type="button"
-                onClick={voice.reconnect}
-                className="mt-2 text-sm text-zinc-400"
-              >
-                Reconnect voice
-              </button>
-            </div>
-          ) : null}
+          {chat ? (
+            <>
+              <ChatControls
+                draft={draft}
+                pending={replying}
+                onDraft={setDraft}
+                onSubmit={() => {
+                  const content = draft.trim();
+                  setDraft("");
+                  void replyToChat(content);
+                }}
+              />
+              {chatError || actionError ? (
+                <p className="mt-3 text-center text-sm text-zinc-300">
+                  {chatError || actionError}
+                </p>
+              ) : null}
+              {awaitingReply && chatError ? (
+                <div className="text-center">
+                  <button
+                    type="button"
+                    onClick={() => void replyToChat()}
+                    className="mt-2 text-sm text-zinc-400"
+                  >
+                    Try the reply again
+                  </button>
+                </div>
+              ) : null}
+            </>
+          ) : (
+            <>
+              <VoiceControls
+                phase={voice.inactive ? "disconnected" : voice.phase}
+                muted={voice.muted}
+                audioMuted={voice.audioMuted}
+                typing={typing}
+                draft={draft}
+                onDraft={setDraft}
+                onSubmitText={() => {
+                  voice.sendText(draft);
+                  setDraft("");
+                }}
+                onToggleMic={() => voice.setMicMuted(!voice.muted)}
+                onToggleAudio={() => voice.setSpeakerMuted(!voice.audioMuted)}
+                onToggleTyping={() => setTyping((value) => !value)}
+              />
+              {voice.error || actionError ? (
+                <p className="mt-3 text-center text-sm text-zinc-300">
+                  {voice.error || actionError}
+                </p>
+              ) : null}
+              {voice.phase === "error" || voice.inactive ? (
+                <div className="text-center">
+                  <button
+                    type="button"
+                    onClick={voice.reconnect}
+                    className="mt-2 text-sm text-zinc-400"
+                  >
+                    Reconnect voice
+                  </button>
+                </div>
+              ) : null}
+            </>
+          )}
           <div className="mt-4 flex items-center gap-3">
             <button
               type="button"
               onClick={() => {
-                voice.disconnect();
+                if (!chat) voice.disconnect();
                 finished.current = true;
                 void abandon({ sessionId }).finally(() =>
                   router.push("/calls"),
@@ -338,8 +403,10 @@ export function ActiveCall(props: { sessionId: string }) {
             </button>
           </div>
           <p className="mt-3 text-center text-[11px] leading-5 text-zinc-600">
-            Simulated training. Your voice is processed by AI and the transcript
-            is saved for your debrief.
+            Simulated training.{" "}
+            {chat
+              ? "Your messages are processed by AI and saved for your debrief."
+              : "Your voice is processed by AI and the transcript is saved for your debrief."}
           </p>
         </div>
       </div>
