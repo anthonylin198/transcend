@@ -26,6 +26,7 @@ import type * as challenges_stepChallengeForWeek from "../challenges/stepChallen
 import type * as dailyActivity_listMyDailyActivity from "../dailyActivity/listMyDailyActivity.js";
 import type * as dailyActivity_setDailyActivity from "../dailyActivity/setDailyActivity.js";
 import type * as ems_access from "../ems/access.js";
+import type * as ems_assessmentGuides from "../ems/assessmentGuides.js";
 import type * as ems_config from "../ems/config.js";
 import type * as ems_debrief from "../ems/debrief.js";
 import type * as ems_debriefAction from "../ems/debriefAction.js";
@@ -139,6 +140,7 @@ declare const fullApi: ApiFromModules<{
   "dailyActivity/listMyDailyActivity": typeof dailyActivity_listMyDailyActivity;
   "dailyActivity/setDailyActivity": typeof dailyActivity_setDailyActivity;
   "ems/access": typeof ems_access;
+  "ems/assessmentGuides": typeof ems_assessmentGuides;
   "ems/config": typeof ems_config;
   "ems/debrief": typeof ems_debrief;
   "ems/debriefAction": typeof ems_debriefAction;

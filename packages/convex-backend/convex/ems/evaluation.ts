@@ -1,5 +1,5 @@
 import type { Scenario } from "./scenarios/types";
-import { DEBRIEF_INSTRUCTIONS } from "./prompts";
+import { buildDebriefInstructions } from "./prompts";
 
 export const RUBRIC_VERSION = 1;
 
@@ -435,7 +435,7 @@ export function buildDebriefRequest(input: {
     })),
   };
   return {
-    instructions: DEBRIEF_INSTRUCTIONS,
+    instructions: buildDebriefInstructions(input.scenario),
     input: JSON.stringify(payload),
   };
 }

@@ -95,6 +95,7 @@ Backend, in `packages/convex-backend/convex/ems`:
 | `scenarios/`           | JSON files, validation, and the registry.                           |
 | `simulationContext.ts` | Clinical projection of a scenario. Strips the grading fields.       |
 | `prompts.ts`           | Versioned facilitator prompt, session instructions, debrief prompt. |
+| `assessmentGuides.ts`  | Medical and trauma additions to both prompts.                       |
 | `config.ts`            | Model names, VAD, limits, and price estimates.                      |
 | `evaluation.ts`        | Debrief schema, validation, and scoring rubric.                     |
 | `sessions.ts`          | Start, complete, abandon, retry, history.                           |
@@ -322,13 +323,17 @@ Bring back a deterministic state machine, or a small set of tools, when practice
 
 | Change                                          | Where                                               |
 | ----------------------------------------------- | --------------------------------------------------- |
-| How the instructor behaves                      | `EMS_FACILITATOR_PROMPT` in `convex/ems/prompts.ts` |
+| How the instructor behaves (all calls)          | `EMS_FACILITATOR_PROMPT` in `convex/ems/prompts.ts` |
+| Medical-only or trauma-only behavior            | `FACILITATOR_GUIDES` in `assessmentGuides.ts`       |
+| Medical-only or trauma-only grading             | `DEBRIEF_GUIDES` in `assessmentGuides.ts`           |
 | Which scenario fields the model sees            | `simulationContext` in `simulationContext.ts`       |
 | Realtime model, debrief model, VAD, call length | `convex/ems/config.ts` and the Convex env vars      |
 | Voice                                           | `FACILITATOR_VOICE` in `prompts.ts`                 |
 | What the patient is doing                       | The scenario JSON                                   |
 | Debrief instructions                            | `DEBRIEF_INSTRUCTIONS` in `prompts.ts`              |
 | Debrief fields and the score                    | `convex/ems/evaluation.ts`                          |
+
+Each prompt is the shared text plus one guide picked by the scenario's `assessmentType`, so a medical call never sees trauma rules and the reverse. The guides follow the Moreno Valley College EMS-50 Medical and Trauma Assessment skills sheets (rev. 1/6/2025).
 
 Bump `FACILITATOR_PROMPT_VERSION` when the prompt behavior changes. Existing sessions keep the version they started with.
 

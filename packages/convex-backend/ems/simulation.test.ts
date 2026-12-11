@@ -17,11 +17,13 @@ import {
   shouldGenerateDebrief,
 } from "../convex/ems/guards.ts";
 import {
+  buildDebriefInstructions,
   buildResumeContext,
   buildSessionInstructions,
   EMS_FACILITATOR_PROMPT,
   FACILITATOR_PROMPT_VERSION,
 } from "../convex/ems/prompts.ts";
+import { FACILITATOR_GUIDES } from "../convex/ems/assessmentGuides.ts";
 import {
   getScenarioByCallKey,
   listCalls,
@@ -144,6 +146,18 @@ test("fall trauma call validates with regional findings and no diagnosis", () =>
   const serialized = JSON.stringify(simulationContext(fall)).toLowerCase();
   assert.equal(serialized.includes("neurogenic"), false);
   assert.equal(serialized.includes(fall.title.toLowerCase()), false);
+
+  const instructions = buildSessionInstructions(fall);
+  assert.equal(instructions.includes(FACILITATOR_GUIDES.trauma), true);
+  assert.equal(instructions.includes(FACILITATOR_GUIDES.medical), false);
+  assert.match(instructions, /secondaryAssessment\.regions/);
+  assert.match(instructions, /X-A-B-C-D-E/);
+  assert.equal(instructions.toLowerCase().includes("neurogenic"), false);
+
+  const debrief = buildDebriefInstructions(fall);
+  assert.match(debrief, /Trauma assessment grading/);
+  assert.match(debrief, /DCAP-BLS-TIC/);
+  assert.doesNotMatch(debrief, /Medical assessment grading/);
 });
 
 test("call keys are stable and do not expose scenario ids", () => {
@@ -168,11 +182,12 @@ test("call keys are stable and do not expose scenario ids", () => {
 test("session instructions are the versioned prompt plus that context, once", () => {
   const instructions = buildSessionInstructions(asthma);
   const context = JSON.stringify(simulationContext(asthma));
-  assert.equal(FACILITATOR_PROMPT_VERSION, 10);
+  assert.equal(FACILITATOR_PROMPT_VERSION, 11);
+  assert.equal(instructions.includes(FACILITATOR_GUIDES.medical), true);
+  assert.equal(instructions.includes(FACILITATOR_GUIDES.trauma), false);
   assert.match(instructions, /No coaching/);
   assert.match(instructions, /Never name a treatment, intervention, or device/);
   assert.match(instructions, /Never tell them what to check next/);
-  assert.match(instructions, /secondaryAssessment\.regions/);
   assert.match(instructions, /Findings carry forward/);
   assert.match(instructions, /"He's still unresponsive\."/);
   assert.match(instructions, /Never say an update is not provided/);
@@ -253,6 +268,8 @@ test("debrief receives the full scenario and the transcript, not a live grade", 
   assert.match(request.instructions, /educational estimate/i);
   assert.match(request.instructions, /only considered/i);
   assert.match(request.instructions, /authoredAssumption/);
+  assert.match(request.instructions, /Medical assessment grading/);
+  assert.doesNotMatch(request.instructions, /Trauma assessment grading/);
 });
 
 test("guards reject other users and closed calls", () => {
