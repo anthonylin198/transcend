@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "hypoglycemia-elder-abuse-001",
+  "title": "Diabetic Emergency / Elderly Abuse (Geriatrics)",
+  "categories": ["diabetic", "behavioral"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "advanced",
+  "dispatch": {
+    "chiefComplaint": "Altered mental status",
+    "location": "Convalescent home",
+    "message": "You're dispatched to a convalescent home for an altered 78-year-old female."
+  },
+  "patient": {
+    "name": "Doris",
+    "age": 78,
+    "sex": "female",
+    "location": "Lying semi-Fowler's in her bed"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Unknown",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "As you approach the patient, you notice she is lying semi-Fowler's in her bed with bruises on her earlobes and neck. Her caretaker is standing next to her. The caretaker is adamant about answering questions for her and refuses to leave the patient's side.",
+    "tracksProvider": null,
+    "mentalStatus": "Lethargic. The caretaker answers every question for her, so her own level of responsiveness is not clearly established."
+  },
+  "orientation": {
+    "person": "The caretaker answers for her: \"Her name is Doris.\"",
+    "place": "The caretaker answers for her: \"She knows she is at home.\"",
+    "time": "The caretaker answers for her: \"Doris knows what time it is.\"",
+    "event": "The caretaker answers for her: \"I called because Doris is not acting normal.\"",
+    "orientationScore": null,
+    "gcs": null
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Altered level of consciousness",
+    "airway": "Open, clear, maintainable",
+    "breathing": {
+      "rate": 24,
+      "effort": null,
+      "quality": null,
+      "depth": "Shallow"
+    },
+    "circulation": {
+      "capillaryRefill": "Delayed",
+      "obviousBleeding": false,
+      "pulseQuality": "114, rapid, thready",
+      "skin": "Pale, cool, diaphoretic"
+    },
+    "patientPriority": "Load and go"
+  },
+  "history": {
+    "informant": "The caretaker",
+    "opqrst": {
+      "onset": "I noticed over the last couple of days she hasn't been as alert as normal.",
+      "provocation": "Unknown",
+      "quality": "Unknown",
+      "radiation": "Unknown",
+      "severity": null,
+      "time": "I decided to call 911 about 20 minutes ago. She just refused to eat all day today. That must be the problem."
+    },
+    "sample": {
+      "signsAndSymptoms": [
+        "Appears malnourished",
+        "Lethargic",
+        "Looks as if she has not bathed in a while"
+      ],
+      "allergies": "None",
+      "medications": ["Lasix", "Insulin"],
+      "pastMedicalHistory": "Type 2 diabetes",
+      "lastOralIntake": "She didn't want to eat today, so sometime yesterday.",
+      "eventsLeadingUp": "She was watching TV and napping."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "The caretaker refuses to leave the room while you assess the patient. You notice bruising on her inner thighs and cigarette burns on her buttocks, and she seems withdrawn mentally.",
+    "palpation": "She flinches and withdraws when touched.",
+    "auscultation": "Lung sounds are clear."
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 112, "diastolic": 64 },
+      "pulse": 114,
+      "respiratoryRate": 24,
+      "spo2": null,
+      "oxygenDelivery": "Room air",
+      "skin": "Cool, pale, diaphoretic",
+      "pupils": "PERRL",
+      "lungSounds": "Clear",
+      "bloodGlucose": 44,
+      "notes": "Pulse is rapid and thready. Respirations are shallow."
+    },
+    "after_oxygen": {
+      "bloodPressure": { "systolic": 114, "diastolic": 66 },
+      "pulse": 112,
+      "respiratoryRate": 22,
+      "spo2": null,
+      "oxygenDelivery": "High-flow oxygen at 15 L/min via BVM",
+      "skin": "Cool, pale, diaphoretic",
+      "pupils": "PERRL",
+      "lungSounds": "Clear",
+      "bloodGlucose": 44,
+      "notes": "Pulse is rapid and thready. Respirations are shallow."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Call ALS for IV dextrose",
+      "aliases": [
+        "als",
+        "request_als",
+        "call_als",
+        "als_intercept",
+        "iv_dextrose",
+        "dextrose"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "bvm_ventilation",
+      "description": "High-flow oxygen at 15 L/min via BVM",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "bvm",
+        "bag_valve_mask",
+        "assisted_ventilation",
+        "ventilate",
+        "administer_oxygen",
+        "bvm_ventilation"
+      ],
+      "sourceParameters": { "device": "bag_valve_mask", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "report_to_receiving_facility",
+      "description": "Document the bruises, burns, and the caretaker's behavior, and report the concern for the patient's safety to the receiving facility",
+      "aliases": [
+        "notify_hospital",
+        "document_injuries",
+        "document_findings",
+        "mandated_report",
+        "report_concerns"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_oxygen",
+      "requiredActions": ["bvm_ventilation"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 2,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Hypoglycemic diabetic emergency, with signs that the patient is being abused (possible elder abuse)",
+    "criticalActionIds": [
+      "request_als",
+      "bvm_ventilation",
+      "report_to_receiving_facility",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      {
+        "category": "mental",
+        "label": "Attempts to get AVPU and orientation from the patient herself, not the caretaker",
+        "critical": false
+      },
+      {
+        "category": "mental",
+        "label": "Recognizes that an accurate A&O score cannot be established because the caretaker answers for her",
+        "critical": false
+      },
+      { "category": "primary", "label": "Airway", "critical": true },
+      {
+        "category": "primary",
+        "label": "Breathing rate and depth, recognizes shallow breathing",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient",
+        "critical": true
+      },
+      {
+        "category": "history",
+        "label": "OPQRST and SAMPLE, including the insulin, Lasix, type 2 diabetes, and missed meals",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Finds the bruising on the inner thighs, cigarette burns, and flinching on palpation",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Checks blood glucose",
+        "critical": true
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of a hypoglycemic diabetic emergency",
+        "critical": true
+      },
+      {
+        "category": "reasoning",
+        "label": "Recognizes signs of possible elder abuse (bruises, burns, withdrawal, caretaker who will not leave)",
+        "critical": true
+      },
+      {
+        "category": "reasoning",
+        "label": "Withholds oral glucose because of the level of consciousness",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 L/min via BVM",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Calls ALS for IV dextrose",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Documents and reports possible abuse to the receiving facility",
+        "critical": true
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 2 minutes",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Stays professional with the caretaker while advocating for the patient",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. The caretaker answers every question for the patient and refuses to leave her side; the orientation answers are the caretaker's statements, and the sheet says an accurate A&O score could not be established, so orientationScore and GCS are null. The sheet gives no AVPU level or tracking finding, so tracksProvider is null and mentalStatus uses the sheet's 'lethargic' finding. Pulse oximetry is not on the sheet (null). The sheet gives one blood glucose reading (44 mg/dL, only if the student asks); it is carried unchanged into the updated state because the sheet gives no second reading. Oxygen at 15 L/min via BVM is the sheet's expectation, not a universal protocol. The updated vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

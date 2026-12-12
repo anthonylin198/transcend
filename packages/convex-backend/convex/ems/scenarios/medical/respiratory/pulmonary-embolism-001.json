@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "pulmonary-embolism-001",
+  "title": "Pulmonary Embolism (Respiratory Emergency)",
+  "categories": ["respiratory"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Unconscious person",
+    "location": "Private residence",
+    "message": "You're dispatched to a private residence for an unconscious 53-year-old male."
+  },
+  "patient": {
+    "name": null,
+    "age": 53,
+    "sex": "male",
+    "location": "Bedroom"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Unknown",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "The patient's wife walks you into the bedroom. As you approach, the patient is supine on the bed with pinkish-red sputum on his lips, which are cyanotic. He does not appear to be moving.",
+    "tracksProvider": false,
+    "mentalStatus": "Unresponsive. No response to verbal or painful stimuli."
+  },
+  "orientation": {
+    "person": "No response",
+    "place": "No response",
+    "time": "No response",
+    "event": "No response",
+    "orientationScore": 0,
+    "gcs": 3
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Altered level of consciousness",
+    "airway": "Pink frothy sputum in the airway. Not maintainable",
+    "breathing": {
+      "rate": 30,
+      "effort": null,
+      "quality": null,
+      "depth": "Shallow"
+    },
+    "circulation": {
+      "capillaryRefill": "Delayed, 4 seconds",
+      "obviousBleeding": false,
+      "pulseQuality": "Rapid and weak",
+      "skin": "Pale, cool, diaphoretic"
+    },
+    "patientPriority": "High priority, load and go. Treat for shock"
+  },
+  "history": {
+    "informant": "The patient's wife",
+    "opqrst": {
+      "onset": "Unknown",
+      "provocation": "Unknown",
+      "quality": "Unknown",
+      "radiation": "Unknown",
+      "severity": null,
+      "time": "10 minutes ago"
+    },
+    "sample": {
+      "signsAndSymptoms": ["Cyanosis", "Hypoxia"],
+      "allergies": "No allergies",
+      "medications": ["Joint vitamins"],
+      "pastMedicalHistory": "He had prostate surgery 4 days ago.",
+      "lastOralIntake": "Unknown",
+      "eventsLeadingUp": "I came home from work and found him like this."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "Cyanosis on the lips",
+    "palpation": null,
+    "auscultation": "Crackles"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 96, "diastolic": 60 },
+      "pulse": 116,
+      "respiratoryRate": 30,
+      "spo2": 85,
+      "oxygenDelivery": "Room air",
+      "skin": "Pale, cool, diaphoretic",
+      "pupils": "Bilaterally sluggish",
+      "lungSounds": "Crackles",
+      "notes": "Pulse is weak and thready. Spontaneous respirations are 30 and shallow, corrected to 10 per minute with BVM ventilation. Give the pulse oximetry reading only when the student asks for it or for a full set."
+    },
+    "after_ventilation": {
+      "bloodPressure": { "systolic": 90, "diastolic": 54 },
+      "pulse": 110,
+      "respiratoryRate": 28,
+      "spo2": 83,
+      "oxygenDelivery": "High-flow oxygen via BVM",
+      "skin": "Pale, cool, diaphoretic",
+      "pupils": "Bilaterally sluggish",
+      "lungSounds": "Crackles",
+      "notes": "Pulse is weak and thready. Spontaneous respirations are 28 and shallow, corrected to 10 per minute with BVM ventilation."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "suction_airway",
+      "description": "Suction the pink frothy sputum from the airway",
+      "aliases": ["suction", "suction_airway", "suctioning"],
+      "priority": "critical"
+    },
+    {
+      "id": "insert_opa",
+      "description": "Insert an oropharyngeal airway",
+      "aliases": ["opa", "oral_airway", "oropharyngeal_airway", "insert_opa"],
+      "priority": "critical"
+    },
+    {
+      "id": "bvm_ventilation",
+      "description": "Assist ventilations with high-flow oxygen by bag-valve mask",
+      "aliases": [
+        "bvm",
+        "bag_valve_mask",
+        "assisted_ventilation",
+        "ventilate",
+        "bvm_ventilation"
+      ],
+      "sourceParameters": { "device": "bag_valve_mask", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "treat_for_shock",
+      "description": "Treat for shock",
+      "aliases": ["shock", "treat_for_shock", "keep_warm", "blanket"],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_ventilation",
+      "requiredActions": ["bvm_ventilation"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored for this practice scenario. The patient continues to worsen despite ventilation. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 2,
+    "patientClassification": "Critical. Reassess while ventilating."
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Respiratory distress due to suspected pulmonary embolism",
+    "criticalActionIds": [
+      "request_als",
+      "suction_airway",
+      "insert_opa",
+      "bvm_ventilation",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      { "category": "scene", "label": "Extrication need", "critical": false },
+      {
+        "category": "mental",
+        "label": "AVPU, unresponsive",
+        "critical": true
+      },
+      {
+        "category": "mental",
+        "label": "Orientation and GCS",
+        "critical": false
+      },
+      {
+        "category": "primary",
+        "label": "Recognizes a non-maintainable airway",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Breathing rate and depth",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient",
+        "critical": true
+      },
+      {
+        "category": "history",
+        "label": "Gets OPQRST and SAMPLE from the wife",
+        "critical": false
+      },
+      {
+        "category": "history",
+        "label": "Identifies the recent prostate surgery",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Lung auscultation",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of respiratory distress with suspected pulmonary embolism",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Requests ALS",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Suctions the airway",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Inserts an OPA",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by BVM, assisted ventilations",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Treats for shock",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 2 minutes while ventilating",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Communicates with the wife",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. History is given by the patient's wife. Oxygen at 15 LPM by BVM is the authored expectation for this sheet, not a universal protocol. The worse vitals after ventilation are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

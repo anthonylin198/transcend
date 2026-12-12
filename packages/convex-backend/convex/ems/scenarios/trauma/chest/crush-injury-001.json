@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "crush-injury-001",
+  "title": "Crush Injury (Closed Hemopneumothorax)",
+  "categories": ["trauma"],
+  "assessmentType": "trauma",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Traumatic injury",
+    "location": "Local auto shop",
+    "message": "You are dispatched to a local auto shop for a traumatic injury."
+  },
+  "patient": {
+    "name": "Rudy",
+    "age": 25,
+    "sex": "male",
+    "location": "Supine on the ground next to a car in the shop's work area"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [
+      "None. The fire department on scene has stabilized the vehicle."
+    ],
+    "patientCount": 1,
+    "natureOfIllness": "Car fell on the patient",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": null,
+    "spinalPrecautionsIndicated": true
+  },
+  "generalImpression": {
+    "appearance": "As you walk into the work area of the shop, you see a 25-year-old male supine on the ground next to a car. A co-worker meets you and reports that the car fell off its jacks while the patient was working on it, crushing the patient underneath for a few minutes. Other co-workers were able to lift the car using jacks and slid the patient out from under the car using an arm drag. The co-worker states the patient remained conscious but is having trouble breathing. You note labored breathing as you approach the patient.",
+    "tracksProvider": true,
+    "mentalStatus": "Alert. The patient tracks you as you walk up. He is speaking in short sentences."
+  },
+  "orientation": {
+    "person": "Rudy",
+    "place": "At work",
+    "time": "Afternoon",
+    "event": "The car fell on me.",
+    "orientationScore": 4,
+    "gcs": 15
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Chest trauma and pain, difficulty breathing",
+    "airway": "Open, clear, maintainable",
+    "breathing": {
+      "rate": null,
+      "effort": "Labored",
+      "quality": "Rapid",
+      "depth": null
+    },
+    "circulation": {
+      "capillaryRefill": "Delayed",
+      "obviousBleeding": false,
+      "pulseQuality": "Rapid and weak",
+      "skin": "Pale, cool, clammy"
+    },
+    "patientPriority": "Load and go"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Sudden",
+      "provocation": "It hurts to breathe and move.",
+      "quality": "Sharp",
+      "radiation": "None",
+      "severity": 10,
+      "time": "Whenever they called you... maybe 10 minutes ago."
+    },
+    "sample": {
+      "signsAndSymptoms": [
+        "Pain in the right upper chest",
+        "Pain in the right arm",
+        "Difficulty breathing"
+      ],
+      "allergies": "None",
+      "medications": [],
+      "pastMedicalHistory": "None",
+      "lastOralIntake": "I had lunch... about an hour ago.",
+      "eventsLeadingUp": "I was under the car... and it fell on... my chest and arm."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": null,
+    "palpation": null,
+    "auscultation": null,
+    "regions": {
+      "head": "Nothing noted",
+      "neck": "Nothing noted",
+      "chest": "Large area of ecchymosis over the center and right chest. Subcutaneous emphysema, flail chest, and tenderness noted to the upper right chest. Diminished lung sounds on the right side, clear on the left",
+      "abdomen": "Ecchymosis and tenderness noted to the right upper quadrant",
+      "pelvis": "Nothing noted",
+      "extremities": "Minor lacerations, ecchymosis, and deformity noted to the right upper arm",
+      "back": "Diminished right lung sounds"
+    }
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 90, "diastolic": 64 },
+      "pulse": 122,
+      "respiratoryRate": 26,
+      "spo2": 94,
+      "oxygenDelivery": "Room air",
+      "skin": "Pale, cool, clammy",
+      "pupils": "PERRL",
+      "lungSounds": "Diminished on the right, clear on the left",
+      "notes": "Pulse is weak and thready. Respirations are labored. A few minor lacerations on the right upper arm, no major bleeding."
+    },
+    "after_oxygen": {
+      "bloodPressure": { "systolic": 88, "diastolic": 60 },
+      "pulse": 130,
+      "respiratoryRate": 26,
+      "spo2": 95,
+      "oxygenDelivery": "High-flow oxygen",
+      "skin": "Pale, cool, clammy",
+      "pupils": "PERRL",
+      "lungSounds": "Diminished on the right, clear on the left",
+      "notes": "Pulse is weak. Respirations are labored."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request ALS for possible needle decompression",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen at 15 LPM by non-rebreather mask",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "non_rebreather",
+        "nrb",
+        "high_flow_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "spinal_immobilization",
+      "description": "Full spinal immobilization as a precaution",
+      "aliases": [
+        "backboard",
+        "long_board",
+        "spinal_immobilization",
+        "spinal_motion_restriction",
+        "c_collar",
+        "cervical_collar",
+        "vacuum_mattress"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "treat_for_shock",
+      "description": "Treat for shock and keep the patient warm",
+      "aliases": ["shock", "treat_for_shock", "keep_warm", "blanket"],
+      "priority": "expected"
+    },
+    {
+      "id": "splint_arm",
+      "description": "Splint the right upper arm in the ambulance if time allows",
+      "aliases": ["splint", "splinting", "splint_arm", "sling_and_swathe"],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_oxygen",
+      "requiredActions": ["administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Vital signs",
+      "Interventions performed",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Closed pneumothorax from a crush injury; consider hemopneumothorax based on the amount of bruising and the blood pressure",
+    "criticalActionIds": [
+      "request_als",
+      "administer_oxygen",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      {
+        "category": "scene",
+        "label": "Scene safety, confirms the vehicle is stabilized",
+        "critical": true
+      },
+      {
+        "category": "scene",
+        "label": "Mechanism of injury and number of patients",
+        "critical": false
+      },
+      {
+        "category": "scene",
+        "label": "Recognizes the need for spinal precautions",
+        "critical": true
+      },
+      {
+        "category": "mental",
+        "label": "AVPU, orientation, and GCS",
+        "critical": false
+      },
+      {
+        "category": "primary",
+        "label": "Airway open, clear, and maintainable",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Recognizes labored, rapid breathing and short sentences",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient and the need to treat for shock",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Rapid trauma assessment, head to toe and back",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Finds the chest ecchymosis, subcutaneous emphysema, and flail segment",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Auscultates lung sounds and finds them diminished on the right",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Finds the right upper quadrant tenderness and the right arm deformity",
+        "critical": false
+      },
+      {
+        "category": "history",
+        "label": "Gets OPQRST and SAMPLE from the patient",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of closed pneumothorax, considering hemopneumothorax",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Requests ALS",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by NRB",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Full spinal immobilization as a precaution",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Treats for shock and keeps the patient warm",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Splints the right arm in the ambulance if time allows",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. The sheet lists environmental hazards as 'None' with the fire department on scene having stabilized the vehicle; that is kept as the hazards entry. Need for extrication reads 'Possibly, FD on scene to assist', so extricationRequired is null; the patient has already been slid out from under the car. The primary survey gives no breathing rate, so it is null there; the baseline vitals give 26. Time is 'Afternoon (answers appropriately)'. Baseline SpO2 is 94% on room air, corrected to 95% on oxygen; the updated state carries the oxygen value. Oxygen at 15 LPM by NRB is the authored expectation for this sheet, not a universal protocol. The updated vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

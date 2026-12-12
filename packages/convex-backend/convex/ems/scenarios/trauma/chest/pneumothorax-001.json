@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "pneumothorax-001",
+  "title": "Pneumothorax (Blunt Chest Trauma)",
+  "categories": ["trauma"],
+  "assessmentType": "trauma",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Chest pain and shortness of breath",
+    "location": "University baseball field",
+    "message": "You are dispatched to a university baseball field for an injured player with chest pain and shortness of breath."
+  },
+  "patient": {
+    "name": "Bobby",
+    "age": 20,
+    "sex": "male",
+    "location": "Sitting up in the dugout"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Blunt chest trauma",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": true
+  },
+  "generalImpression": {
+    "appearance": "Upon your arrival you are escorted to the dugout, where a player is sitting up. He appears to be in moderate to severe respiratory distress, complaining of chest pain and shortness of breath. A witness states he was in the batter's box when he was struck in the left side of the chest by a 90 mph fastball.",
+    "tracksProvider": true,
+    "mentalStatus": "Alert. He tracks you as you walk towards him."
+  },
+  "orientation": {
+    "person": "Bobby",
+    "place": "The baseball field",
+    "time": "Answers correctly",
+    "event": "I was at baseball practice.",
+    "orientationScore": 4,
+    "gcs": null
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "The left side of my chest hurts.",
+    "airway": "Open, clear",
+    "breathing": {
+      "rate": 24,
+      "effort": null,
+      "quality": null,
+      "depth": "Shallow"
+    },
+    "circulation": {
+      "capillaryRefill": "2 seconds",
+      "obviousBleeding": false,
+      "pulseQuality": "Strong and rapid",
+      "skin": "Warm, pink, diaphoretic"
+    },
+    "patientPriority": "Load and go"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Sudden",
+      "provocation": "It hurts more when I take a deep breath.",
+      "quality": "Really tight, like my lungs are being squeezed.",
+      "radiation": "None",
+      "severity": 6,
+      "time": "15 minutes ago"
+    },
+    "sample": {
+      "signsAndSymptoms": ["My chest hurts and it's hard to breathe."],
+      "allergies": "Penicillin",
+      "medications": [],
+      "pastMedicalHistory": "None",
+      "lastOralIntake": "Dinner, 2 hours ago",
+      "eventsLeadingUp": "I was hit in the chest with a baseball."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": null,
+    "palpation": null,
+    "auscultation": null,
+    "regions": {
+      "head": "Nothing noted",
+      "neck": "No JVD or tracheal shift",
+      "chest": "Bruising and tenderness over the left ribs. Diminished breath sounds on the left side",
+      "abdomen": "Nothing noted",
+      "pelvis": "Nothing noted",
+      "extremities": "Nothing noted",
+      "back": "Nothing noted"
+    }
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 96, "diastolic": 60 },
+      "pulse": 122,
+      "respiratoryRate": 24,
+      "spo2": 96,
+      "oxygenDelivery": "Room air",
+      "skin": "Pink, warm, diaphoretic",
+      "pupils": "PEARRL",
+      "lungSounds": "Slightly diminished on the left, clear on the right",
+      "notes": "SpO2 is 96% on room air. If high-flow oxygen is already on when the student first checks SpO2, report 98% on high-flow oxygen instead. Respirations are shallow."
+    },
+    "after_oxygen": {
+      "bloodPressure": { "systolic": 90, "diastolic": 50 },
+      "pulse": 112,
+      "respiratoryRate": 26,
+      "spo2": 97,
+      "oxygenDelivery": "High-flow oxygen",
+      "skin": "Pink, cool, diaphoretic",
+      "pupils": "PEARRL",
+      "lungSounds": "Diminished on the left, clear on the right",
+      "notes": "Respirations are 26 and shallow."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request ALS for possible chest decompression if needed",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen at 15 LPM by non-rebreather mask",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "non_rebreather",
+        "nrb",
+        "high_flow_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "coach_breathing",
+      "description": "Coach the patient to breathe deeper",
+      "aliases": [
+        "coach_breathing",
+        "breathe_deeper",
+        "deep_breaths",
+        "coaching"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "position_of_comfort",
+      "description": "Position the patient sitting up or in a position of comfort to help with shortness of breath",
+      "aliases": [
+        "position_of_comfort",
+        "sit_up",
+        "sitting_up",
+        "fowlers",
+        "positioning"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "monitor_breathing",
+      "description": "Monitor closely for worsening breathing and call for ALS decompression as needed",
+      "aliases": [
+        "monitor_breathing",
+        "monitor",
+        "watch_for_deterioration",
+        "monitor_lung_sounds"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_oxygen",
+      "requiredActions": ["administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Vital signs",
+      "Interventions performed",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Possible pneumothorax and rib fractures from blunt chest trauma",
+    "criticalActionIds": [
+      "request_als",
+      "administer_oxygen",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Mechanism of injury and number of patients",
+        "critical": false
+      },
+      {
+        "category": "scene",
+        "label": "Considers c-spine precautions for the mechanism",
+        "critical": false
+      },
+      {
+        "category": "mental",
+        "label": "AVPU and orientation",
+        "critical": false
+      },
+      {
+        "category": "primary",
+        "label": "Airway open and clear",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Recognizes shallow, rapid breathing at 24 per minute",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Rapid trauma assessment, head to toe and back",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Finds bruising and tenderness over the left ribs",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Auscultates lung sounds and finds them diminished on the left",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Checks the neck for JVD and tracheal shift",
+        "critical": false
+      },
+      {
+        "category": "history",
+        "label": "Gets OPQRST and SAMPLE from the patient",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of possible pneumothorax with rib fractures",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Requests ALS",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by NRB",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Coaches the patient to breathe deeper",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Positions the patient sitting up or in a position of comfort",
+        "critical": false
+      },
+      {
+        "category": "reassessment",
+        "label": "Monitors for tension pneumothorax and calls ALS for decompression as needed",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. The sheet gives no age; 20 was used for a university baseball player. The need-for-c-spine line is a handwritten 'Yes' over a crossed-out 'No'; Yes was used. The sheet gives baseline SpO2 as 98% on high-flow oxygen, or 96% on room air if oxygen was not provided; the initial state uses 96% on room air with the 98% alternative in the state notes. No GCS is given. Oxygen at 15 LPM by NRB is the authored expectation for this sheet, not a universal protocol. The updated vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

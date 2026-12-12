@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "pneumonia-001",
+  "title": "Pneumonia",
+  "categories": ["respiratory"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Unknown problem",
+    "location": "Private residence",
+    "message": "You are called to a private residence for a 64-year-old male with an unknown problem."
+  },
+  "patient": {
+    "name": "Gary",
+    "age": 64,
+    "sex": "male",
+    "location": "Sitting at the end of his bed"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Unknown",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "The patient is sitting at the end of his bed with visible shortness of breath.",
+    "tracksProvider": true,
+    "mentalStatus": "Alert"
+  },
+  "orientation": {
+    "person": "Gary",
+    "place": "I'm in my bedroom.",
+    "time": "It's late evening time.",
+    "event": "I'm having trouble breathing.",
+    "orientationScore": 4,
+    "gcs": 15
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Shortness of breath",
+    "airway": "Open, clear, maintainable",
+    "breathing": {
+      "rate": null,
+      "effort": "Labored",
+      "quality": "Rapid",
+      "depth": null
+    },
+    "circulation": {
+      "capillaryRefill": "3 seconds",
+      "obviousBleeding": false,
+      "pulseQuality": "Rapid",
+      "skin": "Flushed around the neck, hot, and moist"
+    },
+    "patientPriority": "Load and go because of the shortness of breath"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Sudden",
+      "provocation": "Sitting up makes it better.",
+      "quality": "Feels like I'm drowning when I lay back.",
+      "radiation": "Non-radiating",
+      "severity": 6,
+      "time": "About an hour. My doctor said if I couldn't catch my breath after 30 minutes, I needed to call 911."
+    },
+    "sample": {
+      "signsAndSymptoms": [
+        "Shortness of breath",
+        "Not feeling well",
+        "Cough for the last 3 days",
+        "Yellow sputum, only if the student asks about sputum or what he is coughing up"
+      ],
+      "allergies": "None",
+      "medications": ["Hypertension medication", "Antibiotics for 3 days"],
+      "pastMedicalHistory": "CHF, hypertension, influenza B",
+      "lastOralIntake": "Chicken soup at dinner, 8 hours ago",
+      "eventsLeadingUp": "I was sleeping, then I woke up and couldn't breathe."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "Nothing noted",
+    "palpation": "His chest feels sore on palpation and with deep inhalation. If they check his ankles, there is no swelling.",
+    "auscultation": "Coarse, chunky crackles in the bilateral lower lobes"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 102, "diastolic": 68 },
+      "pulse": 120,
+      "respiratoryRate": 22,
+      "spo2": null,
+      "oxygenDelivery": "Room air",
+      "skin": "Flushed, hot, moist",
+      "pupils": "PEARRL",
+      "lungSounds": "Rhonchi and crackles",
+      "notes": "Respirations are slightly shallow."
+    },
+    "after_oxygen": {
+      "bloodPressure": { "systolic": 106, "diastolic": 70 },
+      "pulse": 116,
+      "respiratoryRate": 22,
+      "spo2": null,
+      "oxygenDelivery": "High-flow oxygen by non-rebreather",
+      "skin": "Flushed, hot, moist",
+      "pupils": "PERRL",
+      "lungSounds": "Rhonchi and crackles",
+      "notes": "Respirations are slightly shallow."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "expected"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen by non-rebreather",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "nrb",
+        "non_rebreather",
+        "apply_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "position_patient",
+      "description": "Sitting upright",
+      "aliases": ["sit_upright", "fowlers", "position", "position_patient"],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_oxygen",
+      "requiredActions": ["administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. The change is small. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Pneumonia",
+    "criticalActionIds": ["administer_oxygen", "rapid_transport"],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      { "category": "scene", "label": "Requests ALS", "critical": false },
+      {
+        "category": "mental",
+        "label": "Alert, and orientation to person, place, time, and event",
+        "critical": false
+      },
+      { "category": "primary", "label": "Airway", "critical": true },
+      {
+        "category": "primary",
+        "label": "Breathing rate and effort",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient",
+        "critical": true
+      },
+      { "category": "history", "label": "OPQRST", "critical": false },
+      {
+        "category": "history",
+        "label": "SAMPLE, including the 3-day cough, sputum, and antibiotics",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Chest: observe, palpate, auscultate",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Rules out fluid overload, such as by checking the ankles",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of pneumonia",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen by non-rebreather",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Sitting upright",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Introduces self and talks to the patient",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. No pulse oximetry reading is authored. High-flow oxygen by non-rebreather is the sheet's expectation, not a universal protocol. The updated vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "right-heart-failure-001",
+  "title": "Angina Pectoris with Right-Sided Heart Failure",
+  "categories": ["cardiac"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Chest pain",
+    "location": "Private residence",
+    "message": "You're called to a private residence for a male complaining of chest pain."
+  },
+  "patient": {
+    "name": "Charlie",
+    "age": 62,
+    "sex": "male",
+    "location": "Sitting on his couch"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Chest pain",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "As you walk in, you see a 62-year-old male sitting on his couch, clutching his chest and looking worried.",
+    "tracksProvider": true,
+    "mentalStatus": "Alert"
+  },
+  "orientation": {
+    "person": "Charlie",
+    "place": "I'm at home.",
+    "time": "Answers correctly",
+    "event": "I called you because my chest hurts really bad.",
+    "orientationScore": 4,
+    "gcs": 15
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Chest pain",
+    "airway": "Open, clear, maintainable",
+    "breathing": {
+      "rate": 24,
+      "effort": null,
+      "quality": "Regular",
+      "depth": null
+    },
+    "circulation": {
+      "capillaryRefill": "Delayed",
+      "obviousBleeding": false,
+      "pulseQuality": "Rapid, weak",
+      "skin": "Pale, cool, diaphoretic"
+    },
+    "patientPriority": "High priority, load and go"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Gradual",
+      "provocation": "Nothing makes it better or worse.",
+      "quality": "My chest feels tight.",
+      "radiation": "It stays in my chest.",
+      "severity": 7,
+      "time": "Off and on since yesterday."
+    },
+    "sample": {
+      "signsAndSymptoms": [
+        "My ankles are swollen. I tried to put my slippers on, but they don't fit anymore.",
+        "I feel dizzy and kind of sleepy."
+      ],
+      "allergies": "Nothing that I know of.",
+      "medications": ["Lasix, but I ran out about a week ago."],
+      "pastMedicalHistory": "Something about my ticker failing.",
+      "lastOralIntake": "I ate oatmeal and a banana for breakfast about an hour ago.",
+      "eventsLeadingUp": "I've been home all day watching TV."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "JVD, and dependent edema around the ankles, feet, and hands",
+    "palpation": "No increase in pain on palpation",
+    "auscultation": "Fine crackles"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 158, "diastolic": 64 },
+      "pulse": 118,
+      "respiratoryRate": 24,
+      "spo2": 95,
+      "oxygenDelivery": "Room air",
+      "skin": "Pale, cool, clammy",
+      "pupils": "PERRL",
+      "lungSounds": "Fine crackles",
+      "notes": "Pulse is weak. Respirations are shallow."
+    },
+    "after_oxygen": {
+      "bloodPressure": { "systolic": 160, "diastolic": 56 },
+      "pulse": 118,
+      "respiratoryRate": 22,
+      "spo2": 97,
+      "oxygenDelivery": "High-flow oxygen by non-rebreather",
+      "skin": "Pale, cool, clammy",
+      "pupils": "PERRL",
+      "lungSounds": "Fine crackles",
+      "notes": "Pulse is weak. Respirations are shallow."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen at 15 LPM by non-rebreather",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "nrb",
+        "non_rebreather",
+        "apply_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "aspirin",
+      "description": "Aspirin 162 mg if allowed",
+      "aliases": ["aspirin", "asa", "baby_aspirin", "chewable_aspirin"],
+      "medicationChecks": ["9 rights", "DDICE"],
+      "priority": "expected"
+    },
+    {
+      "id": "treat_for_shock",
+      "description": "Treat for shock",
+      "aliases": ["shock", "treat_for_shock", "keep_warm", "blanket"],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_oxygen",
+      "requiredActions": ["administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. Only the oxygen saturation and breathing rate change. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Angina pectoris with right-sided heart failure",
+    "criticalActionIds": [
+      "request_als",
+      "administer_oxygen",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      { "category": "scene", "label": "Requests ALS", "critical": false },
+      {
+        "category": "mental",
+        "label": "Alert, and orientation to person, place, time, and event",
+        "critical": false
+      },
+      { "category": "primary", "label": "Airway", "critical": true },
+      {
+        "category": "primary",
+        "label": "Breathing rate and quality",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient",
+        "critical": true
+      },
+      {
+        "category": "history",
+        "label": "OPQRST for the chest pain",
+        "critical": true
+      },
+      {
+        "category": "history",
+        "label": "SAMPLE, including the swollen ankles and the missed Lasix",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Finds JVD and dependent edema",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of angina with right-sided heart failure",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Does not give nitroglycerin, because he has no prescription for it",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by non-rebreather",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Aspirin 162 mg if allowed, with the rights and DDICE",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Treats for shock",
+        "critical": false
+      },
+      { "category": "transport", "label": "Transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Introduces self and talks to the patient",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. The patient has no nitroglycerin prescription. Oxygen at 15 LPM by non-rebreather and aspirin if allowed are the sheet's expectations, not a universal protocol. The updated vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

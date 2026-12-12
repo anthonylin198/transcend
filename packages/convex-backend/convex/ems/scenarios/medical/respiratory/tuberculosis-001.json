@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "tuberculosis-001",
+  "title": "Tuberculosis (Respiratory Distress)",
+  "categories": ["respiratory"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Shortness of breath",
+    "location": "Homeless shelter",
+    "message": "You're called at 3 a.m. to a local homeless shelter for a 39-year-old male complaining of shortness of breath."
+  },
+  "patient": {
+    "name": "Jeff",
+    "age": 39,
+    "sex": "male",
+    "location": "Sitting at the end of a cot in the shelter"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Shortness of breath",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "He looks frail, thin, pale, and diaphoretic. He is coughing up pink sputum, sitting in the tripod position at the end of a cot.",
+    "tracksProvider": true,
+    "mentalStatus": "Alert"
+  },
+  "orientation": {
+    "person": "Jeff",
+    "place": "At the shelter",
+    "time": "Answers correctly",
+    "event": "I had them call you because it's getting harder to breathe.",
+    "orientationScore": 4,
+    "gcs": 15
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Respiratory distress",
+    "airway": "Open. He is able to cough and clear it. Maintainable",
+    "breathing": {
+      "rate": 24,
+      "effort": null,
+      "quality": null,
+      "depth": "Shallow"
+    },
+    "circulation": {
+      "capillaryRefill": "Delayed",
+      "obviousBleeding": false,
+      "pulseQuality": "110, weak",
+      "skin": "Pale, cool, diaphoretic"
+    },
+    "patientPriority": "High priority, load and go"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Gradual",
+      "provocation": "No",
+      "quality": "I feel fatigued.",
+      "radiation": "No",
+      "severity": 8,
+      "time": "I woke up coughing about 30 minutes ago."
+    },
+    "sample": {
+      "signsAndSymptoms": [
+        "Cold sweats at night",
+        "Chest pain",
+        "Coughing up pink stuff"
+      ],
+      "allergies": "None",
+      "medications": ["Isoniazid", "Rifampicin"],
+      "pastMedicalHistory": "HIV. I also use heroin.",
+      "lastOralIntake": "I have not been hungry. I ate a little something earlier.",
+      "eventsLeadingUp": "I was sleeping."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "Hemoptysis",
+    "palpation": "No pain on palpation",
+    "auscultation": "Rhonchi"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 110, "diastolic": 70 },
+      "pulse": 110,
+      "respiratoryRate": 24,
+      "spo2": 92,
+      "oxygenDelivery": "Room air",
+      "skin": "Pale, cool, diaphoretic",
+      "pupils": "PERRL",
+      "lungSounds": "Rhonchi",
+      "notes": "Pulse is bounding. Respirations are shallow."
+    },
+    "improving": {
+      "bloodPressure": { "systolic": 108, "diastolic": 72 },
+      "pulse": 108,
+      "respiratoryRate": 22,
+      "spo2": 94,
+      "oxygenDelivery": "High-flow oxygen by non-rebreather",
+      "skin": "Pale, cool, diaphoretic",
+      "pupils": "PERRL",
+      "lungSounds": "Rhonchi",
+      "notes": "Pulse is bounding. Respirations are shallow."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "n95_mask",
+      "description": "Put on an N95 respirator before patient contact",
+      "aliases": ["n95", "respirator", "n95_mask", "airborne_precautions"],
+      "priority": "critical"
+    },
+    {
+      "id": "mask_patient",
+      "description": "Consider a surgical mask for the patient",
+      "aliases": ["surgical_mask", "mask_patient", "mask_the_patient"],
+      "priority": "expected"
+    },
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "expected"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen by non-rebreather",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "nrb",
+        "non_rebreather",
+        "apply_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "position_patient",
+      "description": "Position of comfort",
+      "aliases": ["position", "position_of_comfort", "position_patient"],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "improving",
+      "requiredActions": ["administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. Improvement is not a universal clinical rule, and it does not happen just because vitals are requested again."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Respiratory distress with suspected tuberculosis",
+    "criticalActionIds": ["n95_mask", "administer_oxygen", "rapid_transport"],
+    "checklist": [
+      {
+        "category": "scene",
+        "label": "BSI, including an N95 for airborne precautions",
+        "critical": true
+      },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      { "category": "scene", "label": "ALS need", "critical": false },
+      {
+        "category": "mental",
+        "label": "Alert, and orientation to person, place, time, and event",
+        "critical": false
+      },
+      { "category": "primary", "label": "Airway", "critical": true },
+      {
+        "category": "primary",
+        "label": "Breathing rate and depth",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient",
+        "critical": true
+      },
+      { "category": "history", "label": "OPQRST", "critical": false },
+      {
+        "category": "history",
+        "label": "SAMPLE, including the medications and HIV history",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Chest: observe, palpate, auscultate",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of suspected tuberculosis",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by non-rebreather",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Surgical mask for the patient considered",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Position of comfort",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Introduces self and talks to the patient",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. The sheet gives the pulse as weak in the primary survey and bounding in the vital signs; both are kept as written. Oxygen at 15 LPM by non-rebreather is the authored expectation for this sheet, not a universal protocol. The improving patient state is an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

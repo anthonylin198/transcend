@@ -7,7 +7,8 @@
   "scripts": {
     "deploy": "npx convex deploy",
     "dev": "convex dev",
-    "setup": "convex dev --until-success"
+    "setup": "convex dev --until-success",
+    "test": "pnpm --dir ../.. exec vitest run packages/convex-backend/ems/simulation.test.ts"
   },
   "author": "",
   "license": "ISC",

@@ -15,10 +15,10 @@ export default function CallsPage() {
           EMS Calls
         </h1>
         <p className="mt-3 text-sm text-zinc-400">
-          Choose the kinds of calls you want. Everything starts selected.
+          Pick a call or start a random one.
         </p>
-        <CallSetup />
       </div>
+      <CallSetup />
     </div>
   );
 }

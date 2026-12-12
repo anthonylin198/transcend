@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "dka-002",
+  "title": "Diabetic Ketoacidosis",
+  "categories": ["diabetic", "pediatric"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Unknown medical situation",
+    "location": "Private residence",
+    "message": "You are called to a private residence for an unknown medical situation."
+  },
+  "patient": {
+    "name": null,
+    "age": 13,
+    "sex": "male",
+    "location": "Hallway"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Unknown",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "Upon arrival, you are met by a frantic mother who states she went shopping for a few hours. When she returned, she found her 13-year-old son unconscious in the hallway.",
+    "tracksProvider": false,
+    "mentalStatus": "Responds to painful stimuli only, with a slight moan"
+  },
+  "orientation": {
+    "person": "No response",
+    "place": "No response",
+    "time": "No response",
+    "event": "No response",
+    "orientationScore": 0,
+    "gcs": null
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Altered level of consciousness",
+    "airway": "Not open. Clear, no vomit. Not maintainable. If an OPA is tried, he gags and does not accept it.",
+    "breathing": {
+      "rate": 28,
+      "effort": null,
+      "quality": "Rapid",
+      "depth": "Deep"
+    },
+    "circulation": {
+      "capillaryRefill": "2 seconds",
+      "obviousBleeding": false,
+      "pulseQuality": "Rapid, thready",
+      "skin": "Hot, dry, flushed"
+    },
+    "patientPriority": "Load and go"
+  },
+  "history": {
+    "informant": "The patient's mother",
+    "opqrst": {
+      "onset": "Gradual over the last day or so.",
+      "provocation": "Unknown",
+      "quality": "Unknown",
+      "radiation": "Unknown",
+      "severity": null,
+      "time": "Unknown"
+    },
+    "sample": {
+      "signsAndSymptoms": ["He has been ill for 3 days."],
+      "allergies": "Latex",
+      "medications": ["Insulin"],
+      "pastMedicalHistory": "Diabetes, type 1",
+      "lastOralIntake": "He has been constantly eating lately, but I thought he was just growing.",
+      "eventsLeadingUp": "He's probably been eating his Halloween candy, even though he knows he's not supposed to."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "No obvious injuries. Fruity smell on his breath.",
+    "palpation": "Nothing noted",
+    "auscultation": "Clear bilaterally"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 118, "diastolic": 54 },
+      "pulse": 120,
+      "respiratoryRate": 30,
+      "spo2": null,
+      "oxygenDelivery": "Room air",
+      "skin": "Hot, dry, warm",
+      "pupils": "PERRL",
+      "lungSounds": "Clear bilaterally",
+      "bloodGlucose": 554,
+      "notes": "Pulse is thready. Respirations are deep."
+    },
+    "after_ventilation": {
+      "bloodPressure": { "systolic": 120, "diastolic": 56 },
+      "pulse": 128,
+      "respiratoryRate": 38,
+      "spo2": null,
+      "oxygenDelivery": "High-flow oxygen at 15 LPM via BVM",
+      "skin": "Hot, dry, warm",
+      "pupils": "PERRL",
+      "lungSounds": "Clear bilaterally",
+      "bloodGlucose": 554,
+      "notes": "Pulse is thready. Respirations are deep."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "open_airway",
+      "description": "Open the airway with a head-tilt chin-lift",
+      "aliases": [
+        "head_tilt_chin_lift",
+        "open_airway",
+        "head_tilt",
+        "chin_lift"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "insert_npa",
+      "description": "Insert a nasopharyngeal airway after he does not accept an OPA",
+      "aliases": [
+        "npa",
+        "nasal_airway",
+        "nasopharyngeal_airway",
+        "nasal_trumpet",
+        "insert_npa"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "bvm_ventilation",
+      "description": "High-flow oxygen at 15 LPM by bag-valve mask",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "bvm",
+        "bag_valve_mask",
+        "assisted_ventilation",
+        "ventilate",
+        "bvm_ventilation"
+      ],
+      "sourceParameters": { "device": "bag_valve_mask", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "monitor_airway",
+      "description": "Monitor the airway",
+      "aliases": ["monitor_airway", "watch_airway", "suction_ready"],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_ventilation",
+      "requiredActions": ["bvm_ventilation"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 2,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Hyperglycemia, possibly diabetic ketoacidosis (DKA)",
+    "criticalActionIds": [
+      "request_als",
+      "open_airway",
+      "insert_npa",
+      "bvm_ventilation",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      {
+        "category": "mental",
+        "label": "AVPU, responds to painful stimuli only",
+        "critical": true
+      },
+      {
+        "category": "mental",
+        "label": "Orientation (A&O x0)",
+        "critical": false
+      },
+      {
+        "category": "primary",
+        "label": "Recognizes an airway that is not open or maintainable and opens it with a head-tilt chin-lift",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Switches to an NPA when the patient gags on an OPA",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Breathing rate and depth, recognizes rapid, deep respirations",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient",
+        "critical": true
+      },
+      {
+        "category": "history",
+        "label": "Gets OPQRST and SAMPLE from the mother, including the latex allergy, insulin, and diabetes",
+        "critical": false
+      },
+      {
+        "category": "history",
+        "label": "Identifies the constant eating and the Halloween candy",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Notes the fruity odor on the breath",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Checks blood glucose",
+        "critical": true
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of hyperglycemia, possibly DKA",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Requests ALS",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by BVM",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Monitors the airway",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 2 minutes",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Communicates with the frantic mother",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. The patient's name is never given. History is given by the patient's mother. The sheet's airway line says to place an OPA, which he does not accept, then an NPA; this is modeled as the patient gagging on an OPA. The primary survey gives breathing as approximately 28 while the initial vitals give 30; both are kept as written. GCS and pulse oximetry are not on the sheet (null). Past medical history reads 'Diabetes' with a handwritten '1', transcribed as type 1. The sheet gives one blood glucose reading (554 mg/dL, only if the student asks); it is carried unchanged into the updated state because the sheet gives no second reading. Oxygen at 15 LPM by BVM is handwritten on the sheet and is its expectation, not a universal protocol. The updated vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

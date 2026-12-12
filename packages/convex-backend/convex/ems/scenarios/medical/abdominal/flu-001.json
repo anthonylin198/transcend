@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "flu-001",
+  "title": "Flu Symptoms",
+  "categories": ["abdominal"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "beginner",
+  "dispatch": {
+    "chiefComplaint": "Vomiting",
+    "location": "Private residence",
+    "message": "You're dispatched to a private residence for a 42-year-old male who is vomiting."
+  },
+  "patient": {
+    "name": "Bryce",
+    "age": 42,
+    "sex": "male",
+    "location": "Lying on his couch at home"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Nausea",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "As you approach the patient, you notice he is lying semi-Fowler's on his couch with a damp washcloth on his forehead.",
+    "tracksProvider": true,
+    "mentalStatus": "Alert"
+  },
+  "orientation": {
+    "person": "Bryce",
+    "place": "I'm at home.",
+    "time": "Answers correctly",
+    "event": "I feel sick.",
+    "orientationScore": 4,
+    "gcs": 15
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Abdominal pain and general malaise",
+    "airway": "Open, clear, maintainable",
+    "breathing": {
+      "rate": 20,
+      "effort": null,
+      "quality": "Regular",
+      "depth": "Normal"
+    },
+    "circulation": {
+      "capillaryRefill": "Normal",
+      "obviousBleeding": false,
+      "pulseQuality": "102, normal, strong",
+      "skin": "Flushed, hot, moist"
+    },
+    "patientPriority": "Load and go"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Gradual",
+      "provocation": "Nothing",
+      "quality": "I feel like I'm gonna throw up.",
+      "radiation": "I ache all over.",
+      "severity": 6,
+      "time": "I started vomiting this morning, but I've been feeling sick for 4 days now."
+    },
+    "sample": {
+      "signsAndSymptoms": [
+        "Sore throat",
+        "Diarrhea",
+        "Headache",
+        "Chills",
+        "Fever"
+      ],
+      "allergies": "Pollen",
+      "medications": ["Tylenol, two 500 mg tablets, taken 40 minutes ago"],
+      "pastMedicalHistory": "I've never had anything this bad before.",
+      "lastOralIntake": "I had soup, crackers, and 7-Up an hour ago, but I threw it up.",
+      "eventsLeadingUp": "I've just been lying on the couch, resting."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "Nothing noted",
+    "palpation": "Nothing noted",
+    "auscultation": "Lung sounds clear"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 130, "diastolic": 70 },
+      "pulse": 98,
+      "respiratoryRate": 20,
+      "spo2": 97,
+      "oxygenDelivery": "Room air",
+      "skin": "Slightly flushed, hot",
+      "pupils": "PERRL",
+      "lungSounds": "Clear bilaterally",
+      "notes": "Respirations are normal and regular."
+    },
+    "after_oxygen": {
+      "bloodPressure": { "systolic": 128, "diastolic": 70 },
+      "pulse": 98,
+      "respiratoryRate": 20,
+      "spo2": 99,
+      "oxygenDelivery": "Low-flow oxygen by nasal cannula",
+      "skin": "Flushed, hot",
+      "pupils": "PERRL",
+      "lungSounds": "Clear bilaterally",
+      "notes": "Respirations are normal and regular."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "Low-flow oxygen at 2 to 6 LPM by nasal cannula, 4 LPM on the sheet's interventions",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "nasal_cannula",
+        "cannula",
+        "low_flow_oxygen",
+        "apply_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "nasal_cannula" },
+      "priority": "critical"
+    },
+    {
+      "id": "position_patient",
+      "description": "Position of comfort",
+      "aliases": [
+        "position",
+        "position_of_comfort",
+        "semi_fowlers",
+        "position_patient"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_oxygen",
+      "requiredActions": ["administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 15,
+    "patientClassification": "Stable"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Flu-like symptoms",
+    "criticalActionIds": [
+      "request_als",
+      "administer_oxygen",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      { "category": "scene", "label": "Requests ALS", "critical": false },
+      {
+        "category": "mental",
+        "label": "Alert, and orientation to person, place, time, and event",
+        "critical": false
+      },
+      { "category": "primary", "label": "Airway", "critical": true },
+      {
+        "category": "primary",
+        "label": "Breathing rate and quality",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Determines patient priority",
+        "critical": false
+      },
+      { "category": "history", "label": "OPQRST", "critical": false },
+      {
+        "category": "history",
+        "label": "SAMPLE, including the recent Tylenol and the pollen allergy",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Auscultates lung sounds",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of flu-like symptoms",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Chooses low-flow oxygen for a stable patient",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Low-flow oxygen at 2 to 6 LPM by nasal cannula",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Position of comfort",
+        "critical": false
+      },
+      { "category": "transport", "label": "Transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 15 minutes",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Introduces self and talks to the patient",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. The primary survey gives a pulse of 102 while the initial vitals give 98; both are kept as written. The sheet marks the patient priority as load and go but classifies him as stable with reassessment every 15 minutes; the patient priority is kept as written and is not graded as critical. The primary survey lists low-flow oxygen at 2 to 6 LPM by nasal cannula and the interventions list 4 LPM; any flow in that range by nasal cannula is accepted. Low-flow oxygen by nasal cannula is the sheet's expectation, not a universal protocol. The updated vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

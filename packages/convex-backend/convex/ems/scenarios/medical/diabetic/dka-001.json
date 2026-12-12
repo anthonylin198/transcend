@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "dka-001",
+  "title": "Hyperglycemic Ketoacidosis (Diabetic Emergency)",
+  "categories": ["diabetic", "pediatric"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Altered mental status",
+    "location": "Local street fair",
+    "message": "You're called to a local street fair for an altered 14-year-old male."
+  },
+  "patient": {
+    "name": "James",
+    "age": 14,
+    "sex": "male",
+    "location": "Sitting on a bench at the street fair"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Altered level of consciousness",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "As you approach, you notice the patient is sitting on a bench holding his stomach with his eyes closed. His grandma is standing next to him.",
+    "tracksProvider": false,
+    "mentalStatus": "Responds to verbal stimuli"
+  },
+  "orientation": {
+    "person": "James",
+    "place": "I don't know.",
+    "time": "Can I have something to drink, please?",
+    "event": "I don't know, but my stomach hurts.",
+    "orientationScore": 1,
+    "gcs": 13
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Altered level of consciousness, abdominal pain",
+    "airway": "Open, clear, maintainable",
+    "breathing": {
+      "rate": 26,
+      "effort": null,
+      "quality": "26, deep respirations",
+      "depth": "Deep"
+    },
+    "circulation": {
+      "capillaryRefill": "Immediate",
+      "obviousBleeding": false,
+      "pulseQuality": "124, rapid, bounding",
+      "skin": "Pale, dry, warm"
+    },
+    "patientPriority": "Load and go"
+  },
+  "history": {
+    "informant": "The patient's grandmother",
+    "opqrst": {
+      "onset": "Gradual",
+      "provocation": "Unknown",
+      "quality": "He's been lethargic all day.",
+      "radiation": "He was complaining of a stomachache and a headache earlier today.",
+      "severity": null,
+      "time": "He became confused about 30 minutes ago, so I called 911."
+    },
+    "sample": {
+      "signsAndSymptoms": [
+        "He's been very thirsty and hungry",
+        "He's been very tired lately",
+        "He's been using the restroom a lot more than usual"
+      ],
+      "allergies": "None",
+      "medications": [],
+      "pastMedicalHistory": "This has not happened before... but he has been losing a lot of weight lately.",
+      "lastOralIntake": "He had ice cream and 3 popsicles about 45 minutes ago.",
+      "eventsLeadingUp": "We were walking around the fair when he started acting confused."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "His oral mucous membranes are dry and he is breathing very fast. No trauma noted.",
+    "palpation": "Minor abdominal tenderness on palpation",
+    "auscultation": "Clear lung sounds bilaterally"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 112, "diastolic": 60 },
+      "pulse": 124,
+      "respiratoryRate": 26,
+      "spo2": 99,
+      "oxygenDelivery": "Room air",
+      "skin": "Pale, warm, dry",
+      "pupils": "PERRL",
+      "lungSounds": "Clear",
+      "bloodGlucose": 620,
+      "notes": "Pulse is rapid and bounding. Respirations are 26 and deep."
+    },
+    "after_oxygen": {
+      "bloodPressure": { "systolic": 102, "diastolic": 60 },
+      "pulse": 126,
+      "respiratoryRate": 24,
+      "spo2": 99,
+      "oxygenDelivery": "High-flow oxygen at 15 LPM by non-rebreather",
+      "skin": "Pale, warm, dry",
+      "pupils": "PERRL",
+      "lungSounds": "Clear",
+      "bloodGlucose": 620,
+      "notes": "Pulse is rapid and bounding. Respirations are 24 and deep."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen at 15 LPM by non-rebreather",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "nrb",
+        "non_rebreather",
+        "apply_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "coach_breathing",
+      "description": "Coach the patient to breathe slower",
+      "aliases": [
+        "coach_breathing",
+        "slow_breathing",
+        "breathe_slower",
+        "calm_patient"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "position_of_comfort",
+      "description": "Position of comfort",
+      "aliases": ["position", "position_of_comfort", "position_patient"],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate prompt transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "prompt_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_oxygen",
+      "requiredActions": ["administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Hyperglycemia, potentially undiagnosed Type 1 diabetes, DKA (diabetic ketoacidosis with Kussmaul respirations)",
+    "criticalActionIds": [
+      "request_als",
+      "administer_oxygen",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      {
+        "category": "mental",
+        "label": "AVPU, responds to verbal",
+        "critical": true
+      },
+      {
+        "category": "mental",
+        "label": "Orientation (A&O x1) and GCS 13",
+        "critical": false
+      },
+      { "category": "primary", "label": "Airway", "critical": true },
+      {
+        "category": "primary",
+        "label": "Breathing rate and depth, recognizes deep, rapid (Kussmaul) respirations",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient",
+        "critical": true
+      },
+      {
+        "category": "history",
+        "label": "Gets OPQRST and SAMPLE from the grandmother",
+        "critical": false
+      },
+      {
+        "category": "history",
+        "label": "Identifies the thirst, hunger, frequent urination, weight loss, and recent sugary intake",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Observes dry mucous membranes, palpates the abdomen, auscultates lungs",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Checks blood glucose",
+        "critical": true
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of hyperglycemia, possible undiagnosed Type 1 diabetes, DKA",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Requests ALS",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by non-rebreather",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Coaches the patient to breathe slower",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Position of comfort",
+        "critical": false
+      },
+      {
+        "category": "transport",
+        "label": "Prompt transport",
+        "critical": true
+      },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Communicates with the patient and the grandmother",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. History is given by the patient's grandmother. The GCS of 13 is handwritten on the sheet. The sheet gives one blood glucose reading (620 mg/dL, only if the student asks); it is carried unchanged into the updated state because the sheet gives no second reading. Coaching the patient to breathe slower is taken from the sheet's red primary-survey text. Oxygen at 15 LPM by non-rebreather is the sheet's expectation, not a universal protocol. The updated vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}
