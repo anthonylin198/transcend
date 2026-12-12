@@ -9,6 +9,7 @@ import {
 } from "@/lib/realtime/webrtc";
 import {
   initialRealtimeState,
+  labelPendingDispatch,
   reduceRealtimeEvent,
   type RealtimeEffect,
   type ReducerState,
@@ -146,7 +147,10 @@ export function useEMSRealtime(options: {
       stateRef.current = reduced.state;
       setPhase(reduced.state.phase);
       setDrafts(
-        reduced.state.lines.filter((line) => line.status === "partial"),
+        labelPendingDispatch(
+          reduced.state.lines.filter((line) => line.status === "partial"),
+          !dispatchLabeled.current,
+        ),
       );
       applyEffects(reduced.effects);
     },

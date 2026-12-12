@@ -141,6 +141,17 @@ export function mergeTranscript<T extends { providerItemId: string }>(
   return [...saved, ...pending];
 }
 
+/** The opening narration is already shown as dispatch, so it is not a facilitator line. */
+export function labelPendingDispatch(
+  lines: TranscriptLine[],
+  dispatchPending: boolean,
+): TranscriptLine[] {
+  if (!dispatchPending) return lines;
+  return lines.map((line) =>
+    line.speaker === "facilitator" ? { ...line, roleLabel: "Dispatch" } : line,
+  );
+}
+
 function speechStarted(state: ReducerState) {
   const interrupted = new Set(state.interruptedResponses);
   if (

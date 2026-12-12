@@ -204,21 +204,31 @@ export function ActiveCall(props: { sessionId: string }) {
     );
   }
 
-  if (
-    session.status === "completed" &&
-    debrief?.debrief &&
-    isDebrief(debrief.debrief)
-  ) {
+  if (session.status === "completed" || session.status === "abandoned") {
+    const readyDebrief =
+      debrief?.debrief && isDebrief(debrief.debrief) ? debrief.debrief : null;
+    const phase =
+      session.status === "abandoned"
+        ? "abandoned"
+        : readyDebrief
+          ? "ready"
+          : debrief?.status === "failed" || session.debriefStatus === "failed"
+            ? "failed"
+            : "pending";
     return (
       <CallDebrief
-        diagnosis={session.diagnosisTitle}
-        debrief={debrief.debrief}
+        diagnosis={session.diagnosisTitle ?? session.dispatch.chiefComplaint}
+        phase={phase}
+        debrief={readyDebrief}
+        feedbackError={debrief?.error ?? actionError}
+        evaluating={finishing}
+        onEvaluate={() => void finish()}
         dispatch={session.dispatch.message}
         transcript={entries}
         usage={usage ?? null}
         retrying={retrying}
-        canRetryEvaluation={false}
-        onRetryDebrief={() => undefined}
+        canRetryEvaluation={phase === "failed"}
+        onRetryDebrief={() => void retryDebrief({ sessionId })}
         onRetryScenario={() => {
           setRetrying(true);
           void retryScenario({ sessionId })
@@ -233,54 +243,6 @@ export function ActiveCall(props: { sessionId: string }) {
             });
         }}
       />
-    );
-  }
-
-  if (session.status === "completed" || session.status === "abandoned") {
-    return (
-      <div className="mx-auto max-w-xl pt-16">
-        <h1 className="text-2xl font-semibold text-white">
-          {session.status === "completed"
-            ? "Evaluating your call"
-            : "Call left early"}
-        </h1>
-        <p className="mt-3 text-sm leading-6 text-zinc-400">
-          {session.status === "completed"
-            ? "The live session is closed. The evaluation is being written from the transcript and the recorded actions."
-            : "This call was left before it was completed. You can still evaluate the attempt."}
-        </p>
-        {debrief?.status === "failed" ? (
-          <p className="mt-4 text-sm text-zinc-300">
-            {debrief.error ?? "The evaluation failed."}
-          </p>
-        ) : null}
-        {actionError ? (
-          <p className="mt-4 text-sm text-zinc-300">{actionError}</p>
-        ) : null}
-        <div className="mt-6 flex flex-col gap-2">
-          {session.status === "abandoned" ? (
-            <button
-              type="button"
-              onClick={() => void finish()}
-              className="rounded-lg bg-white px-3 py-2.5 text-sm font-semibold text-black"
-            >
-              Evaluate this attempt
-            </button>
-          ) : null}
-          <button
-            type="button"
-            onClick={() => void retryDebrief({ sessionId })}
-            className="rounded-lg border border-zinc-700 px-3 py-2.5 text-sm text-zinc-200"
-          >
-            {debrief?.status === "failed" || session.debriefStatus === "failed"
-              ? "Try the evaluation again"
-              : "Check again"}
-          </button>
-          <Link href="/calls" className="text-sm text-zinc-500">
-            Back to EMS Calls
-          </Link>
-        </div>
-      </div>
     );
   }
 

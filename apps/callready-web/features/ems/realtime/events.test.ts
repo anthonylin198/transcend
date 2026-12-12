@@ -4,8 +4,10 @@ import { CALL_TYPES } from "../../../lib/callTypes.ts";
 import { readFileSync } from "node:fs";
 import {
   initialRealtimeState,
+  labelPendingDispatch,
   mergeTranscript,
   reduceRealtimeEvent,
+  type TranscriptLine,
 } from "./events.ts";
 
 test("final transcripts are stored once and late deltas are ignored", () => {
@@ -139,6 +141,23 @@ test("saved messages replace partial drafts with the same id", () => {
   assert.equal(
     merged[1] && "content" in merged[1] ? merged[1].content : "",
     "still talking",
+  );
+});
+
+test("the spoken dispatch stays labeled while it is still streaming", () => {
+  const partial: TranscriptLine = {
+    providerItemId: "msg-1",
+    speaker: "facilitator",
+    roleLabel: "Facilitator",
+    content: "You are called to a local grocery store",
+    interrupted: false,
+    status: "partial",
+    source: "output_transcript",
+  };
+  assert.equal(labelPendingDispatch([partial], true)[0]?.roleLabel, "Dispatch");
+  assert.equal(
+    labelPendingDispatch([partial], false)[0]?.roleLabel,
+    "Facilitator",
   );
 });
 
