@@ -71,6 +71,7 @@ import type * as lib_currentProfile from "../lib/currentProfile.js";
 import type * as lib_dateKey from "../lib/dateKey.js";
 import type * as lib_friendships from "../lib/friendships.js";
 import type * as lib_macros from "../lib/macros.js";
+import type * as lib_passwordCrypto from "../lib/passwordCrypto.js";
 import type * as lib_stepChallenge from "../lib/stepChallenge.js";
 import type * as lib_wod from "../lib/wod.js";
 import type * as liftMaxes_deleteLiftMax from "../liftMaxes/deleteLiftMax.js";
@@ -188,6 +189,7 @@ declare const fullApi: ApiFromModules<{
   "lib/dateKey": typeof lib_dateKey;
   "lib/friendships": typeof lib_friendships;
   "lib/macros": typeof lib_macros;
+  "lib/passwordCrypto": typeof lib_passwordCrypto;
   "lib/stepChallenge": typeof lib_stepChallenge;
   "lib/wod": typeof lib_wod;
   "liftMaxes/deleteLiftMax": typeof liftMaxes_deleteLiftMax;
