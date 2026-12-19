@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "febrile-seizure-001",
+  "title": "Febrile Seizure (Peds)",
+  "categories": ["pediatric", "neurological"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Seizure activity",
+    "location": "Day care center",
+    "message": "You're called to a day care center for a 16-month-old male who had witnessed seizure activity."
+  },
+  "patient": {
+    "name": null,
+    "age": 1,
+    "sex": "male",
+    "location": "Wrapped in a blanket in the babysitter's arms at the day care center"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Unknown",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "Pediatric Assessment Triangle. Appearance: the patient appears weak, wrapped in a blanket and withdrawn in the babysitter's arms. Work of breathing: tachypnea, with nasal flaring. Skin: flushed.",
+    "tracksProvider": true,
+    "mentalStatus": "The boy looks up at you when you speak to him."
+  },
+  "orientation": {
+    "person": "No response",
+    "place": "No response",
+    "time": "No response",
+    "event": "No response",
+    "orientationScore": 0,
+    "gcs": null
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Altered level of consciousness, possible seizure",
+    "airway": "Open, clear, maintainable",
+    "breathing": {
+      "rate": 46,
+      "effort": "Nasal flaring",
+      "quality": "Rapid",
+      "depth": null
+    },
+    "circulation": {
+      "capillaryRefill": "Delayed, 3 seconds",
+      "obviousBleeding": false,
+      "pulseQuality": "Tachycardic, bounding",
+      "skin": "Flushed, hot, dry"
+    },
+    "patientPriority": "Load and go"
+  },
+  "history": {
+    "informant": "The daycare worker",
+    "opqrst": {
+      "onset": "The seizure came on sudden, but he's had the flu for a couple days now.",
+      "provocation": "Nothing",
+      "quality": "Unknown",
+      "radiation": "Unknown",
+      "severity": null,
+      "time": "He shook uncontrollably for about a minute, and it started 15 minutes ago."
+    },
+    "sample": {
+      "signsAndSymptoms": [
+        "Sunken eyes",
+        "Lethargic",
+        "Fussy, but no tears",
+        "Dry mucous membranes in the mouth"
+      ],
+      "allergies": "None",
+      "medications": [],
+      "pastMedicalHistory": "His mom took him to the hospital a few days ago for the flu.",
+      "lastOralIntake": "He hasn't wanted to eat and drink much since yesterday.",
+      "eventsLeadingUp": "He didn't want to play today, so he was just lying down napping."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "Minimal interaction",
+    "palpation": "Skin is hot to the touch.",
+    "auscultation": "Clear"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 64, "diastolic": null },
+      "pulse": 144,
+      "respiratoryRate": 46,
+      "spo2": 98,
+      "oxygenDelivery": "Room air",
+      "skin": "Flushed, hot, dry",
+      "pupils": "PERRL",
+      "lungSounds": "Clear",
+      "notes": "Blood pressure is 64 systolic only. Pulse is bounding."
+    },
+    "improving": {
+      "bloodPressure": { "systolic": 66, "diastolic": null },
+      "pulse": 140,
+      "respiratoryRate": 44,
+      "spo2": 98,
+      "oxygenDelivery": "High-flow oxygen at 15 LPM by non-rebreather if accepted, otherwise blow-by oxygen",
+      "skin": "Flushed, hot, dry",
+      "pupils": "PERRL",
+      "lungSounds": "Clear",
+      "notes": "Blood pressure is 66 systolic only. Pulse is bounding."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen at 15 LPM by non-rebreather if he accepts it; if not, blow-by oxygen",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "nrb",
+        "non_rebreather",
+        "blow_by",
+        "blow_by_oxygen",
+        "apply_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "remove_excess_clothing",
+      "description": "Remove the blanket and excess clothing",
+      "aliases": [
+        "remove_blanket",
+        "remove_clothing",
+        "remove_excess_clothing",
+        "cool_patient",
+        "unwrap"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "position_of_comfort",
+      "description": "Position of comfort for transport",
+      "aliases": ["position", "position_of_comfort", "position_patient"],
+      "priority": "expected"
+    },
+    {
+      "id": "observe_for_seizures",
+      "description": "Observe for secondary seizures",
+      "aliases": [
+        "observe_for_seizures",
+        "seizure_precautions",
+        "monitor_for_seizures",
+        "watch_for_seizures"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate prompt transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "prompt_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "improving",
+      "requiredActions": ["administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Possible febrile seizure due to a high temperature",
+    "criticalActionIds": [
+      "request_als",
+      "administer_oxygen",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      {
+        "category": "primary",
+        "label": "Pediatric Assessment Triangle: appearance, work of breathing, skin",
+        "critical": true
+      },
+      {
+        "category": "mental",
+        "label": "Age-appropriate mental status assessment",
+        "critical": false
+      },
+      { "category": "primary", "label": "Airway", "critical": true },
+      {
+        "category": "primary",
+        "label": "Breathing rate, recognizes tachypnea with nasal flaring",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill, recognizes the delayed refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient",
+        "critical": true
+      },
+      {
+        "category": "history",
+        "label": "Gets OPQRST and SAMPLE from the daycare worker, including the seizure duration and the recent flu",
+        "critical": false
+      },
+      {
+        "category": "history",
+        "label": "Identifies signs of dehydration: sunken eyes, no tears, dry mucous membranes, poor intake",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Secondary assessment, notes hot skin",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of a possible febrile seizure due to a high temperature",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Requests ALS",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by non-rebreather if accepted, otherwise blow-by",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Removes the blanket and excess clothing",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Observes for secondary seizures",
+        "critical": false
+      },
+      {
+        "category": "transport",
+        "label": "Prompt transport in a position of comfort",
+        "critical": true
+      },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Communicates with the daycare worker and babysitter, and keeps the child calm",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. The patient is 16 months old; age is entered as 1 because the schema uses years. His name is never given. History is given by the daycare worker; the babysitter is holding him. Orientation questions are 'Unable to answer' on the sheet, entered as No response, and the sheet's A&O x0 is kept. GCS and a temperature reading are not on the sheet. Blood pressure is given as systolic only, so diastolic is null. Oxygen at 15 LPM by non-rebreather if accepted, otherwise blow-by, is the sheet's expectation, not a universal protocol. The updated vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

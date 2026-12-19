@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "appendicitis-001",
+  "title": "Appendicitis (Acute Abdomen)",
+  "categories": ["abdominal"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Stomach pain",
+    "location": "Starbucks",
+    "message": "You're called to a Starbucks for a 50-year-old male complaining of stomach pains."
+  },
+  "patient": {
+    "name": "Dennis",
+    "age": 50,
+    "sex": "male",
+    "location": "Sitting in a chair inside the Starbucks"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Abdominal pains",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "As you approach the patient, you notice he is doubled over in a chair, holding his abdominal region.",
+    "tracksProvider": false,
+    "mentalStatus": "Responds to verbal stimuli"
+  },
+  "orientation": {
+    "person": "Dennis",
+    "place": "I'm at Starbucks.",
+    "time": "Answers correctly",
+    "event": "I called you because my stomach is killing me.",
+    "orientationScore": 4,
+    "gcs": 14
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Abdominal pains",
+    "airway": "Open, clear, maintainable",
+    "breathing": {
+      "rate": 22,
+      "effort": null,
+      "quality": "Regular",
+      "depth": "Normal"
+    },
+    "circulation": {
+      "capillaryRefill": "Immediate",
+      "obviousBleeding": false,
+      "pulseQuality": "116, rapid, irregular",
+      "skin": "Hot, dry, flushed"
+    },
+    "patientPriority": "Load and go"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Gradual",
+      "provocation": "It hurts when I stop holding pressure on it.",
+      "quality": "It started as a dull pain, but now it's a very sharp pain.",
+      "radiation": "It goes to my belly button area, but mostly it's in my lower right stomach.",
+      "severity": 8,
+      "time": "It started about 2 days ago."
+    },
+    "sample": {
+      "signsAndSymptoms": ["Nausea and vomiting", "Low-grade fever for 1 day"],
+      "allergies": "None",
+      "medications": [
+        "Heparin, a blood thinner",
+        "Metoprolol, which lowers blood pressure and slows the heart rate"
+      ],
+      "pastMedicalHistory": "Hypertension and atrial fibrillation",
+      "lastOralIntake": "I just had tea and a cookie 25 minutes ago.",
+      "eventsLeadingUp": "I was just sitting here at Starbucks."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "Nothing obvious",
+    "palpation": "Rebound tenderness in the right lower quadrant (Blumberg's sign)",
+    "auscultation": "Nothing noted"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 144, "diastolic": 92 },
+      "pulse": 116,
+      "respiratoryRate": 22,
+      "spo2": 100,
+      "oxygenDelivery": "Room air",
+      "skin": "Hot, dry, flushed",
+      "pupils": "PERRL",
+      "lungSounds": "Clear",
+      "notes": "Pulse is tachycardic and irregular. Respirations are regular."
+    },
+    "after_oxygen": {
+      "bloodPressure": { "systolic": 148, "diastolic": 96 },
+      "pulse": 118,
+      "respiratoryRate": 22,
+      "spo2": 100,
+      "oxygenDelivery": "High-flow oxygen by non-rebreather",
+      "skin": "Hot, dry, flushed",
+      "pupils": "PERRL",
+      "lungSounds": "Clear",
+      "notes": "Pulse is tachycardic and irregular. Respirations are regular."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen at 15 LPM by non-rebreather",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "nrb",
+        "non_rebreather",
+        "apply_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "vomit_bag",
+      "description": "Supply a vomit bag",
+      "aliases": ["vomit_bag", "emesis_bag", "emesis_basin"],
+      "priority": "expected"
+    },
+    {
+      "id": "suction_airway",
+      "description": "Suction as needed",
+      "aliases": ["suction", "suction_airway", "suctioning"],
+      "priority": "expected"
+    },
+    {
+      "id": "position_patient",
+      "description": "Transport in a position of comfort",
+      "aliases": ["position", "position_of_comfort", "position_patient"],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_oxygen",
+      "requiredActions": ["administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Possible appendicitis (acute abdomen)",
+    "criticalActionIds": [
+      "request_als",
+      "administer_oxygen",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      { "category": "scene", "label": "Requests ALS", "critical": false },
+      {
+        "category": "mental",
+        "label": "AVPU: responds to verbal, and orientation",
+        "critical": false
+      },
+      { "category": "primary", "label": "Airway", "critical": true },
+      {
+        "category": "primary",
+        "label": "Breathing rate and quality",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient",
+        "critical": true
+      },
+      { "category": "history", "label": "OPQRST", "critical": false },
+      {
+        "category": "history",
+        "label": "SAMPLE, including the blood thinner, metoprolol, and atrial fibrillation",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Abdomen: palpates and finds right lower quadrant rebound tenderness",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of possible appendicitis (acute abdomen)",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by non-rebreather",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Supplies a vomit bag and suctions as needed",
+        "critical": false
+      },
+      {
+        "category": "transport",
+        "label": "Rapid transport in a position of comfort",
+        "critical": true
+      },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Introduces self and talks to the patient",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. The sheet records A&O x4 with GCS 14 while he responds to verbal stimuli; both are kept as written. The explanations of heparin and metoprolol are the sheet's teaching notes and are kept so the patient can explain his medications if asked. The sheet's palpation line starts with the DR GERM mnemonic, which is dropped. Pulse oximetry is 100% in both columns; the initial reading is treated as room air. Oxygen at 15 LPM by non-rebreather is the sheet's expectation, not a universal protocol. The updated vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

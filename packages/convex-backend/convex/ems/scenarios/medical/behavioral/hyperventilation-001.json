@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "hyperventilation-001",
+  "title": "Hyperventilation Syndrome (Anxiety Attack)",
+  "categories": ["respiratory", "behavioral"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "beginner",
+  "dispatch": {
+    "chiefComplaint": "Difficulty breathing",
+    "location": "Private residence",
+    "message": "You're called to a private residence for a 29-year-old male having difficulty breathing."
+  },
+  "patient": {
+    "name": "Mike",
+    "age": 29,
+    "sex": "male",
+    "location": "Sitting up on a couch"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Difficulty breathing",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "As you walk in, you notice a male sitting up on a couch, clutching his chest. He appears to be having involuntary muscle contractions in his hands and feet. His skin appears slightly flushed.",
+    "tracksProvider": true,
+    "mentalStatus": "Alert"
+  },
+  "orientation": {
+    "person": "Mike",
+    "place": "In my house.",
+    "time": "Answers correctly",
+    "event": "I can't breathe.",
+    "orientationScore": 4,
+    "gcs": 15
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Shortness of breath",
+    "airway": "Open, clear, maintainable",
+    "breathing": {
+      "rate": 34,
+      "effort": null,
+      "quality": null,
+      "depth": "Normal tidal volume"
+    },
+    "circulation": {
+      "capillaryRefill": "Less than 2 seconds",
+      "obviousBleeding": false,
+      "pulseQuality": "Rapid and bounding",
+      "skin": "Flushed, dry, warm"
+    },
+    "patientPriority": "Load and go because of the shortness of breath"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Sudden",
+      "provocation": "Nothing",
+      "quality": "I just can't catch my breath!",
+      "radiation": "My fingers are cramping.",
+      "severity": 8,
+      "time": "20 minutes"
+    },
+    "sample": {
+      "signsAndSymptoms": ["Carpopedal spasms"],
+      "allergies": "None",
+      "medications": [],
+      "pastMedicalHistory": "I get anxious sometimes.",
+      "lastOralIntake": "I ate a sandwich 2 hours ago.",
+      "eventsLeadingUp": "I was reading my ex-girlfriend's Facebook page and found out that she got the one position open at the job I have been fighting for months to get. She knew I wanted that job!"
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "Nothing noted on the chest",
+    "palpation": "Nothing noted",
+    "auscultation": "Clear lung sounds"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 140, "diastolic": 92 },
+      "pulse": 122,
+      "respiratoryRate": 34,
+      "spo2": 98,
+      "oxygenDelivery": "Room air",
+      "skin": "Flushed, dry, warm",
+      "pupils": "PERRL",
+      "lungSounds": "Clear",
+      "notes": "Pulse is strong and regular. Respirations have normal tidal volume."
+    },
+    "calming": {
+      "bloodPressure": { "systolic": 130, "diastolic": 88 },
+      "pulse": 120,
+      "respiratoryRate": 26,
+      "spo2": 99,
+      "oxygenDelivery": "Oxygen by non-rebreather",
+      "skin": "Improving",
+      "pupils": "PERRL",
+      "lungSounds": "Clear",
+      "notes": "Pulse is strong and regular. Respirations have normal tidal volume and are still high."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "expected"
+    },
+    {
+      "id": "coach_breathing",
+      "description": "Coach the patient to slow his breathing",
+      "aliases": [
+        "coach_breathing",
+        "slow_breathing",
+        "respiration_coaching",
+        "breathe_with_me"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen at 15 LPM by non-rebreather",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "nrb",
+        "non_rebreather",
+        "apply_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "emotional_support",
+      "description": "Emotional support",
+      "aliases": [
+        "reassure",
+        "calm_patient",
+        "emotional_support",
+        "reassurance"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "calming",
+      "requiredActions": ["coach_breathing", "administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. Respirations improve but are still high. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Respirations are still high"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Hyperventilation syndrome due to anxiety",
+    "criticalActionIds": [
+      "coach_breathing",
+      "administer_oxygen",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      { "category": "scene", "label": "Requests ALS", "critical": false },
+      {
+        "category": "mental",
+        "label": "Alert, and orientation to person, place, time, and event",
+        "critical": false
+      },
+      { "category": "primary", "label": "Airway", "critical": true },
+      {
+        "category": "primary",
+        "label": "Breathing rate and tidal volume",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient",
+        "critical": false
+      },
+      { "category": "history", "label": "OPQRST", "critical": false },
+      {
+        "category": "history",
+        "label": "SAMPLE, including the events that set it off",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Notes the carpopedal spasms",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Chest: observe, palpate, auscultate",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of hyperventilation syndrome or anxiety",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Coaches him to slow his breathing",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen by non-rebreather",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Emotional support",
+        "critical": false
+      },
+      { "category": "transport", "label": "Transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Calm, reassuring communication with the patient",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. High-flow oxygen by non-rebreather is the sheet's expectation, not a universal protocol. The calming state is an authored simulation assumption and needs both breathing coaching and oxygen. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

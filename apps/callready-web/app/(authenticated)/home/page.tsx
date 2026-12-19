@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EmptySessions } from "@/components/home/EmptySessions";
+import { SessionList } from "@/features/ems/components/SessionList";
 import {
   AmbulanceIcon,
   ArrowUpRightIcon,
@@ -72,7 +72,7 @@ export default function HomePage() {
           </Link>
         </div>
         <div className="mt-4">
-          <EmptySessions />
+          <SessionList limit={3} />
         </div>
       </div>
 

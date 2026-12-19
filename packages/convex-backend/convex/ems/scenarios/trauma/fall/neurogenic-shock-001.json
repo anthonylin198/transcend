@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "neurogenic-shock-001",
+  "title": "Fall with Neurogenic Shock (Trauma)",
+  "categories": ["trauma"],
+  "assessmentType": "trauma",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Fall from a ladder",
+    "location": "Private residence",
+    "message": "You're called to a private residence for a 67-year-old male who fell off a ladder. The patient is located on the side of his house."
+  },
+  "patient": {
+    "name": null,
+    "age": 67,
+    "sex": "male",
+    "location": "Side of the house, next to a ladder"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Fall",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": true,
+    "spinalPrecautionsIndicated": true
+  },
+  "generalImpression": {
+    "appearance": "As you approach, the patient is lying supine next to a ladder with his left leg entangled in Christmas lights.",
+    "tracksProvider": false,
+    "mentalStatus": "Unresponsive. No response to verbal or painful stimuli."
+  },
+  "orientation": {
+    "person": "No response",
+    "place": "No response",
+    "time": "No response",
+    "event": "No response",
+    "orientationScore": 0,
+    "gcs": 3
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Altered level of consciousness, unresponsive. Multi-system trauma",
+    "airway": "You see vomit. Not maintainable",
+    "breathing": {
+      "rate": 8,
+      "effort": "Labored",
+      "quality": null,
+      "depth": "Shallow"
+    },
+    "circulation": {
+      "capillaryRefill": "Delayed, 4 seconds",
+      "obviousBleeding": false,
+      "pulseQuality": "Bradycardic",
+      "skin": "Head: pale, cool, diaphoretic. Neck down: pink, warm, dry"
+    },
+    "patientPriority": "High priority, load and go. Treat for shock"
+  },
+  "history": {
+    "informant": "The patient's family",
+    "opqrst": {
+      "onset": "Sudden",
+      "provocation": "Unknown",
+      "quality": "Unknown",
+      "radiation": "Unknown",
+      "severity": null,
+      "time": "Unknown"
+    },
+    "sample": {
+      "signsAndSymptoms": ["Unresponsive"],
+      "allergies": "No allergies",
+      "medications": ["Blood pressure medicine"],
+      "pastMedicalHistory": "Hypertension",
+      "lastOralIntake": "Lunch, about an hour ago",
+      "eventsLeadingUp": "He was hanging Christmas lights."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": null,
+    "palpation": null,
+    "auscultation": null,
+    "regions": {
+      "head": "Laceration to the right temporal area",
+      "neck": "Step-off",
+      "chest": "Nothing noted",
+      "abdomen": "Nothing noted",
+      "pelvis": "Incontinence",
+      "lowerExtremities": "Deformity to the right lower leg. PMSC: pulse irregular, capillary refill delayed",
+      "upperExtremities": "Contusion and crepitus to the right wrist. PMSC: pulse irregular, capillary refill delayed",
+      "back": "Incontinence"
+    }
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 82, "diastolic": 56 },
+      "pulse": 58,
+      "respiratoryRate": 8,
+      "spo2": null,
+      "oxygenDelivery": "Room air",
+      "skin": "Warm, dry",
+      "pupils": "Equal, sluggish",
+      "lungSounds": "Clear",
+      "notes": "Pulse is irregular and weak. Respirations are 8, shallow and labored. Capillary refill is delayed."
+    },
+    "after_ventilation": {
+      "bloodPressure": { "systolic": 80, "diastolic": 56 },
+      "pulse": 54,
+      "respiratoryRate": 10,
+      "spo2": null,
+      "oxygenDelivery": "High-flow oxygen via BVM",
+      "skin": "Warm, dry",
+      "pupils": "Equal, sluggish",
+      "lungSounds": "Clear",
+      "notes": "Pulse is irregular and weak. Ventilated at 10 to 12 per minute by BVM. Capillary refill is delayed."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "manual_cspine",
+      "description": "Manual cervical spine stabilization",
+      "aliases": [
+        "c_spine",
+        "manual_stabilization",
+        "hold_c_spine",
+        "manual_cspine"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "suction_airway",
+      "description": "Suction the vomit from the airway",
+      "aliases": ["suction", "suction_airway", "suctioning"],
+      "priority": "critical"
+    },
+    {
+      "id": "insert_opa",
+      "description": "Insert an oropharyngeal airway",
+      "aliases": ["opa", "oral_airway", "oropharyngeal_airway", "insert_opa"],
+      "priority": "critical"
+    },
+    {
+      "id": "bvm_ventilation",
+      "description": "Assist ventilations with high-flow oxygen by bag-valve mask",
+      "aliases": [
+        "bvm",
+        "bag_valve_mask",
+        "assisted_ventilation",
+        "ventilate",
+        "bvm_ventilation"
+      ],
+      "sourceParameters": { "device": "bag_valve_mask", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "cervical_collar",
+      "description": "Place a cervical collar",
+      "aliases": ["c_collar", "collar", "cervical_collar"],
+      "priority": "critical"
+    },
+    {
+      "id": "spinal_immobilization",
+      "description": "Full spinal immobilization",
+      "aliases": [
+        "backboard",
+        "long_board",
+        "spinal_immobilization",
+        "spinal_motion_restriction",
+        "vacuum_mattress"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "treat_for_shock",
+      "description": "Treat for shock and keep the patient warm",
+      "aliases": ["shock", "treat_for_shock", "keep_warm", "blanket"],
+      "priority": "expected"
+    },
+    {
+      "id": "splint_fractures",
+      "description": "Splint the leg and wrist fractures in the ambulance if time allows",
+      "aliases": ["splint", "splinting", "splint_fractures", "traction_splint"],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_ventilation",
+      "requiredActions": ["bvm_ventilation"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored for this practice scenario. The patient stays hypotensive and bradycardic despite ventilation. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 2,
+    "patientClassification": "Critical. Reassess while ventilating by BVM."
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found, including mechanism of injury",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Neurogenic shock with altered level of consciousness after a fall",
+    "criticalActionIds": [
+      "manual_cspine",
+      "request_als",
+      "suction_airway",
+      "insert_opa",
+      "bvm_ventilation",
+      "cervical_collar",
+      "spinal_immobilization",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Mechanism of injury and number of patients",
+        "critical": false
+      },
+      {
+        "category": "scene",
+        "label": "Recognizes the need for spinal precautions",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Manual c-spine stabilization at patient contact",
+        "critical": true
+      },
+      {
+        "category": "mental",
+        "label": "AVPU, unresponsive",
+        "critical": true
+      },
+      {
+        "category": "mental",
+        "label": "Orientation and GCS",
+        "critical": false
+      },
+      {
+        "category": "primary",
+        "label": "Recognizes a non-maintainable airway",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Breathing rate, depth, and effort",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin above and below the injury, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Rapid trauma assessment, head to toe and back",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Finds the neck step-off",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Checks PMSC in all extremities",
+        "critical": false
+      },
+      {
+        "category": "history",
+        "label": "Gets OPQRST and SAMPLE from the family",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of neurogenic shock",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Requests ALS",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Suctions the airway",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Inserts an OPA",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by BVM, assisted ventilations",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Cervical collar and full spinal immobilization",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Treats for shock and keeps the patient warm",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Splints fractures in the ambulance if time allows",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 2 minutes while ventilating",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Communicates with the family",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. The sheet lists the head laceration as the 'tight' temporal area, read here as right. History is given by the family. No SpO2 reading is authored. Oxygen at 15 LPM by BVM is the authored expectation for this sheet, not a universal protocol. The vitals after ventilation are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

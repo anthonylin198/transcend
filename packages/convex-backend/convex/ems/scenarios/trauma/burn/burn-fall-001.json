@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "burn-fall-001",
+  "title": "Burn with Fall",
+  "categories": ["trauma"],
+  "assessmentType": "trauma",
+  "providerLevel": "BLS",
+  "difficulty": "advanced",
+  "dispatch": {
+    "chiefComplaint": "House fire, patient with possible traumatic injury",
+    "location": "House fire",
+    "message": "You are dispatched to a house fire for a burn patient with possible traumatic injury."
+  },
+  "patient": {
+    "name": null,
+    "age": 28,
+    "sex": "male",
+    "location": "Supine on the grass, moved away from the burning house by the fire department"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [
+      "House fire. You are staged at a safe distance until FD clears you into the scene"
+    ],
+    "patientCount": 1,
+    "natureOfIllness": "Thermal burn and fall from a second-story window",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": true
+  },
+  "generalImpression": {
+    "appearance": "FD reports your patient fell from a second-story window while attempting to escape the fire. As you approach, you see a 28-year-old male supine on the grass with minimal movement and rapid chest rise and fall. His shirt has obvious scorching.",
+    "tracksProvider": false,
+    "mentalStatus": "Responds to painful stimuli only. No response to alert or verbal checks; withdraws and moans to pain."
+  },
+  "orientation": {
+    "person": "Only moans",
+    "place": "Only moans",
+    "time": "Only moans",
+    "event": "Only moans",
+    "orientationScore": 0,
+    "gcs": null
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Altered level of consciousness and burns",
+    "airway": "Clear, not maintainable",
+    "breathing": {
+      "rate": null,
+      "effort": null,
+      "quality": "Rapid",
+      "depth": "Shallow"
+    },
+    "circulation": {
+      "capillaryRefill": "Delayed",
+      "obviousBleeding": true,
+      "pulseQuality": "Rapid and weak",
+      "skin": "Pale, cool, clammy"
+    },
+    "patientPriority": "Load and go"
+  },
+  "history": {
+    "informant": "The fire department crew on scene (the patient only moans)",
+    "opqrst": {
+      "onset": "Sudden",
+      "provocation": "Unknown",
+      "quality": "Unknown",
+      "radiation": "Unknown",
+      "severity": null,
+      "time": "Approximately 6 minutes ago"
+    },
+    "sample": {
+      "signsAndSymptoms": ["Unknown"],
+      "allergies": "Unknown",
+      "medications": ["Unknown"],
+      "pastMedicalHistory": "Unknown",
+      "lastOralIntake": "Unknown",
+      "eventsLeadingUp": "House fire. He fell from a second-story window while attempting to escape."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": null,
+    "palpation": null,
+    "auscultation": null,
+    "regions": {
+      "head": "Soot around the lips, singed nose hairs",
+      "neck": "Nothing noted",
+      "chest": "2nd and 3rd degree burns on the right chest",
+      "abdomen": "2nd and 3rd degree burns on the right abdomen",
+      "pelvis": "Nothing noted",
+      "extremities": "Burns on both hands and forearms. Open fractures of both lower legs and ankles with minor bleeding",
+      "back": "2nd and 3rd degree burns on the right flank and back"
+    }
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 102, "diastolic": 62 },
+      "pulse": 122,
+      "respiratoryRate": 26,
+      "spo2": 92,
+      "oxygenDelivery": "Room air",
+      "skin": "Pale, cool, clammy",
+      "pupils": "Equal bilaterally",
+      "lungSounds": "Moderate wheezing in all fields and minor stridor",
+      "notes": "Pulse is weak. Respirations are shallow. Minor bleeding from both lower legs. SpO2 rises to 94% once ventilated with a BVM."
+    },
+    "after_ventilation": {
+      "bloodPressure": { "systolic": 94, "diastolic": 60 },
+      "pulse": 130,
+      "respiratoryRate": 24,
+      "spo2": 94,
+      "oxygenDelivery": "High-flow oxygen at 15 LPM by BVM",
+      "skin": "Pale, cool, clammy",
+      "pupils": "Equal bilaterally",
+      "lungSounds": "Increasing wheezing and stridor",
+      "notes": "Pulse is weak. Respirations are shallow."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "manual_cspine",
+      "description": "Manual cervical spine stabilization",
+      "aliases": [
+        "c_spine",
+        "manual_stabilization",
+        "hold_c_spine",
+        "manual_cspine"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "insert_opa",
+      "description": "Insert an oropharyngeal airway",
+      "aliases": ["opa", "oral_airway", "oropharyngeal_airway", "insert_opa"],
+      "priority": "critical"
+    },
+    {
+      "id": "bvm_ventilation",
+      "description": "Ventilate with high-flow oxygen at 15 LPM by bag-valve mask",
+      "aliases": [
+        "bvm",
+        "bag_valve_mask",
+        "assisted_ventilation",
+        "ventilate",
+        "bvm_ventilation"
+      ],
+      "sourceParameters": { "device": "bag_valve_mask", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "burn_dressing",
+      "description": "Moist sterile flush or dressing to stop the burning process if needed, then dry sterile dressings on the burns",
+      "aliases": [
+        "burn_dressing",
+        "dry_sterile_dressing",
+        "sterile_flush",
+        "cool_burns",
+        "stop_burning_process",
+        "burn_sheet"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "spinal_immobilization",
+      "description": "Full spinal immobilization as a precaution due to the mechanism of injury",
+      "aliases": [
+        "backboard",
+        "long_board",
+        "c_collar",
+        "cervical_collar",
+        "spinal_immobilization",
+        "spinal_motion_restriction",
+        "vacuum_mattress"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "treat_for_shock",
+      "description": "Treat for shock and keep the patient warm",
+      "aliases": ["shock", "treat_for_shock", "keep_warm", "blanket"],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_ventilation",
+      "requiredActions": ["insert_opa", "bvm_ventilation"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 2,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Vital signs",
+      "Interventions performed",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Multisystem trauma: severe burns with airway compromise (inhalation injury signs) and trauma to the lower extremities after a fall from a second-story window",
+    "criticalActionIds": [
+      "manual_cspine",
+      "request_als",
+      "insert_opa",
+      "bvm_ventilation",
+      "spinal_immobilization",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      {
+        "category": "scene",
+        "label": "Scene safety, waits for FD to clear the scene before entering",
+        "critical": true
+      },
+      {
+        "category": "scene",
+        "label": "Mechanism of injury (burns and a second-story fall) and number of patients",
+        "critical": false
+      },
+      {
+        "category": "scene",
+        "label": "Recognizes the need for spinal precautions",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Manual c-spine stabilization at patient contact",
+        "critical": true
+      },
+      {
+        "category": "mental",
+        "label": "AVPU, responds to pain only",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Recognizes a non-maintainable airway and inserts an OPA",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Recognizes rapid, shallow breathing and ventilates by BVM",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, capillary refill, and bleeding",
+        "critical": true
+      },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient and treats for shock",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Rapid trauma assessment, head to toe and back",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Finds the soot around the lips and singed nose hairs and recognizes the airway risk",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Identifies the burn locations and depth and the bilateral open lower-leg fractures",
+        "critical": false
+      },
+      {
+        "category": "history",
+        "label": "Attempts OPQRST and SAMPLE, gets events from FD",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of multisystem trauma with severe burns, airway compromise, and lower-extremity trauma",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Requests ALS",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by BVM",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Stops the burning process if needed, then dry sterile dressings on the burns",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Full spinal immobilization as a precaution due to the mechanism",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Keeps the patient warm",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 2 minutes and recognizes the increasing wheezing and stridor",
+        "critical": true
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. 'Regular' is crossed out of the pulse quality in both vitals columns, leaving 'weak'. 'OPA' and the chief complaint 'ALOC / Burns' are handwritten additions. The SpO2 is 92% on room air and 94% with the BVM; the updated column's 'pulse ox' is crossed out and replaced with 'O2'. The primary survey lists breathing as rapid and shallow without a number, so the primary breathing rate is null; the baseline vitals give 26. The scene is safe once FD clears the crew in. The patient only moans, so the history is unknown apart from what FD reports. The sheet's interventions do not include splinting or bleeding control for the open lower-leg fractures, so none are authored. GCS is not given. The updated vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

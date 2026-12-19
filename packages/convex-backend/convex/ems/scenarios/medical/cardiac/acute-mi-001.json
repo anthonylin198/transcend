@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "acute-mi-001",
+  "title": "Angina Pectoris (Possible AMI)",
+  "categories": ["cardiac"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Sick person",
+    "location": "Convenience store",
+    "message": "You are dispatched to a local 7-Eleven for a sick person."
+  },
+  "patient": {
+    "name": "Carl",
+    "age": 58,
+    "sex": "male",
+    "location": "Inside the 7-Eleven"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Unknown",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "You find a 58-year-old male sitting in the tripod position, grabbing his chest.",
+    "tracksProvider": true,
+    "mentalStatus": "Alert"
+  },
+  "orientation": {
+    "person": "My name is Carl.",
+    "place": "I am at 7-Eleven.",
+    "time": "Answers correctly",
+    "event": "I wanted a soda. My chest is killing me.",
+    "orientationScore": 4,
+    "gcs": 15
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "My chest is killing me. No obvious life threats",
+    "airway": "Open, clear, maintainable",
+    "breathing": {
+      "rate": 26,
+      "effort": null,
+      "quality": null,
+      "depth": "Shallow"
+    },
+    "circulation": {
+      "capillaryRefill": "3 seconds",
+      "obviousBleeding": false,
+      "pulseQuality": "Weak and rapid",
+      "skin": "Pale, cool, diaphoretic"
+    },
+    "patientPriority": "High priority, chest pain"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "It started when I walked in the store.",
+      "provocation": "Everything makes it worse. Nothing has made it go away.",
+      "quality": "It's a sharp pain. Feels like I'm being stabbed.",
+      "radiation": "Yeah, it kind of moves down my arms.",
+      "severity": 9,
+      "time": "It's been constant for about 15 minutes now."
+    },
+    "sample": {
+      "signsAndSymptoms": [
+        "Chest pain, right in the middle of my chest",
+        "Mild shortness of breath, only if the student asks about breathing"
+      ],
+      "allergies": "None",
+      "medications": [
+        "I take some blood pressure pills. I don't know the name."
+      ],
+      "pastMedicalHistory": "I had a heart attack 4 years ago.",
+      "lastOralIntake": "Lunch, 2 hours ago",
+      "eventsLeadingUp": "I was buying a soda."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "Nothing found",
+    "palpation": "No pain on palpation or deep breath",
+    "auscultation": "Lungs clear"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 96, "diastolic": 60 },
+      "pulse": 120,
+      "respiratoryRate": 30,
+      "spo2": null,
+      "oxygenDelivery": "Room air",
+      "skin": "Pale, cool, diaphoretic",
+      "pupils": "PERRL",
+      "lungSounds": "Clear"
+    },
+    "after_oxygen": {
+      "bloodPressure": { "systolic": 92, "diastolic": 58 },
+      "pulse": 98,
+      "respiratoryRate": 28,
+      "spo2": null,
+      "oxygenDelivery": "High-flow oxygen by non-rebreather",
+      "skin": "Pale, cool, diaphoretic",
+      "pupils": "PERRL",
+      "lungSounds": "Clear"
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Call for ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen at 15 LPM by non-rebreather, and coach him to breathe deeper",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "nrb",
+        "non_rebreather",
+        "apply_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "aspirin",
+      "description": "Aspirin 162 to 324 mg",
+      "aliases": ["aspirin", "asa", "baby_aspirin", "chewable_aspirin"],
+      "medicationChecks": ["9 rights", "DDICE"],
+      "priority": "critical"
+    },
+    {
+      "id": "treat_for_shock",
+      "description": "Treat for shock",
+      "aliases": ["shock", "treat_for_shock", "keep_warm", "blanket"],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_oxygen",
+      "requiredActions": ["administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. The blood pressure stays low. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Angina pectoris, possible acute myocardial infarction",
+    "criticalActionIds": [
+      "request_als",
+      "administer_oxygen",
+      "aspirin",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      { "category": "scene", "label": "Calls for ALS", "critical": false },
+      {
+        "category": "mental",
+        "label": "Alert, and orientation to person, place, time, and event",
+        "critical": false
+      },
+      { "category": "primary", "label": "Airway", "critical": true },
+      {
+        "category": "primary",
+        "label": "Breathing rate and depth",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a high-priority chest pain patient",
+        "critical": true
+      },
+      {
+        "category": "history",
+        "label": "OPQRST for the chest pain",
+        "critical": true
+      },
+      {
+        "category": "history",
+        "label": "SAMPLE, including the prior heart attack",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Chest: observe, palpate, auscultate",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of angina or possible AMI",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Withholds nitroglycerin because of the low blood pressure",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by non-rebreather, coached to breathe deeper",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Aspirin 162 to 324 mg with the rights and DDICE",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Treats for shock",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 5 minutes",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Introduces self and talks to the patient",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. No pulse oximetry reading is authored. The sheet's orientation answer for purpose is 'I wanted a soda'; the chief complaint is added to it so the patient states why EMS is there. Aspirin dosing and withholding nitroglycerin for low blood pressure are the sheet's expectations, not a universal protocol. The updated vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

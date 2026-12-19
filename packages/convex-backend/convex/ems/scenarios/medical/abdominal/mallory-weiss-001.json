@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "mallory-weiss-001",
+  "title": "Acute Abdomen (Mallory-Weiss Tear)",
+  "categories": ["abdominal"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Abdominal pain and vomiting blood",
+    "location": "Private residence",
+    "message": "You're dispatched to a private residence for a 19-year-old female who is complaining of abdominal pain and vomiting bright red blood."
+  },
+  "patient": {
+    "name": "Lisa",
+    "age": 19,
+    "sex": "female",
+    "location": "Sitting on the couch at home"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Abdominal pain",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "As you approach the patient, you notice she is sitting on the couch and is vomiting into a small trash can.",
+    "tracksProvider": true,
+    "mentalStatus": "Alert. She tracks you as you walk up."
+  },
+  "orientation": {
+    "person": "Lisa",
+    "place": "At home",
+    "time": "Answers correctly",
+    "event": "My stomach is killing me... She vomits some more.",
+    "orientationScore": 4,
+    "gcs": 15
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Abdominal pain",
+    "airway": "Open, clear, maintainable",
+    "breathing": {
+      "rate": 24,
+      "effort": null,
+      "quality": null,
+      "depth": "Shallow"
+    },
+    "circulation": {
+      "capillaryRefill": "Delayed",
+      "obviousBleeding": true,
+      "pulseQuality": "116, irregular, thready",
+      "skin": "Pale, cool, diaphoretic"
+    },
+    "patientPriority": "Load and go"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Sudden",
+      "provocation": "I don't know.",
+      "quality": "Sharp, burning pain in my upper stomach.",
+      "radiation": "No",
+      "severity": 7,
+      "time": "45 minutes ago"
+    },
+    "sample": {
+      "signsAndSymptoms": [
+        "Throwing up bright red blood",
+        "Vomiting excessive amounts of blood",
+        "Nausea"
+      ],
+      "allergies": "Nuts",
+      "medications": [],
+      "pastMedicalHistory": "I'm bulimic. I throw up a lot, but I've never thrown up blood before!",
+      "lastOralIntake": "I had a sandwich an hour ago.",
+      "eventsLeadingUp": "I was throwing up the sandwich, then all of a sudden I had this crazy pain and started throwing up blood."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "She looks very thin and malnourished.",
+    "palpation": "Pain on palpation along the upper margin of both the right upper and left upper quadrants",
+    "auscultation": "Lung sounds are clear"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 100, "diastolic": 58 },
+      "pulse": 116,
+      "respiratoryRate": 24,
+      "spo2": null,
+      "oxygenDelivery": "Room air",
+      "skin": "Pale, cool, diaphoretic",
+      "pupils": "PERRL",
+      "lungSounds": "Clear",
+      "notes": "Pulse is irregular and thready. Respirations are shallow."
+    },
+    "after_oxygen": {
+      "bloodPressure": { "systolic": 102, "diastolic": 60 },
+      "pulse": 116,
+      "respiratoryRate": 22,
+      "spo2": null,
+      "oxygenDelivery": "Supplemental oxygen",
+      "skin": "Pale, cool, diaphoretic",
+      "pupils": "PERRL",
+      "lungSounds": "Clear",
+      "notes": "Pulse is thready. Respirations are shallow."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen at 15 LPM by non-rebreather, or 6 LPM by nasal cannula because of the vomiting",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "nrb",
+        "non_rebreather",
+        "nasal_cannula",
+        "cannula",
+        "apply_oxygen",
+        "administer_oxygen"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "position_on_side",
+      "description": "Treat for shock by placing her on her side instead of supine because of the vomiting",
+      "aliases": [
+        "shock",
+        "treat_for_shock",
+        "on_her_side",
+        "lateral_position",
+        "recovery_position",
+        "position",
+        "position_on_side",
+        "keep_warm",
+        "blanket"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "vomit_bag",
+      "description": "Provide vomit bags",
+      "aliases": ["vomit_bag", "emesis_bag", "emesis_basin", "vomit_bags"],
+      "priority": "expected"
+    },
+    {
+      "id": "suction_airway",
+      "description": "Suction as needed",
+      "aliases": ["suction", "suction_airway", "suctioning"],
+      "priority": "expected"
+    },
+    {
+      "id": "monitor_airway",
+      "description": "Monitor the airway",
+      "aliases": ["monitor_airway", "watch_airway", "airway_monitoring"],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_oxygen",
+      "requiredActions": ["administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Acute abdomen, possible Mallory-Weiss tear",
+    "criticalActionIds": [
+      "request_als",
+      "administer_oxygen",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      { "category": "scene", "label": "Requests ALS", "critical": false },
+      {
+        "category": "mental",
+        "label": "Alert, and orientation to person, place, time, and event",
+        "critical": false
+      },
+      {
+        "category": "primary",
+        "label": "Airway, monitored because of the vomiting",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Breathing rate and depth",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Recognizes the large amount of vomited blood as major bleeding",
+        "critical": true
+      },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient and treats for shock",
+        "critical": true
+      },
+      { "category": "history", "label": "OPQRST", "critical": false },
+      {
+        "category": "history",
+        "label": "SAMPLE, including the bulimia history and the nut allergy",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Abdomen: observe, palpate, and find upper quadrant tenderness",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of an acute abdomen, possible Mallory-Weiss tear",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Oxygen at 15 LPM by non-rebreather, or 6 LPM by nasal cannula because of the vomiting",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Places her on her side instead of supine",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Provides vomit bags and suctions as needed",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Ongoing reassessment every 5 minutes",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Accurate radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Introduces self and talks to the patient",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. Parts of the dispatch line and the general impression are cut off in the photo and were completed from context. The sheet gives no GCS beyond 15 and no pulse oximetry readings. The sheet's reassessment row says only 'Ongoing assessment'; 5 minutes is used because she is a load-and-go patient. Either oxygen option on the sheet is accepted, so no device or flow rate is enforced. The sheet's medication answer is 'I don't take medicine.' The updated vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

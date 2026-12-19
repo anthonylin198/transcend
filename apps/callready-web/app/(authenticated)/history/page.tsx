@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EmptySessions } from "@/components/home/EmptySessions";
+import { SessionList } from "@/features/ems/components/SessionList";
 
 export default function HistoryPage() {
   return (
@@ -14,10 +14,10 @@ export default function HistoryPage() {
         History
       </h1>
       <p className="mt-3 text-sm text-zinc-400">
-        Completed sessions will show up here.
+        Completed calls stay here with their evaluation.
       </p>
       <div className="mt-8">
-        <EmptySessions />
+        <SessionList />
       </div>
     </div>
   );

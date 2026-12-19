@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "opioid-overdose-001",
+  "title": "ALOC (Opioid Overdose)",
+  "categories": ["overdose"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Respiratory distress",
+    "location": "Private residence",
+    "message": "You're dispatched to a private residence for a female in respiratory distress."
+  },
+  "patient": {
+    "name": null,
+    "age": 25,
+    "sex": "female",
+    "location": "Supine on the floor of a back bedroom"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": null,
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "Her boyfriend walks you into a back bedroom. As you approach, you notice a female supine on the floor, with a syringe lying next to her and a tourniquet on her left arm. She has very little visible rise and fall of her chest.",
+    "tracksProvider": false,
+    "mentalStatus": "Unresponsive"
+  },
+  "orientation": {
+    "person": "No response",
+    "place": "No response",
+    "time": "No response",
+    "event": "No response",
+    "orientationScore": 0,
+    "gcs": null
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Altered level of consciousness, respiratory depression",
+    "airway": "When you open the airway, you see vomit.",
+    "breathing": {
+      "rate": 6,
+      "effort": null,
+      "quality": "Slow",
+      "depth": "Shallow"
+    },
+    "circulation": {
+      "capillaryRefill": "Delayed, 4 seconds",
+      "obviousBleeding": false,
+      "pulseQuality": "Tachycardic and weak",
+      "skin": "Pale, cool, diaphoretic"
+    },
+    "patientPriority": "Load and go. Treat for shock"
+  },
+  "history": {
+    "informant": "The patient's boyfriend",
+    "opqrst": {
+      "onset": "Sudden",
+      "provocation": "Unknown",
+      "quality": "Unknown",
+      "radiation": "Unknown",
+      "severity": null,
+      "time": "Unknown"
+    },
+    "sample": {
+      "signsAndSymptoms": ["Cyanosis around the lips"],
+      "allergies": "None",
+      "medications": ["Birth control"],
+      "pastMedicalHistory": "This happened 3 months ago.",
+      "lastOralIntake": "Taco Bell about 2 hours ago.",
+      "eventsLeadingUp": "We were partying."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "Pinpoint pupils",
+    "palpation": "Nothing noted",
+    "auscultation": "Clear lung sounds"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 102, "diastolic": 62 },
+      "pulse": 124,
+      "respiratoryRate": 6,
+      "spo2": null,
+      "oxygenDelivery": "Room air",
+      "skin": "Pale, cool, clammy",
+      "pupils": "Pinpoint, non-reactive",
+      "lungSounds": "Clear bilaterally",
+      "notes": "Pulse is weak. Respirations are shallow."
+    },
+    "after_naloxone": {
+      "bloodPressure": { "systolic": 106, "diastolic": 70 },
+      "pulse": 122,
+      "respiratoryRate": 18,
+      "spo2": null,
+      "oxygenDelivery": "High-flow oxygen",
+      "skin": "Pale, normal moisture",
+      "pupils": "PERRL",
+      "lungSounds": "Clear bilaterally",
+      "notes": "Pulse is weak. Respirations have normal tidal volume."
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "suction_airway",
+      "description": "Suction the vomit from the airway",
+      "aliases": ["suction", "suction_airway", "suctioning"],
+      "priority": "critical"
+    },
+    {
+      "id": "airway_adjunct",
+      "description": "Insert an airway adjunct, either an OPA or an NPA",
+      "aliases": [
+        "opa",
+        "npa",
+        "oral_airway",
+        "nasal_airway",
+        "oropharyngeal_airway",
+        "nasopharyngeal_airway",
+        "airway_adjunct",
+        "insert_opa",
+        "insert_npa"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "bvm_ventilation",
+      "description": "Assist ventilations with high-flow oxygen at 15 LPM by bag-valve mask",
+      "aliases": [
+        "bvm",
+        "bag_valve_mask",
+        "assisted_ventilation",
+        "ventilate",
+        "bvm_ventilation"
+      ],
+      "sourceParameters": { "device": "bag_valve_mask", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "naloxone",
+      "description": "Naloxone 2 mg intranasal by mucosal atomization device",
+      "aliases": [
+        "naloxone",
+        "narcan",
+        "intranasal_naloxone",
+        "mad",
+        "mucosal_atomization_device"
+      ],
+      "sourceParameters": { "doseMg": 2, "route": "intranasal" },
+      "medicationChecks": ["9 rights", "DDICE"],
+      "priority": "critical"
+    },
+    {
+      "id": "switch_to_nrb",
+      "description": "When she regains consciousness, switch to high-flow oxygen by non-rebreather and remove the airway adjunct",
+      "aliases": [
+        "nrb",
+        "non_rebreather",
+        "switch_to_nrb",
+        "remove_adjunct",
+        "remove_opa",
+        "remove_npa"
+      ],
+      "sourceParameters": { "device": "non_rebreather" },
+      "priority": "expected"
+    },
+    {
+      "id": "treat_for_shock",
+      "description": "Treat for shock",
+      "aliases": ["shock", "treat_for_shock", "keep_warm", "blanket"],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_naloxone",
+      "requiredActions": ["naloxone"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 2,
+    "patientClassification": "Critical. Reassess every 2 minutes while ventilating by BVM, and every 5 minutes once on a non-rebreather."
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Medications",
+      "Relevant medical history",
+      "Allergies",
+      "Vital signs",
+      "Interventions performed",
+      "Response to interventions",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Suspected opioid overdose",
+    "criticalActionIds": [
+      "request_als",
+      "suction_airway",
+      "airway_adjunct",
+      "bvm_ventilation",
+      "naloxone",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      {
+        "category": "scene",
+        "label": "Scene safety, including the syringe",
+        "critical": true
+      },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      {
+        "category": "mental",
+        "label": "AVPU, unresponsive",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Opens the airway and finds vomit",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Recognizes slow, shallow breathing",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient and treats for shock",
+        "critical": true
+      },
+      {
+        "category": "history",
+        "label": "Gets OPQRST and SAMPLE from the boyfriend, including the prior episode",
+        "critical": false
+      },
+      {
+        "category": "secondary",
+        "label": "Notes the pinpoint pupils and auscultates lung sounds",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of a suspected opioid overdose",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Requests ALS",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Suctions the airway",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Inserts an OPA or NPA",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by BVM, assisted ventilations",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Naloxone 2 mg intranasal by MAD after the 9 rights and DDICE",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Switches to a non-rebreather and removes the adjunct when she regains consciousness",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses every 2 minutes while ventilating, every 5 minutes on a non-rebreather",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Communicates with the boyfriend",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. History is given by the patient's boyfriend. The sheet gives no name and no age; age 25 is an authored placeholder. The nature of illness line is blank. The GCS is blank. The pulse line has 'Bradycardic' crossed out and 'Tachycardic' handwritten in; tachycardic and weak is used, matching the vitals. The breathing rate in the primary survey comes from the initial vitals. The interventions line reads 'BLM', taken as BVM. No pulse oximetry readings are given. The updated vitals happen only after intranasal medication is given; ventilation alone does not change her. The sheet's interventions are its expectations, not a universal protocol. The updated vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

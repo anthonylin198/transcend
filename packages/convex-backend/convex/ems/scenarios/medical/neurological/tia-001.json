@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "tia-001",
+  "title": "CVA / Stroke (TIA)",
+  "categories": ["neurological"],
+  "assessmentType": "medical",
+  "providerLevel": "BLS",
+  "difficulty": "intermediate",
+  "dispatch": {
+    "chiefComplaint": "Unknown medical problem",
+    "location": "Private residence",
+    "message": "You are dispatched to a private residence for a female with an unknown medical problem."
+  },
+  "patient": {
+    "name": "Dorothy",
+    "age": 56,
+    "sex": "female",
+    "location": "Sitting in a chair in her living room"
+  },
+  "scene": {
+    "safe": true,
+    "environmentalHazards": [],
+    "patientCount": 1,
+    "natureOfIllness": "Unknown",
+    "additionalResourcesExpected": ["ALS"],
+    "extricationRequired": false,
+    "spinalPrecautionsIndicated": false
+  },
+  "generalImpression": {
+    "appearance": "You find a 56-year-old female, conscious and sitting in a chair in her living room. Her husband states, \"She wasn't making any sense a few minutes ago and she sounded like she was drunk, but she hasn't had anything alcoholic.\" The patient is obviously anxious.",
+    "tracksProvider": true,
+    "mentalStatus": "Tracks you as you approach. She is slow to verbalize."
+  },
+  "orientation": {
+    "person": "Dorothy",
+    "place": "I'm at home.",
+    "time": "Answers correctly",
+    "event": "I have a headache.",
+    "orientationScore": null,
+    "gcs": null
+  },
+  "primaryAssessment": {
+    "chiefComplaint": "Headache. No apparent life threats.",
+    "airway": "Speaking full sentences. Open, clear, maintainable",
+    "breathing": {
+      "rate": 30,
+      "effort": null,
+      "quality": "Rapid",
+      "depth": "Shallow"
+    },
+    "circulation": {
+      "capillaryRefill": "2 seconds",
+      "obviousBleeding": false,
+      "pulseQuality": "Rapid and thready",
+      "skin": "Pink, warm, moist"
+    },
+    "patientPriority": "Load and go (rapid transport)"
+  },
+  "history": {
+    "opqrst": {
+      "onset": "Sudden",
+      "provocation": "None",
+      "quality": "My left side felt heavy.",
+      "radiation": "No",
+      "severity": 4,
+      "time": "20 minutes ago, but the episode lasted 5 minutes."
+    },
+    "sample": {
+      "signsAndSymptoms": ["My husband said I was confused."],
+      "allergies": "None",
+      "medications": ["Aspirin"],
+      "pastMedicalHistory": "I had a stroke two years ago (no lasting deficits, if the student asks). I had asthma when I was a kid, and I have heartburn sometimes.",
+      "lastOralIntake": "I had breakfast a couple hours ago.",
+      "eventsLeadingUp": "I was watching TV and felt like I couldn't move my left side of my body. I don't remember what happened for a few minutes, but my husband said I seemed confused. But then I was fine and I could move fine, but now my head hurts."
+    }
+  },
+  "secondaryAssessment": {
+    "observation": "FAST stroke scale: face, no droop; arms, mild weakness on the left side; speech, normal; time, 20 minutes.",
+    "palpation": null,
+    "auscultation": "Nothing noted"
+  },
+  "patientStates": {
+    "initial": {
+      "bloodPressure": { "systolic": 180, "diastolic": 90 },
+      "pulse": 114,
+      "respiratoryRate": 30,
+      "spo2": null,
+      "oxygenDelivery": "Room air",
+      "skin": "Pink, moist, warm",
+      "pupils": "PERRL",
+      "lungSounds": null,
+      "bloodGlucose": 112,
+      "notes": "Pulse is rapid and thready. Respirations are rapid and shallow. The 4/10 severity is for the headache."
+    },
+    "after_oxygen": {
+      "bloodPressure": { "systolic": 194, "diastolic": 88 },
+      "pulse": 88,
+      "respiratoryRate": 20,
+      "spo2": null,
+      "oxygenDelivery": "High-flow oxygen by non-rebreather",
+      "skin": "Pink, dry, warm",
+      "pupils": "PERRL",
+      "lungSounds": null,
+      "bloodGlucose": 112
+    }
+  },
+  "initialStateId": "initial",
+  "expectedInterventions": [
+    {
+      "id": "request_als",
+      "description": "Request ALS",
+      "aliases": ["als", "request_als", "call_als", "als_intercept"],
+      "priority": "critical"
+    },
+    {
+      "id": "administer_oxygen",
+      "description": "High-flow oxygen at 15 LPM by non-rebreather",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "nrb",
+        "non_rebreather",
+        "apply_oxygen",
+        "administer_oxygen"
+      ],
+      "sourceParameters": { "device": "non_rebreather", "flowRateLpm": 15 },
+      "priority": "critical"
+    },
+    {
+      "id": "coach_breathing",
+      "description": "Coach the patient to breathe deeper",
+      "aliases": [
+        "coach_breathing",
+        "deep_breaths",
+        "slow_breathing",
+        "coach_deeper_breaths"
+      ],
+      "priority": "expected"
+    },
+    {
+      "id": "treat_for_shock",
+      "description": "Treat for shock with a blanket",
+      "aliases": ["shock", "treat_for_shock", "keep_warm", "blanket"],
+      "priority": "expected"
+    },
+    {
+      "id": "position_of_comfort",
+      "description": "Position of comfort",
+      "aliases": ["position", "position_of_comfort", "poc", "position_patient"],
+      "priority": "expected"
+    },
+    {
+      "id": "rapid_transport",
+      "description": "Initiate rapid transport",
+      "aliases": [
+        "transport",
+        "rapid_transport",
+        "load_and_go",
+        "transporting"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "stateTransitions": [
+    {
+      "from": "initial",
+      "to": "after_oxygen",
+      "requiredActions": ["administer_oxygen"],
+      "trigger": "reassessment",
+      "authoredAssumption": true,
+      "note": "Authored simulation assumption for this practice scenario. This is not a universal clinical rule."
+    }
+  ],
+  "reassessment": {
+    "intervalMinutes": 5,
+    "patientClassification": "Critical"
+  },
+  "radioReport": {
+    "requiredElements": [
+      "General impression: sex, age, and how the patient was found",
+      "Chief complaint",
+      "Vital signs",
+      "Interventions performed",
+      "ETA"
+    ]
+  },
+  "evaluation": {
+    "rubricVersion": 1,
+    "expectedFieldImpression": "Possible TIA / CVA",
+    "criticalActionIds": [
+      "request_als",
+      "administer_oxygen",
+      "rapid_transport"
+    ],
+    "checklist": [
+      { "category": "scene", "label": "BSI or PPE", "critical": false },
+      { "category": "scene", "label": "Scene safety", "critical": true },
+      {
+        "category": "scene",
+        "label": "Number of patients and nature of illness",
+        "critical": false
+      },
+      {
+        "category": "scene",
+        "label": "Decides on spinal precautions at patient contact (no trauma, not indicated)",
+        "critical": false
+      },
+      {
+        "category": "mental",
+        "label": "Mental status and orientation to person, place, time, and event, noting slow speech",
+        "critical": false
+      },
+      { "category": "primary", "label": "Airway", "critical": true },
+      {
+        "category": "primary",
+        "label": "Breathing rate and depth",
+        "critical": true
+      },
+      {
+        "category": "primary",
+        "label": "Pulse, skin, and capillary refill",
+        "critical": true
+      },
+      { "category": "primary", "label": "Obvious bleeding", "critical": false },
+      {
+        "category": "priority",
+        "label": "Recognizes a load-and-go patient",
+        "critical": true
+      },
+      { "category": "history", "label": "OPQRST", "critical": false },
+      {
+        "category": "history",
+        "label": "SAMPLE, including the prior stroke and aspirin",
+        "critical": false
+      },
+      {
+        "category": "history",
+        "label": "Establishes the time of onset and how long the episode lasted, using the husband's account",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Performs the FAST stroke scale",
+        "critical": true
+      },
+      {
+        "category": "secondary",
+        "label": "Checks blood glucose",
+        "critical": false
+      },
+      {
+        "category": "reasoning",
+        "label": "Field impression of a possible TIA or stroke",
+        "critical": false
+      },
+      {
+        "category": "interventions",
+        "label": "Requests ALS",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "High-flow oxygen at 15 LPM by non-rebreather and coaches deeper breaths",
+        "critical": true
+      },
+      {
+        "category": "interventions",
+        "label": "Treats for shock with a blanket and position of comfort",
+        "critical": false
+      },
+      { "category": "transport", "label": "Rapid transport", "critical": true },
+      {
+        "category": "reassessment",
+        "label": "Reassesses ABCs and the response to interventions",
+        "critical": false
+      },
+      {
+        "category": "radio",
+        "label": "Radio report with the required elements",
+        "critical": false
+      },
+      {
+        "category": "communication",
+        "label": "Calms the anxious patient and talks with the husband",
+        "critical": false
+      }
+    ]
+  },
+  "source": {
+    "type": "educational_scenario",
+    "protocolSpecific": false,
+    "clinicalReviewStatus": "pending",
+    "notes": "Transcribed from an EMT school practice sheet. The patient is slow to verbalize. Blood glucose is 112 mg/dL and is given only if the student checks it. Spinal precautions are listed as unknown at dispatch and decided by the student at patient contact; there is no trauma, so spinalPrecautionsIndicated is false. The sheet leaves the A&O number blank and has no GCS, so both are null. The sheet gives no pulse oximetry, no lung sounds, and no palpation finding, so those are null. The sheet gives no reassessment interval; 5 minutes is used because the patient is a load-and-go patient. The prior stroke has no lasting deficits, only if the student asks. The after_oxygen vitals are an authored simulation assumption. additionalResourcesExpected is an educational expectation, not a finding to announce on scene."
+  }
+}

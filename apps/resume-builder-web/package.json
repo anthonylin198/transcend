@@ -13,7 +13,7 @@
     "@codemirror/lang-json": "^6.0.2",
     "@codemirror/lint": "^6.9.7",
     "@codemirror/view": "^6.43.15",
-    "@convex-dev/auth": "^0.0.90",
+    "@convex-dev/auth": "0.0.100",
     "@react-pdf/renderer": "^4.9.0",
     "@transcend/convex": "workspace:^",
     "@uiw/react-codemirror": "^4.25.12",

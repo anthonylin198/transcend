@@ -13,7 +13,7 @@
     "android": "expo run:android --port 8081"
   },
   "dependencies": {
-    "@convex-dev/auth": "^0.0.90",
+    "@convex-dev/auth": "0.0.100",
     "@expo-google-fonts/dm-sans": "^0.4.2",
     "@expo/ui": "~57.0.22",
     "@expo/vector-icons": "^15.0.2",
